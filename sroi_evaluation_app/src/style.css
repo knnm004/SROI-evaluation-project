@@ -1539,6 +1539,7 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
   .rp-web .rp-row, .rp-web .rp-row-summary, .rp-web .rp-row-results, .rp-web .rp-pair, .rp-web .rp-triple, .rp-web .rp-minis { grid-template-columns: 1fr; }
   .rp-web .rp-figs { grid-template-columns: 1fr 1fr; }
   .rp-web .rp-hero { flex-direction: column; align-items: flex-start; }
+  .rp-web .rp-logos { align-self: flex-start; }
   .rp-web .rp-ratio { padding-left: 0; border-left: 0; text-align: left; }
   .rp-web .rp-ratio-note { margin-left: 0; }
   .rp-web .rp-sdg-full, .rp-web .rp-sdg-summary { flex-direction: column; align-items: flex-start; }
@@ -1591,7 +1592,7 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .rp-card-title { font-size: calc(13.5px * var(--rp-fs)); font-weight: 700; line-height: 1.5; padding-left: 9px; margin-bottom: 8px !important; border-left: 3px solid var(--rp-accent); color: #111827; }
 .rp-sub { font-size: calc(12.5px * var(--rp-fs)); font-weight: 700; margin: 10px 0 4px !important; padding-left: 8px; border-left: 3px solid var(--rp-accent); }
 .rp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
-.rp-row-summary { grid-template-columns: 1.15fr 1fr; }
+.rp-row-summary { grid-template-columns: 1.5fr 1fr; }
 .rp-row-results { grid-template-columns: 1.1fr 1fr; }
 .rp-stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .rp-triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -1608,8 +1609,13 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 
 /* project card */
 .rp-hero { display: flex; align-items: center; gap: 18px; padding: 11px 18px; border: 1px solid #f0d3dc; border-radius: 16px; background: linear-gradient(120deg, #fff 30%, #fdeef3 100%); }
-.rp-logo { flex: 0 0 auto; width: 104px; padding: 8px; background: #fff; border: 1px solid #f0d3dc; border-radius: 14px; }
-.rp-logo img { display: block; width: 100%; height: auto; }
+/* The logos as one lockup: a single card, as tall as the project card, holding equal SQUARE slots (the
+   Chula logo and, if there is one, the project's) with a thin divider between them. Fixed slot sizes keep
+   the layout independent of when each picture loads; each picture is contained, never stretched. */
+.rp-logos { flex: 0 0 auto; align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #fff; border: 1px solid #f0d3dc; border-radius: 14px; }
+.rp-logo-slot { flex: 0 0 auto; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
+.rp-logo-slot img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.rp-logo-divider { flex: 0 0 auto; align-self: stretch; width: 1px; margin: 6px 0; background: #ecc9d5; }
 .rp-hero-main { flex: 1 1 auto; min-width: 0; }
 .rp-eyebrow { font-size: calc(10px * var(--rp-fs)); font-weight: 700; letter-spacing: 0.14em; color: var(--rp-accent); }
 .rp-title { font-size: calc(19px * var(--rp-fs)); font-weight: 700; line-height: 1.5; color: #111827; overflow-wrap: anywhere; }
@@ -1672,12 +1678,13 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .rp-donut-label { font-size: calc(10.5px * var(--rp-fs)); font-weight: 700; color: #374151; white-space: nowrap; }
 .rp-donut-centre { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25; }
 .rp-donut-centre strong { font-size: calc(22px * var(--rp-fs)); line-height: 1.2; color: #111827; }
+.rp-sdg-icon { display: block; flex: 0 0 auto; object-fit: contain; border-radius: 4px; }
 .rp-sdg-badge { display: inline-grid; place-items: center; flex: 0 0 auto; width: 21px; height: 21px; border-radius: 5px; color: #fff; font-size: calc(11px * var(--rp-fs)); font-weight: 700; line-height: 1; }
 .rp-sdg-summary { display: flex; align-items: center; gap: 18px; }
 .rp-sdg-legend { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: calc(11.5px * var(--rp-fs)); font-weight: 700; min-width: 0; }
 .rp-sdg-legend li { display: flex; align-items: center; gap: 8px; }
 .rp-sdg-full { display: flex; align-items: flex-start; gap: 22px; }
-.rp-sdg-list { list-style: none; padding: 0; flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; align-content: start; }
+.rp-sdg-list { list-style: none; padding: 0; flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(var(--sdg-cols, 2), minmax(0, 1fr)); gap: 8px 20px; align-content: start; }
 .rp-sdg-item { display: flex; gap: 10px; min-width: 0; }
 .rp-sdg-item strong { font-size: calc(13px * var(--rp-fs)); }
 .rp-sdg-item p { font-size: calc(11.5px * var(--rp-fs)); color: #4b5563; overflow-wrap: anywhere; }

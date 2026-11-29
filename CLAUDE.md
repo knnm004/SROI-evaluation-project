@@ -89,6 +89,10 @@ Vanilla JS + Vite multi-page app. No framework, no router, no state library.
 
 **Step 3 lists (`SNAPSHOT_VERSION` 3).** Inputs (แหล่งทุน), stakeholders and outcomes are add-a-row lists stored under `snapshot.pathway` (`{ inputs:[{name,type,amount}], stakeholders:[{name,count}], outcomes:[{change,stakeholders}] }`), not as `i_*` fields — their row inputs deliberately have no `id` so the field sweep skips them. Shape and helpers: `src/lib/pathwayData.js`; DOM: `src/lib/pathwayLists.js`. `normaliseSnapshot()` turns the old `i_inputs` / `i_stakeholders` / `i_outcome` / `i_outcome_stakeholders` text into rows (v1 and v2 rows), so don't remove that.
 
+**SDG icons.** The report shows each selected SDG's official icon when `public/images/sdg/sdg-01.png` … `sdg-17.png` exist (`appState.ensureSdgIcons()` probes them once; `sdgIconPath()` in `reportData.js`), and otherwise the numbered tile in the goal's official colour (`SDG_COLORS`). The 17 icons are the UN `E_WEB_NN.png` set (English), resized to 320 px square (~380 KB total); the originals live outside the repo. Sizes: 76 px in the full report (up to 3 SDGs sit in one row, more use two columns), 36 px in the summary legend — keep that one small: bigger pushes the row off page 1. The summary's SDG/quote row is split 1.5 : 1.
+
+**Project logo.** `snapshot.projectLogo` (optional data URL, no version bump) is the one picture chosen in step 1 (`#m_project_logo`, `appState.projectLogo`; resized by `src/lib/projectLogo.js`). The report shows it next to the Chula logo in one lockup card (`.rp-logos`: two equal fixed-size slots, `.rp-logo-slot`, with a divider) so layout never depends on image load.
+
 Bump `SNAPSHOT_VERSION` and extend `normaliseSnapshot()` when changing the shape.
 
 **Fixed here, worth not reintroducing:** `nextStep()` used to call `saveProjectData({projectName, currentStep})` on every step advance, overwriting the whole `assessment_data` column. It now saves a local draft only; server writes happen exclusively in `confirmAndSave()`.

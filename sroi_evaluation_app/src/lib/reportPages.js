@@ -118,11 +118,14 @@ function heroCard(model, eyebrow) {
 
     return `
         <section class="rp-hero">
-            <div class="rp-logo"><img src="/images/chula-logo.png" alt=""></div>
+            <div class="rp-logos">
+                <div class="rp-logo-slot"><img src="/images/chula-logo.png" alt=""></div>
+                ${model.projectLogo ? `<span class="rp-logo-divider"></span><div class="rp-logo-slot"><img src="${esc(model.projectLogo)}" alt=""></div>` : ''}
+            </div>
             <div class="rp-hero-main">
                 <div class="rp-eyebrow">${eyebrow}</div>
                 <h1 class="rp-title">${esc(model.name)}</h1>
-                <p class="rp-resp">${esc(model.responsible || '-')} · <b>ผู้รับผิดชอบโครงการ</b></p>
+                <p class="rp-resp">${esc(model.responsible || '-')} · <b>เจ้าของโครงการ</b></p>
                 ${team ? `<div class="rp-chips"><span class="rp-chips-label">ผู้ร่วมวิจัย</span>${team}</div>` : ''}
                 ${where ? `<p class="rp-meta">${PIN_SVG} ${esc(where)}</p>` : ''}
             </div>
@@ -156,7 +159,13 @@ function sdgDonut(sdgs, size = 150) {
         </div>`;
 }
 
-const sdgBadge = sdg => `<span class="rp-sdg-badge" style="background:${SDG_COLORS[sdg.id] ?? '#9f2147'}">${sdg.id}</span>`;
+/**
+ * An SDG's mark: its official icon when the file is available (sdg.icon), otherwise the numbered tile in the
+ * goal's official colour. `size` is the icon's side in px.
+ */
+const sdgBadge = (sdg, size = 40) => sdg.icon
+    ? `<img class="rp-sdg-icon" src="${esc(sdg.icon)}" alt="SDG ${sdg.id}" style="width:${size}px;height:${size}px">`
+    : `<span class="rp-sdg-badge" style="background:${SDG_COLORS[sdg.id] ?? '#9f2147'}">${sdg.id}</span>`;
 
 /**
  * The activity photos, laid out symmetrically whatever their number: 1, 2 or 3 in one row; 4 as 2 x 2;
@@ -231,7 +240,7 @@ function locationCard(model) {
 function sdgListItems(sdgs) {
     return sdgs.map(sdg => `
         <li class="rp-sdg-item">
-            ${sdgBadge(sdg)}
+            ${sdgBadge(sdg, 76)}
             <div>
                 <strong>${esc(sdg.title)}</strong>
                 ${hasText(sdg.reason) ? `<p>${esc(sdg.reason.trim())}</p>` : ''}
@@ -259,7 +268,7 @@ function summaryBlocks(model) {
         <div class="rp-fig rp-fig-${tone}"><div class="rp-fig-label">${label}</div><div class="rp-fig-value">${value}</div></div>`;
 
     const sdgLegend = model.sdgs.length
-        ? model.sdgs.map(sdg => `<li>${sdgBadge(sdg)}<span>${esc(sdg.title)}</span></li>`).join('')
+        ? model.sdgs.map(sdg => `<li>${sdgBadge(sdg, 36)}<span>${esc(sdg.title)}</span></li>`).join('')
         : '<li class="rp-empty">ไม่ได้ระบุ</li>';
 
     const story = String(model.site.takeaway || model.site.quote || '').trim();
@@ -323,7 +332,7 @@ function infoBlocks(model) {
         minSplit: 1,
         maxSqueeze: 0.2, // this card may shrink a little more, to stay on page 1 under the project details
         html: (items, continued) => items.length
-            ? card('ความสอดคล้องกับ SDGs', `<div class="rp-sdg-full">${continued ? '' : sdgDonut(model.sdgs, 100)}<ul class="rp-sdg-list">${sdgListItems(items)}</ul></div>`)
+            ? card('ความสอดคล้องกับ SDGs', `<div class="rp-sdg-full">${continued ? '' : sdgDonut(model.sdgs, 100)}<ul class="rp-sdg-list" style="--sdg-cols:${items.length <= 3 ? Math.max(1, items.length) : 2}">${sdgListItems(items)}</ul></div>`)
             : card('ความสอดคล้องกับ SDGs', '<p class="rp-empty">ไม่ได้เลือกเป้าหมาย SDGs</p>')
     });
 
