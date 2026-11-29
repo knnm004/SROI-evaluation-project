@@ -66,6 +66,8 @@ export function serialiseAssessment(state) {
         sdgReasons,
         sroiRows: state.sroiRows,
         uploadedImage: state.uploadedImage ?? null,
+        // The project's own logo (one picture, data URL), shown beside the Chula logo on the report.
+        projectLogo: state.projectLogo ?? null,
         activityImages: state.activityImages ?? [],
         // The inputs / stakeholders / outcomes lists. Copied, so later typing cannot change a snapshot already taken.
         pathway: normalisePathway(state.pathwayRows ?? emptyPathway()),
@@ -126,6 +128,9 @@ export function deserialiseAssessment(snapshot, state) {
     state.activityImages = restoredActivityImages.map(image => state.createActivityImage?.(image) ?? image);
     state.uploadedImage = state.activityImages.find(image => image.src)?.src ?? snapshot.uploadedImage ?? null;
     state.renderActivityPhotoSlots?.();
+
+    state.projectLogo = typeof snapshot.projectLogo === 'string' && snapshot.projectLogo.startsWith('data:image/') ? snapshot.projectLogo : null;
+    state.renderProjectLogo?.();
 
     state.pathwayRows = normalisePathway(snapshot.pathway);
     state.renderPathwayLists?.();
@@ -244,6 +249,7 @@ export function hasMeaningfulContent(snapshot) {
     if (!snapshot) return false;
     if ((snapshot.selectedSDGs ?? []).length > 0) return true;
     if (snapshot.uploadedImage) return true;
+    if (snapshot.projectLogo) return true;
     if ((snapshot.activityImages ?? []).some(image => image?.src)) return true;
     if ((snapshot.sroiRows ?? []).some(isSROIRowStarted)) return true;
     if (pathwayHasContent(snapshot.pathway)) return true;

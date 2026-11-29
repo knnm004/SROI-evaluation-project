@@ -14,6 +14,13 @@ export const SDG_COLORS = {
 };
 
 /**
+ * Where an SDG's official icon lives, if the project has been given it: public/images/sdg/sdg-01.png ...
+ * sdg-17.png (the UN icons are not bundled; the report falls back to the numbered colour tile
+ * when a file is missing).
+ */
+export const sdgIconPath = id => `/images/sdg/sdg-${String(id).padStart(2, '0')}.png`;
+
+/**
  * What one outcome row would be worth WITHOUT the base-case adjustments (deadweight, displacement,
  * attribution), in present value: same quantity, unit value, duration, start year, drop-off and
  * discount rate as the row's own calculation (calculateSROIRow), so
