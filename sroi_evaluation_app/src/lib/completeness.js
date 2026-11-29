@@ -36,7 +36,7 @@ const REQUIRED_FIELDS = [
     { id: 'm_projectName',          step: 1, label: 'ชื่อโครงการ' },
     { id: 'm_support_year',         step: 1, label: 'ปีที่ได้รับการสนับสนุนโครงการ' },
     { id: 'm_project_category',     step: 1, label: 'หมวดหมู่โครงการ' },
-    { id: 'm_responsible',          step: 1, label: 'ผู้รับผิดชอบโครงการ' },
+    { id: 'm_responsible',          step: 1, label: 'เจ้าของโครงการ' },
     { id: 'm_department',           step: 1, label: 'หน่วยงาน' },
     { id: 'm_area',                 step: 1, label: 'พื้นที่ดำเนินการ' },
 

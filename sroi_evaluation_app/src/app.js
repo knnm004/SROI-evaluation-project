@@ -27,8 +27,9 @@ import {
     refreshOutcomes,
     pathwayReportHTML
 } from './lib/pathwayLists.js';
-import { summariseResults, safeFileName } from './lib/reportData.js';
+import { summariseResults, safeFileName, sdgIconPath } from './lib/reportData.js';
 import { buildLocationMap } from './lib/reportMap.js';
+import { prepareProjectLogo, logoProblem } from './lib/projectLogo.js';
 import { renderReportWeb, renderReportPages, exportPagesToPdf, PAGE_W } from './lib/reportPages.js';
 import { initLandingSections } from './lib/landingSections.js';
 import { initLandingPhotoWall } from './lib/landingPhotoWall.js';
@@ -329,11 +330,13 @@ export const appState = {
     currentStep: 1,
     totalSteps: 6,
     uploadedImage: null,
+    projectLogo: null, // the project's own logo, a data URL (step 1); one picture
     activityImages: [],
     isViewMode: false,
     // Step 6: which report is showing ('summary' | 'full').
     reportView: 'summary',
     reportMapCache: new Map(), // location choice -> map picture (data URL) or null if it could not be made
+    sdgIconCache: new Map(), // SDG id -> whether its official icon file is in public/images/sdg/
     // The add-a-row lists of step 3 (inputs / stakeholders / outcomes); shape in lib/pathwayData.js.
     pathwayRows: emptyPathway(),
     /** The switch in the recheck modal, as last saved: true/false, or null = never asked. */
@@ -817,6 +820,7 @@ export const appState = {
 
         this.currentStep = 1;
         this.uploadedImage = null;
+        this.projectLogo = null;
         this.activityImages = [];
         this.sroiRows = [];
         this.pathwayRows = emptyPathway();
@@ -2661,6 +2665,61 @@ export const appState = {
         counter.classList.toggle('activity-photo-count-complete', count === 6);
     },
 
+    // ---- Step 1: the project's logo (one picture) -------------------------------------------
+
+    renderProjectLogo() {
+        const preview = document.getElementById('project-logo-preview');
+        const remove = document.getElementById('project-logo-remove');
+        const label = document.getElementById('project-logo-pick-label');
+        if (!preview) return;
+
+        if (this.projectLogo) {
+            preview.className = 'w-28 h-28 shrink-0 rounded-xl border border-gray-200 bg-white flex items-center justify-center overflow-hidden p-2';
+            preview.innerHTML = `<img src="${this.escapeHTML(this.projectLogo)}" alt="โลโก้โครงการ" class="max-w-full max-h-full object-contain">`;
+        } else {
+            preview.className = 'w-28 h-28 shrink-0 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center overflow-hidden text-gray-300 text-3xl';
+            preview.innerHTML = '<i class="fa-regular fa-image"></i>';
+        }
+        remove?.classList.toggle('hidden', !this.projectLogo);
+        if (label) label.textContent = this.projectLogo ? 'เปลี่ยนรูปโลโก้' : 'เลือกรูปโลโก้';
+    },
+
+    async handleProjectLogoUpload(event) {
+        const input = event.target;
+        const file = input.files?.[0]; // one picture only: a second file in the same pick is ignored
+        input.value = ''; // so choosing the same file again still fires
+        const error = document.getElementById('project-logo-error');
+        const show = message => {
+            if (!error) return;
+            error.textContent = message;
+            error.classList.toggle('hidden', !message);
+        };
+        show('');
+        if (!file || this.isViewMode) return;
+
+        const problem = logoProblem(file);
+        if (problem) { show(problem); return; }
+        try {
+            this.projectLogo = await prepareProjectLogo(file);
+        } catch (failure) {
+            console.warn('Could not read the logo', failure);
+            show('อ่านไฟล์ภาพไม่สำเร็จ กรุณาลองไฟล์อื่น');
+            return;
+        }
+        this.renderProjectLogo();
+        this.scheduleSave();
+        this.updateLiveSummary();
+    },
+
+    removeProjectLogo() {
+        if (this.isViewMode) return;
+        this.projectLogo = null;
+        document.getElementById('project-logo-error')?.classList.add('hidden');
+        this.renderProjectLogo();
+        this.scheduleSave();
+        this.updateLiveSummary();
+    },
+
     handleActivityPhotoUpload(event, index) {
         const file = event.target.files?.[0];
         if (!file) return;
@@ -4209,6 +4268,7 @@ export const appState = {
             const info = SDGs_LIST.find(item => item.id === id);
             return {
                 id,
+                icon: this.sdgIconCache.get(id) ? sdgIconPath(id) : null,
                 title: info?.title ?? checkbox.value,
                 reason: reasons[checkbox.dataset.sdgId] ?? '',
                 targets: targets[checkbox.dataset.sdgId] ?? []
@@ -4228,6 +4288,7 @@ export const appState = {
 
         return {
             name: this.getValue('m_projectName').trim() || 'ไม่ได้ระบุชื่อโครงการ',
+            projectLogo: this.projectLogo || null,
             responsible: this.getValue('m_responsible').trim(),
             department: this.getValue('m_department').trim(),
             area: this.getValue('m_area').trim(),
@@ -4293,6 +4354,19 @@ export const appState = {
         };
     },
 
+    /** Find out (once per SDG) whether its official icon file exists; resolves whether or not any do. */
+    async ensureSdgIcons() {
+        const ids = Array.from(document.querySelectorAll('.sdg-checkbox:checked'), box => Number(box.dataset.sdgId))
+            .filter(id => !this.sdgIconCache.has(id));
+        await Promise.all(ids.map(id => new Promise(resolve => {
+            const probe = new Image();
+            probe.onload = () => { this.sdgIconCache.set(id, true); resolve(); };
+            probe.onerror = () => { this.sdgIconCache.set(id, false); resolve(); };
+            probe.src = sdgIconPath(id);
+        })));
+        return ids.length > 0;
+    },
+
     /** What the map picture depends on: the choice made in step 1. */
     reportMapKey() {
         return JSON.stringify([
@@ -4329,8 +4403,11 @@ export const appState = {
         this.syncReportControls();
 
         // The map picture needs the network: draw the report now, then again once the map is ready.
-        if (!this.reportMapCache.has(this.reportMapKey())) {
-            this.ensureReportMap().then(() => {
+        const mapNeeded = !this.reportMapCache.has(this.reportMapKey());
+        const iconsNeeded = Array.from(document.querySelectorAll('.sdg-checkbox:checked'), box => Number(box.dataset.sdgId))
+            .some(id => !this.sdgIconCache.has(id));
+        if (mapNeeded || iconsNeeded) {
+            Promise.all([this.ensureReportMap(), this.ensureSdgIcons()]).then(() => {
                 if (this.currentStep === this.totalSteps) this.renderReportView();
             });
         }
@@ -4359,7 +4436,7 @@ export const appState = {
 
         button.disabled = true;
         if (label) label.textContent = 'กำลังสร้าง PDF...';
-        await this.ensureReportMap(); // so the PDF has the real map even if it was asked for straight away
+        await Promise.all([this.ensureReportMap(), this.ensureSdgIcons()]); // so the PDF has the real map and icons even if asked for straight away
         const fileName = `${this.reportView === 'full' ? 'SROI_Full_Report' : 'SROI_Summary'}_${safeFileName(this.getValue('m_projectName'))}.pdf`;
 
         // The PDF is A4 pages laid out off-screen (rendered, but out of sight) from the same
@@ -4744,6 +4821,7 @@ function initializeNewProject(identity, fresh) {
 
         appState.currentStep = 1;
         appState.uploadedImage = null;
+        appState.projectLogo = null;
         appState.activityImages = [];
         appState.sroiRows = [appState.createSROIRow()];
         appState.pathwayRows = emptyPathway();
@@ -4762,6 +4840,7 @@ function initializeNewProject(identity, fresh) {
         appState.renderObjectiveInputs(['']);
         appState.updateKeyTakeawayCounter();
         appState.renderActivityPhotoSlots();
+        appState.renderProjectLogo();
         appState.renderSROIRows();
         appState.renderPathwayLists();
         appState.updateSelectedSDGs();
