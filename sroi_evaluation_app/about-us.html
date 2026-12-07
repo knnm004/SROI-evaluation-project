@@ -20,9 +20,10 @@
             <div class="flex justify-between items-center h-16 sm:h-20">
                 <a href="/index.html" class="flex items-center gap-3">
                     <img src="/images/chula-logo.png" alt="Chulalongkorn University" class="h-11 sm:h-14 w-auto shrink-0 object-contain">
+                    <span class="hidden sm:block w-0.5 h-14 bg-chula-light shrink-0" aria-hidden="true"></span>
                     <div class="flex flex-col min-w-0 leading-tight">
                         <h1 class="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap">ระบบประเมินผลตอบแทนทางสังคม</h1>
-                        <span class="text-xs sm:text-sm text-gray-500 font-medium whitespace-nowrap">Chula Triple S System</span>
+                        <span class="text-lg sm:text-[1.85rem] font-bold text-chula whitespace-nowrap">Chula Triple S System</span>
                     </div>
                 </a>
                 <nav class="hidden md:flex items-center gap-6 text-sm sm:text-base font-medium text-gray-500">
@@ -72,6 +73,10 @@
             -->
             <div class="mt-8 pt-6 border-t border-gray-100 grid sm:grid-cols-2 gap-8" data-testid="about-us-credits">
                 <section aria-labelledby="credits-authors">
+                    <!-- SiHub logo, the whole picture, as wide as the first author's English name. It makes
+                         this column the taller one; the developers' list stretches to end level with it. -->
+                    <img src="/images/sihub_logo.JPG" alt="CU Social Innovation Hub (SiHub)" width="1280" height="720"
+                         class="block w-[196px] h-auto mb-3 rounded-lg" data-testid="about-us-sihub-logo">
                     <h3 id="credits-authors" class="flex items-center gap-2 text-base font-bold text-gray-900 mb-3">
                         <i class="fa-solid fa-pen-nib text-chula"></i> ผู้จัดทำ
                     </h3>
@@ -89,9 +94,11 @@
                             <p class="text-sm text-gray-400">Asst. Prof. Dr. Sornnate Areesophonpichet</p>
                         </li>
                     </ul>
+
                 </section>
 
-                <section aria-labelledby="credits-developers">
+                <!-- Centred against the taller left column: the spare height is split above and below. -->
+                <section aria-labelledby="credits-developers" class="flex flex-col justify-center">
                     <h3 id="credits-developers" class="flex items-center gap-2 text-base font-bold text-gray-900 mb-3">
                         <i class="fa-solid fa-code text-chula"></i> ผู้ออกแบบและพัฒนาแพลตฟอร์ม
                     </h3>
@@ -115,6 +122,17 @@
                     </ul>
                 </section>
             </div>
+
+            <!-- Contact: its own full-width section under both credit columns. -->
+            <section class="mt-8 pt-6 border-t border-gray-100" aria-labelledby="credits-contact" data-testid="about-us-contact">
+                <h3 id="credits-contact" class="flex items-center gap-2 text-base font-bold text-gray-900 mb-3">
+                    <i class="fa-solid fa-envelope text-chula"></i> ติดต่อเรา
+                </h3>
+                <p class="text-gray-800">หากพบปัญหาหรือมีข้อสงสัยเพิ่มเติม โปรดติดต่อ
+                    <a href="mailto:contactsroichula@gmail.com" class="font-semibold text-chula-darker hover:underline break-all">contactsroichula@gmail.com</a>
+                </p>
+                <p class="text-sm text-gray-400">For problems or further questions, please contact us at the email above.</p>
+            </section>
         </div>
 
         <div class="mt-8 text-center">

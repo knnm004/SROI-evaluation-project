@@ -20,9 +20,10 @@
             <div class="flex justify-between items-center h-16 sm:h-20">
                 <a href="/index.html" class="flex items-center gap-3">
                     <img src="/images/chula-logo.png" alt="Chulalongkorn University" class="h-11 sm:h-14 w-auto shrink-0 object-contain">
+                    <span class="hidden sm:block w-0.5 h-14 bg-chula-light shrink-0" aria-hidden="true"></span>
                     <div class="flex flex-col min-w-0 leading-tight">
                         <h1 class="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap">ระบบประเมินผลตอบแทนทางสังคม</h1>
-                        <span class="text-xs sm:text-sm text-gray-500 font-medium whitespace-nowrap">Chula Triple S System</span>
+                        <span class="text-lg sm:text-[1.85rem] font-bold text-chula whitespace-nowrap">Chula Triple S System</span>
                     </div>
                 </a>
                 <nav class="hidden md:flex items-center gap-6 text-sm sm:text-base font-medium text-gray-500">
@@ -49,31 +50,38 @@
         </div>
     </header>
 
-    <main class="flex-grow w-full max-w-3xl mx-auto p-4 sm:p-6 py-10">
+    <main class="flex-grow w-full max-w-6xl mx-auto p-4 sm:p-6 py-10">
+        <!-- Same icon-and-title row as about-us.html; the title is the site header's two lines (without
+             the Chula logo), with the Thai at about-us's heading size and the English a step smaller. -->
         <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-full bg-chula bg-opacity-10 text-chula flex items-center justify-center">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-chula bg-opacity-10 text-chula flex items-center justify-center">
                 <i class="fa-solid fa-circle-info"></i>
             </div>
-            <h2 class="text-2xl font-bold text-gray-900">เกี่ยวกับระบบ (About Chula Triple S System)</h2>
+            <h2 class="flex flex-col leading-tight font-bold">
+                <span class="text-2xl text-gray-900">ระบบประเมินผลตอบแทนทางสังคม</span>
+                <span class="text-xl text-chula">Chula Triple S System</span>
+            </h2>
         </div>
 
-        <img src="/images/triple-s-diagram.png" alt="Chula Triple S System framework diagram"
-             class="w-full max-w-sm mx-auto mb-6">
+        <!-- Wide screens: diagram left, text right. Narrower: diagram on top, as before. -->
+        <div class="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
+        <!-- brightness/saturate: the artwork's own colours looked dull on screen. -->
+        <img src="/images/triple-s-diagram-cutout.png" alt="Chula Triple S System framework diagram"
+             class="brightness-[1.07] saturate-[1.1] w-full max-w-sm mx-auto lg:mx-0 lg:max-w-none lg:w-[28rem] lg:shrink-0">
 
-        <div class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-8 shadow-sm">
+        <div class="min-w-0 lg:flex-1 bg-white border border-gray-200 rounded-2xl p-5 sm:p-8 shadow-sm">
             <div data-intro-lang="th" class="text-sm sm:text-base text-gray-600 leading-relaxed space-y-4">
                 <p>Chula Triple S System คือระบบสนับสนุนการประเมินและบริหารจัดการผลกระทบทางสังคมจากโครงการวิจัย นวัตกรรม และบริการวิชาการของจุฬาลงกรณ์มหาวิทยาลัย ออกแบบสำหรับผู้บริหาร นักวิชาการ และนักวิจัย เพื่อช่วยวิเคราะห์เส้นทางการสร้างผลกระทบ กำหนดผลลัพธ์และตัวชี้วัด ติดตามการเปลี่ยนแปลงที่เกิดขึ้น และเชื่อมโยงผลงานกับเป้าหมายการพัฒนาที่ยั่งยืน (SDGs)</p>
                 <p>ระบบช่วยเปลี่ยนข้อมูลจากการดำเนินโครงการให้เป็นหลักฐานเชิงประจักษ์สำหรับพัฒนางาน ขยายผล และนำองค์ความรู้จากการวิจัยและนวัตกรรมไปแก้ไขปัญหาสังคมอย่างยั่งยืน ขณะเดียวกันผู้บริหารสามารถใช้ข้อมูลประกอบการกำหนดนโยบาย จัดสรรทรัพยากร และตัดสินใจเชิงยุทธศาสตร์ เพื่อยกระดับผลกระทบทางสังคมของมหาวิทยาลัยให้เกิดคุณค่าอย่างเป็นรูปธรรม</p>
                 <p>ผู้บริหาร นักวิชาการ นักวิจัย และหน่วยงานที่สนใจแลกเปลี่ยนองค์ความรู้ เรียนรู้แนวทางการประเมินผลกระทบทางสังคม หรือนำ Chula Triple S System ไปประยุกต์ใช้และต่อยอด เพื่อยกระดับคุณค่าจากงานวิจัย นวัตกรรม และบริการวิชาการ</p>
-                <p>หากพบปัญหาหรือมีข้อสงสัยเพิ่มเติม โปรดติดต่อ [email]</p>
             </div>
 
             <div data-intro-lang="en" class="hidden text-sm sm:text-base text-gray-600 leading-relaxed space-y-4">
                 <p>Chula Triple S System is an integrated platform for assessing and managing the social impact of research, innovation, and academic service projects at Chulalongkorn University. Designed for university leaders, academics, and researchers, the system supports impact pathway analysis, outcome and indicator development, change tracking, and alignment with the Sustainable Development Goals (SDGs).</p>
                 <p>The system transforms project data into actionable evidence for improving performance, scaling successful initiatives, and applying research and innovation to sustainable social development. It also enables university leaders to make evidence-informed decisions on policy, resource allocation, and institutional strategy strengthening the university's capacity to create meaningful and measurable social impact.</p>
-                <p>University leaders, academics, researchers, and organisations interested in exchanging and expanding knowledge, learning about social impact assessment, or applying and further developing the Chula Triple S System to enhance the value and impact of research, innovation, and academic services are welcome to</p>
-                <p>If you encounter any problems or have further questions, please contact [email].</p>
+                <p>University leaders, academics, researchers, and organisations interested in exchanging and expanding knowledge, learning about social impact assessment, or applying and further developing the Chula Triple S System to enhance the value and impact of research, innovation, and academic services are welcome to get in touch with us.</p>
             </div>
+        </div>
         </div>
 
         <div class="mt-8 text-center">
