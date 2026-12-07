@@ -1609,13 +1609,12 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 
 /* project card */
 .rp-hero { display: flex; align-items: center; gap: 18px; padding: 11px 18px; border: 1px solid #f0d3dc; border-radius: 16px; background: linear-gradient(120deg, #fff 30%, #fdeef3 100%); }
-/* The logos as one lockup: a single card, as tall as the project card, holding equal SQUARE slots (the
-   Chula logo and, if there is one, the project's) with a thin divider between them. Fixed slot sizes keep
-   the layout independent of when each picture loads; each picture is contained, never stretched. */
+/* The logo card, as tall as the project card, with one square slot: the project's own logo if one was
+   given, otherwise the Chula logo. The fixed slot keeps the layout independent of when the picture loads;
+   the picture is contained, never stretched. */
 .rp-logos { flex: 0 0 auto; align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #fff; border: 1px solid #f0d3dc; border-radius: 14px; }
 .rp-logo-slot { flex: 0 0 auto; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
 .rp-logo-slot img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
-.rp-logo-divider { flex: 0 0 auto; align-self: stretch; width: 1px; margin: 6px 0; background: #ecc9d5; }
 .rp-hero-main { flex: 1 1 auto; min-width: 0; }
 .rp-eyebrow { font-size: calc(10px * var(--rp-fs)); font-weight: 700; letter-spacing: 0.14em; color: var(--rp-accent); }
 .rp-title { font-size: calc(19px * var(--rp-fs)); font-weight: 700; line-height: 1.5; color: #111827; overflow-wrap: anywhere; }
@@ -1630,7 +1629,8 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .rp-ratio-label { font-size: calc(11px * var(--rp-fs)); color: #6b7280; }
 .rp-ratio-value { font-size: calc(40px * var(--rp-fs)); line-height: 1.25; font-weight: 700; color: var(--rp-accent); }
 .rp-ratio-value span { font-size: calc(16px * var(--rp-fs)); font-weight: 400; color: #6b7280; }
-.rp-ratio-note { max-width: 210px; margin-left: auto; font-size: calc(10.5px * var(--rp-fs)); color: #6b7280; }
+.rp-ratio-note span { display: block; white-space: nowrap; }
+.rp-ratio-note { margin-left: auto; font-size: calc(10.5px * var(--rp-fs)); color: #6b7280; }
 
 /* impact pathway */
 .rp-minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -1714,9 +1714,24 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .rp-table-kv tr:last-child td { border-bottom: 0; }
 .rp-table-kv td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
 .rp-table-rows { font-size: calc(10px * var(--rp-fs)); }
-.rp-table-rows th { text-align: center; padding: 4px 4px; }
+.rp-table-rows th { text-align: center; padding: 4px 3px; white-space: nowrap; }
 .rp-table-years th:not(:first-child) { text-align: right; }
 .rp-sub-line { display: block; font-size: calc(10px * var(--rp-fs)); color: #6b7280; }
 .rp-dash { color: #d1d5db; }
 .rp-basis { padding-left: 20px; display: grid; gap: 8px; font-size: calc(11.5px * var(--rp-fs)); }
 .rp-basis p { color: #4b5563; overflow-wrap: anywhere; }
+
+/* Calculation tables: columns alternate a barely-there pink (odd) and white (even): just enough to follow a
+   column, never competing with the numbers. Section rows keep their
+   own grey; the total row is set off by a soft rule above it and bold figures. */
+.rp-table-rows th:nth-child(odd), .rp-table-years th:nth-child(odd) { background: #fdf7f9; }
+.rp-table-rows th:nth-child(even), .rp-table-years th:nth-child(even) { background: #ffffff; }
+.rp-table-rows th, .rp-table-years th { color: #374151; border-bottom: 1.5px solid #f3e1e7; }
+.rp-table-rows tr:not(.rp-sec):not(.rp-hi) td:nth-child(odd),
+.rp-table-years tr:not(.rp-sec):not(.rp-hi) td:nth-child(odd) { background: #fefafb; }
+.rp-table-rows tr:not(.rp-sec):not(.rp-hi) td:nth-child(even),
+.rp-table-years tr:not(.rp-sec):not(.rp-hi) td:nth-child(even) { background: #ffffff; }
+.rp-table-years tr.rp-hi td { color: #374151; border-top: 1.5px solid #f3e1e7; }
+.rp-table-years tr.rp-hi td:nth-child(odd) { background: #fdf7f9; }
+.rp-table-years tr.rp-hi td:nth-child(even) { background: #ffffff; }
+.rp-table-rows td, .rp-table-years td { border-top-color: #f5f1f2; }

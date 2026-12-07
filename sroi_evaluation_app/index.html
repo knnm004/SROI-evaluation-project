@@ -356,7 +356,7 @@
         <div id="view-app" class="hidden w-full max-w-6xl fade-in flex-grow flex flex-col">
             
             <div class="bg-white rounded-xl shadow-sm p-4 mb-6" id="stepper-container">
-                <h2 class="text-lg font-bold text-gray-800 mb-4" id="stepper-title">หัวข้อการประเมิน (Assessment Title Placeholder)</h2>
+                <h2 class="text-lg font-bold text-gray-800 mb-4" id="stepper-title">หัวข้อการประเมิน (Assessment)</h2>
                 <div class="flex items-center justify-between relative">
                     <div class="absolute left-0 top-1/2 transform -translate-y-1/2 w-full h-1 bg-gray-200 z-0"></div>
                 </div>
@@ -390,7 +390,7 @@
                             <input type="text" id="m_projectName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-chula outline-none" placeholder="ระบุชื่อโครงการวิจัย">
                         </div>
                         <!--
-                          The project's own logo: ONE picture, optional. It is shown next to the Chula
+                          The project's own logo: ONE picture, optional. It is shown INSTEAD of the Chula
                           logo at the top of the report (summary and full, on screen and in the PDF).
                           The file input has no meaning for the field sweep (file inputs are skipped);
                           the picture is kept in appState.projectLogo and saved as snapshot.projectLogo.
@@ -414,7 +414,7 @@
                                             <i class="fa-solid fa-trash-can"></i>ลบรูป
                                         </button>
                                     </div>
-                                    <p class="text-xs text-gray-500 mt-2">ใส่ได้ 1 รูป (PNG, JPG หรือ WebP ไม่เกิน 5 MB) พื้นโปร่งใสใช้ได้ จะแสดงถัดจากโลโก้จุฬาฯ ในหน้ารายงาน</p>
+                                    <p class="text-xs text-gray-500 mt-2">ใส่ได้ 1 รูป (PNG, JPG หรือ WebP ไม่เกิน 5 MB) พื้นโปร่งใสใช้ได้ จะแสดงแทนโลโก้จุฬาฯ ในหน้ารายงาน (ถ้าไม่ใส่ จะแสดงโลโก้จุฬาฯ)</p>
                                     <p id="project-logo-error" class="hidden text-xs text-red-600 mt-1" role="alert"></p>
                                 </div>
                             </div>
@@ -869,8 +869,8 @@
                     -->
                     <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
                         <div class="rp-switch" role="group" aria-label="รูปแบบรายงาน (Report view)" data-testid="report-view-switch">
-                            <button type="button" data-report-view="summary" aria-pressed="true" onclick="appState.setReportView('summary')" data-testid="report-view-summary">ฉบับสรุป (Summary)</button>
-                            <button type="button" data-report-view="full" aria-pressed="false" onclick="appState.setReportView('full')" data-testid="report-view-full">ฉบับเต็ม (Full)</button>
+                            <button type="button" data-report-view="summary" aria-pressed="true" onclick="appState.setReportView('summary')" data-testid="report-view-summary">ฉบับสรุป (Summary Report)</button>
+                            <button type="button" data-report-view="full" aria-pressed="false" onclick="appState.setReportView('full')" data-testid="report-view-full">ฉบับเต็ม (Full Report)</button>
                         </div>
                         <button type="button" id="btn-download-report" onclick="appState.downloadReport()" data-testid="btn-download-report"
                                 class="bg-gray-900 hover:bg-black disabled:opacity-60 disabled:cursor-wait text-white px-5 py-2 rounded-lg shadow-md transition-colors">

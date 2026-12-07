@@ -91,7 +91,7 @@ Vanilla JS + Vite multi-page app. No framework, no router, no state library.
 
 **SDG icons.** The report shows each selected SDG's official icon when `public/images/sdg/sdg-01.png` … `sdg-17.png` exist (`appState.ensureSdgIcons()` probes them once; `sdgIconPath()` in `reportData.js`), and otherwise the numbered tile in the goal's official colour (`SDG_COLORS`). The 17 icons are the UN `E_WEB_NN.png` set (English), resized to 320 px square (~380 KB total); the originals live outside the repo. Sizes: 76 px in the full report (up to 3 SDGs sit in one row, more use two columns), 36 px in the summary legend — keep that one small: bigger pushes the row off page 1. The summary's SDG/quote row is split 1.5 : 1.
 
-**Project logo.** `snapshot.projectLogo` (optional data URL, no version bump) is the one picture chosen in step 1 (`#m_project_logo`, `appState.projectLogo`; resized by `src/lib/projectLogo.js`). The report shows it next to the Chula logo in one lockup card (`.rp-logos`: two equal fixed-size slots, `.rp-logo-slot`, with a divider) so layout never depends on image load.
+**Project logo.** `snapshot.projectLogo` (optional data URL, no version bump) is the one picture chosen in step 1 (`#m_project_logo`, `appState.projectLogo`; resized by `src/lib/projectLogo.js`). The report's project card shows it **instead of** the Chula logo (Chula's when none is given), in one fixed-size square slot (`.rp-logos` / `.rp-logo-slot`) so layout never depends on image load. The full report does not print the I3 indicators; its sections are numbered 1 ข้อมูลโครงการ, 2 Impact Pathway, 3 Theory of Change, 4 ผลลัพธ์และหลักฐาน, 5 SROI calculation.
 
 Bump `SNAPSHOT_VERSION` and extend `normaliseSnapshot()` when changing the shape.
 
