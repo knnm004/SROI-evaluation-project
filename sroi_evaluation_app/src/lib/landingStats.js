@@ -22,10 +22,11 @@
  */
 
 import { supabase } from './supabaseClient.js';
+import { sdgIconPath } from './reportData.js';
 
-/** Official UN SDG colours. */
+/** Official UN SDG colours (the same as the backgrounds of the icon files, so artwork blends in). */
 const SDG_COLORS = {
-    1: '#E5243B', 2: '#DDA63A', 3: '#4C9F38', 4: '#C5192D', 5: '#FF3A21', 6: '#26BDE2',
+    1: '#E5243B', 2: '#DDA83A', 3: '#4C9F38', 4: '#C5192D', 5: '#FF3A21', 6: '#26BDE2',
     7: '#FCC30B', 8: '#A21942', 9: '#FD6925', 10: '#DD1367', 11: '#FD9D24', 12: '#BF8B2E',
     13: '#3F7E44', 14: '#0A97D9', 15: '#56C02B', 16: '#00689D', 17: '#19486A'
 };
@@ -281,7 +282,19 @@ export function mountLandingStats(stats, { sdgs, categories }) {
         const fill = el('span', 'rail-bar-fill');
         bar.append(fill);
 
-        card.append(el('span', 'sdg-num', String(sdg.id)), el('span', 'sdg-title', sdg.title), foot, bar);
+        // The pictogram from the official icon: its lower part only (the number and English title
+        // above it are cut away by .sdg-art, since the tile carries its own Thai ones).
+        const art = el('span', 'sdg-art');
+        const picture = el('img');
+        picture.src = sdgIconPath(sdg.id);
+        picture.alt = '';
+        picture.draggable = false;
+        // Goals 12 and 16 have a third line of English title that reaches into the cropped area.
+        if (sdg.id === 12 || sdg.id === 16) picture.classList.add('has-long-title');
+        picture.addEventListener('error', () => art.classList.add('is-missing'));
+        art.append(picture);
+
+        card.append(el('span', 'sdg-num', String(sdg.id)), el('span', 'sdg-title', sdg.title), art, foot, bar);
         card.addEventListener('click', () => {
             state.sdg = state.sdg === sdg.id ? null : sdg.id;
             update();

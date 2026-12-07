@@ -906,19 +906,17 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 9.75rem;
-  height: 13rem;
-  padding: 1rem 1rem 1.6rem;
+  width: 10rem;
+  height: 15.5rem;
+  padding: 0.9rem 1rem 1.6rem;
   border-radius: 1.4rem;
   color: #fff;
-  background:
-    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.38), transparent 55%),
-    linear-gradient(165deg, var(--c), color-mix(in srgb, var(--c) 58%, #000));
+  background: var(--c); /* flat, as on the SDG wheel */
   box-shadow: 0 18px 32px -18px var(--c);
 }
 .stat-sdg-card:hover { box-shadow: 0 28px 44px -16px var(--c); }
 .sdg-num {
-  font-size: 3.6rem;
+  font-size: 2.6rem;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -940,6 +938,12 @@
   overflow: hidden;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
 }
+/* Shows rows 98-300 of the 320px square icon: the pictogram alone, on the tile's own colour. */
+.sdg-art { display: block; width: 6.75rem; align-self: center; aspect-ratio: 320 / 202; overflow: hidden; }
+.sdg-art img { display: block; width: 100%; height: auto; margin-top: -30.625%; pointer-events: none; }
+/* hide everything above row 132 */
+.sdg-art img.has-long-title { clip-path: inset(41.25% 0 0 0); }
+.sdg-art.is-missing { visibility: hidden; }
 .sdg-foot { display: flex; align-items: baseline; gap: 0.35rem; }
 .sdg-count { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sdg-unit { font-size: 0.72rem; opacity: 0.9; }
@@ -947,7 +951,6 @@
 .stat-sdg-card .rail-bar-fill { background: #fff; }
 .stat-sdg-card.is-selected { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--c), 0 26px 44px -14px var(--c); }
 .stat-sdg-card.is-dim { opacity: 0.42; filter: saturate(0.6); }
-.stat-sdg-card.is-empty { opacity: 0.45; }
 
 /* Entrance: cards fly in from the right, staggered, when the section scrolls into view.
    `backwards` (not `both`) on purpose -- it only styles the pre-start delay, then lets go,
@@ -995,7 +998,6 @@
 .stats-dot:focus-visible { outline: 2px solid #DA5F8E; outline-offset: 3px; }
 .stats-dot.is-selected { transform: scale(1.75); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
 .stats-dot.is-dim { opacity: 0.28; }
-.stats-dot.is-empty { opacity: 0.3; }
 .stats-note { margin-top: 1rem; font-size: 0.75rem; color: #9ca3af; }
 
 @media (prefers-reduced-motion: reduce) {
