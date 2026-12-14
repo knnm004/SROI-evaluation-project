@@ -21,11 +21,11 @@
 import { isSROIRowStarted } from './assessmentSnapshot.js';
 
 export const STEP_LABELS = Object.freeze({
-    1: 'ข้อมูลพื้นฐาน',
-    2: 'เป้าหมาย SDGs',
-    3: 'Impact Pathway และ Indicator',
+    1: 'ข้อมูลพื้นฐาน (Basic information)',
+    2: 'เป้าหมาย SDGs (SDG targets)',
+    3: 'Impact Pathway และ Indicator (Pathway & indicators)',
     4: 'การลงพื้นที่ (Site Visit)',
-    5: 'การคำนวณ SROI'
+    5: 'การคำนวณ SROI (SROI calculation)'
 });
 
 import { isPathwayRowComplete, isPathwayRowStarted } from './pathwayData.js';
@@ -33,20 +33,20 @@ import { rowQuantity } from './sroiRowData.js';
 
 /** Typed fields, keyed by the same ids the form uses (so snapshot.fields[id] is the value). */
 const REQUIRED_FIELDS = [
-    { id: 'm_projectName',          step: 1, label: 'ชื่อโครงการ' },
-    { id: 'm_support_year',         step: 1, label: 'ปีที่ได้รับการสนับสนุนโครงการ' },
-    { id: 'm_project_category',     step: 1, label: 'หมวดหมู่โครงการ' },
-    { id: 'm_responsible',          step: 1, label: 'เจ้าของโครงการ' },
-    { id: 'm_department',           step: 1, label: 'หน่วยงาน' },
-    { id: 'm_area',                 step: 1, label: 'พื้นที่ดำเนินการ' },
+    { id: 'm_projectName',          step: 1, label: 'ชื่อโครงการ (Project name)' },
+    { id: 'm_support_year',         step: 1, label: 'ปีที่ได้รับการสนับสนุนโครงการ (Year funded)' },
+    { id: 'm_project_category',     step: 1, label: 'หมวดหมู่โครงการ (Category)' },
+    { id: 'm_responsible',          step: 1, label: 'เจ้าของโครงการ (Project owner)' },
+    { id: 'm_department',           step: 1, label: 'หน่วยงาน (Department)' },
+    { id: 'm_area',                 step: 1, label: 'พื้นที่ดำเนินการ (Working area)' },
 
-    { id: 'i_knowledge',            step: 3, label: 'Inputs: องค์ความรู้และทรัพยากรบุคคล' },
+    { id: 'i_knowledge',            step: 3, label: 'Inputs: องค์ความรู้และทรัพยากรบุคคล (Knowledge and people)' },
     { id: 'i_activities',           step: 3, label: 'กิจกรรม (Activities)' },
-    { id: 'i_output',               step: 3, label: 'Outputs: ผลผลิตที่เกิดขึ้นโดยตรง' },
-    { id: 'i_output_sdg',           step: 3, label: 'Outputs: SDGs ที่เชื่อมกับผลผลิต' },
-    { id: 'i_impact_economic',      step: 3, label: 'Impacts: มิติเศรษฐกิจ' },
-    { id: 'i_impact_social',        step: 3, label: 'Impacts: มิติสังคม' },
-    { id: 'i_impact_environment',   step: 3, label: 'Impacts: มิติสิ่งแวดล้อม' },
+    { id: 'i_output',               step: 3, label: 'Outputs: ผลผลิตที่เกิดขึ้นโดยตรง (Direct outputs)' },
+    { id: 'i_output_sdg',           step: 3, label: 'Outputs: SDGs ที่เชื่อมกับผลผลิต (Linked SDGs)' },
+    { id: 'i_impact_economic',      step: 3, label: 'Impacts: มิติเศรษฐกิจ (Economic)' },
+    { id: 'i_impact_social',        step: 3, label: 'Impacts: มิติสังคม (Social)' },
+    { id: 'i_impact_environment',   step: 3, label: 'Impacts: มิติสิ่งแวดล้อม (Environmental)' },
     { id: 'i_toc_statement',        step: 3, label: 'Theory of Change (ถ้า...แล้ว...)' },
     { id: 'i_indicator_output',     step: 3, label: 'Indicator ของ Output' },
     { id: 'i_indicator_outcome',    step: 3, label: 'Indicator ของ Outcome' },

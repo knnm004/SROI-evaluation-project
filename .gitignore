@@ -9,3 +9,5 @@ supabase/*
 !supabase/config.toml
 !supabase/migrations/
 !supabase/migrations/**
+# macOS Finder metadata
+.DS_Store
