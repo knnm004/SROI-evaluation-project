@@ -654,9 +654,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #d63f75;
 }
@@ -671,7 +671,7 @@
   font-size: 1rem;
 }
 .stats-reset {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: #c94d5a;
   background: rgba(255, 255, 255, 0.8);
@@ -685,14 +685,14 @@
 /* The sentence that carries the live number. */
 .stats-sentence {
   margin-top: 1.25rem;
-  font-size: clamp(1.15rem, 2vw, 1.6rem);
-  line-height: 1.95;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.8;
   font-weight: 500;
   color: #1f2937;
 }
 .stats-sentence-sm {
-  font-size: clamp(0.95rem, 1.35vw, 1.12rem);
-  line-height: 1.95;
+  font-size: 1.125rem;
+  line-height: 1.8;
   font-weight: 500;
   color: #374151;
 }
@@ -745,8 +745,8 @@
   gap: 1rem;
   margin-top: 2rem;
 }
-.stats-rail-head h4 { font-size: 1.05rem; font-weight: 700; color: #1f2937; }
-.stats-rail-head span { font-size: 0.875rem; color: #9ca3af; }
+.stats-rail-head h4 { font-size: 1.125rem; font-weight: 700; color: #1f2937; }
+.stats-rail-head > span { font-size: 0.9375rem; color: #6b7280; }
 
 .stats-rail-wrap { position: relative; margin-inline: -0.5rem; }
 .stats-rail {
@@ -867,7 +867,8 @@
 .cat-card:hover .cat-icon { transform: rotate(-8deg) scale(1.12); }
 .cat-body { display: flex; flex-direction: column; min-width: 0; }
 .cat-name {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
   /* Thai stacks vowels and tone marks ABOVE the line. overflow:hidden (required by the line
      clamp) slices at the box edge, so with a tight line-height the marks were cut off --
      "น้ำ" read as "นำ", "ที่" as "ที". A taller line-height plus top padding gives them
@@ -877,7 +878,7 @@
   line-height: 1.7;
   padding-top: 0.3em;
   margin-top: -0.3em;
-  color: #6b7280;
+  color: #374151;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -885,13 +886,13 @@
 }
 .cat-figure { display: flex; align-items: baseline; gap: 0.4rem; }
 .cat-num {
-  font-size: 2.15rem;
+  font-size: 1.75rem;
   line-height: 1.15;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: color-mix(in srgb, var(--tone) 82%, #000);
 }
-.cat-unit { font-size: 0.875rem; color: #6b7280; }
+.cat-unit { font-size: 0.9375rem; color: #4b5563; }
 .cat-card .rail-bar { background: color-mix(in srgb, var(--tone) 13%, #fff); }
 .cat-card .rail-bar-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 60%, #fff), var(--tone)); }
 .cat-card.is-selected {
@@ -899,24 +900,23 @@
   box-shadow: 0 0 0 2px var(--tone), 0 24px 40px -16px color-mix(in srgb, var(--tone) 70%, transparent);
 }
 .cat-card.is-dim { opacity: 0.5; }
-.cat-card.is-empty { opacity: 0.55; }
 
 /* SDG poster tiles */
 .stat-sdg-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 10rem;
-  height: 15.5rem;
-  padding: 0.9rem 1rem 1.6rem;
-  border-radius: 1.4rem;
+  width: 9.25rem;
+  height: 14.5rem;
+  padding: 0.75rem 0.8rem 1.35rem;
+  border-radius: 1.2rem;
   color: #fff;
   background: var(--c); /* flat, as on the SDG wheel */
   box-shadow: 0 18px 32px -18px var(--c);
 }
 .stat-sdg-card:hover { box-shadow: 0 28px 44px -16px var(--c); }
 .sdg-num {
-  font-size: 2.6rem;
+  font-size: 2rem;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -926,27 +926,28 @@
 }
 .stat-sdg-card:hover .sdg-num { transform: scale(1.14); }
 .sdg-title {
-  font-size: 0.875rem;
+  flex-shrink: 0; /* never squeeze the name; the picture has the spare room */
+  font-size: 0.9375rem;
   font-weight: 600;
   /* Same Thai tone-mark clipping as .cat-name above -- see the note there. */
-  line-height: 1.65;
+  line-height: 1.55;
   padding-top: 0.35em;
   margin-top: -0.35em;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
 }
 /* Shows rows 98-300 of the 320px square icon: the pictogram alone, on the tile's own colour. */
-.sdg-art { display: block; width: 6.75rem; align-self: center; aspect-ratio: 320 / 202; overflow: hidden; }
+.sdg-art { display: block; width: 5.75rem; align-self: center; aspect-ratio: 320 / 202; overflow: hidden; }
 .sdg-art img { display: block; width: 100%; height: auto; margin-top: -30.625%; pointer-events: none; }
 /* hide everything above row 132 */
 .sdg-art img.has-long-title { clip-path: inset(41.25% 0 0 0); }
 .sdg-art.is-missing { visibility: hidden; }
 .sdg-foot { display: flex; align-items: baseline; gap: 0.35rem; }
-.sdg-count { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sdg-unit { font-size: 0.875rem; opacity: 0.9; }
+.sdg-count { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sdg-unit { font-size: 0.9375rem; }
 .stat-sdg-card .rail-bar { background: rgba(255, 255, 255, 0.28); }
 .stat-sdg-card .rail-bar-fill { background: #fff; }
 .stat-sdg-card.is-selected { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--c), 0 26px 44px -14px var(--c); }
@@ -998,7 +999,7 @@
 .stats-dot:focus-visible { outline: 2px solid #DA5F8E; outline-offset: 3px; }
 .stats-dot.is-selected { transform: scale(1.75); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
 .stats-dot.is-dim { opacity: 0.28; }
-.stats-note { margin-top: 1rem; font-size: 0.875rem; color: #9ca3af; }
+.stats-note { margin-top: 1rem; font-size: 0.9375rem; color: #6b7280; }
 
 @media (prefers-reduced-motion: reduce) {
   .photo-track,
