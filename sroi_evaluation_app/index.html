@@ -26,7 +26,7 @@
                          already spells that out, so repeating it as text was
                          redundant right next to it. -->
                     <div class="flex flex-col min-w-0 leading-tight">
-                        <h1 class="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap">ระบบประเมินผลตอบแทนทางสังคม</h1>
+                        <h1 class="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap"><span class="only-th">ระบบประเมินผลตอบแทนทางสังคม</span><span class="only-en">Social Return Assessment System</span></h1>
                         <span class="text-lg sm:text-[1.85rem] font-bold text-chula whitespace-nowrap">Chula Triple S System</span>
                     </div>
                 </div>
@@ -37,28 +37,17 @@
                 -->
                 <div class="flex items-center gap-6">
                     <nav id="landing-nav" class="hidden md:flex items-center gap-6 text-sm sm:text-base font-medium text-gray-500">
-                        <a href="/index.html" class="hover:text-chula-dark transition-colors">หน้าหลัก</a>
+                        <a href="/index.html" class="hover:text-chula-dark transition-colors"><span class="only-th">หน้าหลัก</span><span class="only-en">Home</span></a>
                         <!-- Hidden once signed in (appState hides #about-nav-link and #about-us-nav-link
                              alongside showing #nav-user) -- public marketing/info content, not
                              something needed while already inside the authenticated app. -->
-                        <!-- "เกี่ยวกับระบบ" with a language menu. Opens on hover AND on keyboard focus
-                             (see .lang-menu in style.css), so it is not mouse-only. The menu sits flush under the link
-                             (padding, not a margin gap) so moving the pointer down to it never closes it. The
-                             wrapper carries the id the landing page uses to hide this link once signed in. -->
-                        <div id="about-nav-link" class="relative group">
-                            <a href="/about.html" class="hover:text-chula-dark transition-colors inline-flex items-center gap-1.5" aria-haspopup="true">
-                                เกี่ยวกับระบบ
-                                <i class="fa-solid fa-chevron-down text-[0.65em] transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"></i>
-                            </a>
-                            <div class="lang-menu absolute left-1/2 top-full pt-3 z-50">
-                                <ul class="min-w-[9.5rem] bg-white rounded-xl shadow-lg border border-gray-100 py-1.5" data-testid="about-lang-menu">
-                                    <li><a href="/about.html?lang=th" data-lang-option="th" class="block px-4 py-2 text-gray-700 hover:bg-chula hover:bg-opacity-10 hover:text-chula-dark">ภาษาไทย</a></li>
-                                    <li><a href="/about.html?lang=en" data-lang-option="en" class="block px-4 py-2 text-gray-700 hover:bg-chula hover:bg-opacity-10 hover:text-chula-dark">English</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <a href="/about-us.html" id="about-us-nav-link" class="hover:text-chula-dark transition-colors">เกี่ยวกับเรา</a>
+                        <a href="/about.html" id="about-nav-link" class="hover:text-chula-dark transition-colors"><span class="only-th">เกี่ยวกับระบบ</span><span class="only-en">About system</span></a>
+                        <a href="/about-us.html" id="about-us-nav-link" class="hover:text-chula-dark transition-colors"><span class="only-th">เกี่ยวกับเรา</span><span class="only-en">About us</span></a>
                     </nav>
+                    <div class="lang-toggle" role="group" aria-label="ภาษา / Language" data-testid="lang-toggle">
+                        <button type="button" data-set-lang="th" aria-pressed="true">TH</button>
+                        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+                    </div>
                     <div id="nav-user" class="hidden flex items-center gap-2">
                         <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-600">
                             <i class="fa-solid fa-user"></i>
@@ -157,37 +146,37 @@
                           photos to ~1000px on the long edge first. Logic: src/lib/landingPhotoWall.js.
                         -->
                         <div class="absolute inset-0 landing-gallery-viewport">
-                            <div id="landing-photo-wall" class="photo-wall" role="group" aria-label="ภาพกิจกรรมของโครงการ"></div>
+                            <div id="landing-photo-wall" class="photo-wall" role="group" aria-label="ภาพกิจกรรมของโครงการ" data-en-aria-label="Project activity photos"></div>
                         </div>
                         <div id="landing-gallery-source" hidden>
-                            <img src="/images/gallery/activity-01-field-visit-group.webp" width="750" height="1000" alt="ทีมวิจัยลงพื้นที่พบชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-02-eco-pot-prototype.webp" width="750" height="1000" alt="ต้นแบบกระถางจากวัสดุเหลือใช้" data-gallery-item>
-                            <img src="/images/gallery/activity-03-machine-demo.webp" width="750" height="1000" alt="สาธิตเครื่องผสมวัสดุ" data-gallery-item>
-                            <img src="/images/gallery/activity-04-collage-community-products.webp" width="1000" height="980" alt="ผลิตภัณฑ์และกิจกรรมของชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-05-collage-farm-produce.webp" width="1000" height="977" alt="พื้นที่เกษตรและผลผลิตของชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-06-weaving-workshop.webp" width="1000" height="750" alt="กิจกรรมจักสานของกลุ่มชุมชน" data-gallery-item>
-                            <img src="/images/SROI_banner_1.jpg" width="1477" height="1108" alt="ลงพื้นที่ประเมินผลโครงการ SROI" data-gallery-item>
-                            <img src="/images/gallery/activity-07-rice-straw-display.webp" width="750" height="1000" alt="ฟางข้าวจากพื้นที่ชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-08-community-meeting.webp" width="1000" height="750" alt="ประชุมร่วมกับผู้แทนชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-09-collage-wood-design.webp" width="1000" height="653" alt="ผลิตภัณฑ์ไม้ออกแบบโดยชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-10-collage-exhibition.webp" width="1000" height="991" alt="นิทรรศการแสดงผลงานโครงการ" data-gallery-item>
-                            <img src="/images/gallery/activity-11-woodwork-workshop.webp" width="388" height="374" alt="ลงพื้นที่เยี่ยมกลุ่มงานไม้" data-gallery-item>
-                            <img src="/images/gallery/activity-12-collage-craft-workshop-a.webp" width="771" height="396" alt="เวิร์กช็อปงานหัตถกรรม" data-gallery-item>
-                            <img src="/images/gallery/activity-13-craft-workshop-a.webp" width="769" height="761" alt="เวิร์กช็อปงานหัตถกรรมร่วมกับชุมชน" data-gallery-item>
-                            <img src="/images/SROI_banner_2.jpg" width="1477" height="1108" alt="ลงพื้นที่ประเมินผลโครงการ SROI" data-gallery-item>
-                            <img src="/images/gallery/activity-14-craft-workshop-b.webp" width="789" height="783" alt="ผู้เข้าร่วมทำงานหัตถกรรม" data-gallery-item>
-                            <img src="/images/gallery/activity-15-collage-field-project.webp" width="1000" height="326" alt="กิจกรรมโครงการในพื้นที่" data-gallery-item>
-                            <img src="/images/gallery/activity-16-collage-community-visit.webp" width="803" height="377" alt="เยี่ยมชมและพูดคุยกับชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-17-collage-handicraft-bags.webp" width="1000" height="642" alt="ผลิตภัณฑ์หัตถกรรมของชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-18-collage-handicraft.webp" width="1000" height="331" alt="งานหัตถกรรมและการแสดงสินค้า" data-gallery-item>
-                            <img src="/images/gallery/activity-19-training-session.webp" width="801" height="374" alt="อบรมเชิงปฏิบัติการ" data-gallery-item>
-                            <img src="/images/gallery/activity-20-online-community.webp" width="1000" height="941" alt="ชุมชนออนไลน์ของโครงการ" data-gallery-item>
-                            <img src="/images/triple-s-diagram.png" width="1254" height="1254" alt="กรอบแนวคิด Chula Triple S System" data-gallery-item data-fit="contain">
-                            <img src="/images/gallery/activity-21-map-application.webp" width="462" height="1000" alt="แผนที่เศรษฐกิจชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-22-collage-food-menu.webp" width="792" height="773" alt="เมนูอาหารและผลิตภัณฑ์ชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-23-group-photo.webp" width="1000" height="563" alt="ภาพหมู่ผู้เข้าร่วมโครงการ" data-gallery-item>
-                            <img src="/images/gallery/activity-24-classroom-workshop-a.webp" width="1000" height="750" alt="การอบรมในห้องเรียน" data-gallery-item>
-                            <img src="/images/gallery/activity-25-classroom-workshop-b.webp" width="1000" height="750" alt="การอบรมการประเมินผลกระทบ" data-gallery-item>
+                            <img src="/images/gallery/activity-01-field-visit-group.webp" width="750" height="1000" alt="ทีมวิจัยลงพื้นที่พบชุมชน" data-en="Research team visiting a community" data-gallery-item>
+                            <img src="/images/gallery/activity-02-eco-pot-prototype.webp" width="750" height="1000" alt="ต้นแบบกระถางจากวัสดุเหลือใช้" data-en="Plant pot prototype from waste material" data-gallery-item>
+                            <img src="/images/gallery/activity-03-machine-demo.webp" width="750" height="1000" alt="สาธิตเครื่องผสมวัสดุ" data-en="Material mixer demonstration" data-gallery-item>
+                            <img src="/images/gallery/activity-04-collage-community-products.webp" width="1000" height="980" alt="ผลิตภัณฑ์และกิจกรรมของชุมชน" data-en="Community products and activities" data-gallery-item>
+                            <img src="/images/gallery/activity-05-collage-farm-produce.webp" width="1000" height="977" alt="พื้นที่เกษตรและผลผลิตของชุมชน" data-en="Community farmland and produce" data-gallery-item>
+                            <img src="/images/gallery/activity-06-weaving-workshop.webp" width="1000" height="750" alt="กิจกรรมจักสานของกลุ่มชุมชน" data-en="Community weaving activity" data-gallery-item>
+                            <img src="/images/SROI_banner_1.jpg" width="1477" height="1108" alt="ลงพื้นที่ประเมินผลโครงการ SROI" data-en="SROI project evaluation field visit" data-gallery-item>
+                            <img src="/images/gallery/activity-07-rice-straw-display.webp" width="750" height="1000" alt="ฟางข้าวจากพื้นที่ชุมชน" data-en="Rice straw from the community" data-gallery-item>
+                            <img src="/images/gallery/activity-08-community-meeting.webp" width="1000" height="750" alt="ประชุมร่วมกับผู้แทนชุมชน" data-en="Meeting with community representatives" data-gallery-item>
+                            <img src="/images/gallery/activity-09-collage-wood-design.webp" width="1000" height="653" alt="ผลิตภัณฑ์ไม้ออกแบบโดยชุมชน" data-en="Wood products designed by the community" data-gallery-item>
+                            <img src="/images/gallery/activity-10-collage-exhibition.webp" width="1000" height="991" alt="นิทรรศการแสดงผลงานโครงการ" data-en="Project exhibition" data-gallery-item>
+                            <img src="/images/gallery/activity-11-woodwork-workshop.webp" width="388" height="374" alt="ลงพื้นที่เยี่ยมกลุ่มงานไม้" data-en="Visiting a woodwork group" data-gallery-item>
+                            <img src="/images/gallery/activity-12-collage-craft-workshop-a.webp" width="771" height="396" alt="เวิร์กช็อปงานหัตถกรรม" data-en="Handicraft workshop" data-gallery-item>
+                            <img src="/images/gallery/activity-13-craft-workshop-a.webp" width="769" height="761" alt="เวิร์กช็อปงานหัตถกรรมร่วมกับชุมชน" data-en="Handicraft workshop with the community" data-gallery-item>
+                            <img src="/images/SROI_banner_2.jpg" width="1477" height="1108" alt="ลงพื้นที่ประเมินผลโครงการ SROI" data-en="SROI project evaluation field visit" data-gallery-item>
+                            <img src="/images/gallery/activity-14-craft-workshop-b.webp" width="789" height="783" alt="ผู้เข้าร่วมทำงานหัตถกรรม" data-en="Participants making handicrafts" data-gallery-item>
+                            <img src="/images/gallery/activity-15-collage-field-project.webp" width="1000" height="326" alt="กิจกรรมโครงการในพื้นที่" data-en="Project activity on site" data-gallery-item>
+                            <img src="/images/gallery/activity-16-collage-community-visit.webp" width="803" height="377" alt="เยี่ยมชมและพูดคุยกับชุมชน" data-en="Visiting and talking with the community" data-gallery-item>
+                            <img src="/images/gallery/activity-17-collage-handicraft-bags.webp" width="1000" height="642" alt="ผลิตภัณฑ์หัตถกรรมของชุมชน" data-en="Community handicraft products" data-gallery-item>
+                            <img src="/images/gallery/activity-18-collage-handicraft.webp" width="1000" height="331" alt="งานหัตถกรรมและการแสดงสินค้า" data-en="Handicrafts and product display" data-gallery-item>
+                            <img src="/images/gallery/activity-19-training-session.webp" width="801" height="374" alt="อบรมเชิงปฏิบัติการ" data-en="Practical training" data-gallery-item>
+                            <img src="/images/gallery/activity-20-online-community.webp" width="1000" height="941" alt="ชุมชนออนไลน์ของโครงการ" data-en="The project’s online community" data-gallery-item>
+                            <img src="/images/triple-s-diagram.png" width="1254" height="1254" alt="กรอบแนวคิด Chula Triple S System" data-en="Chula Triple S System framework" data-gallery-item data-fit="contain">
+                            <img src="/images/gallery/activity-21-map-application.webp" width="462" height="1000" alt="แผนที่เศรษฐกิจชุมชน" data-en="Community economy map" data-gallery-item>
+                            <img src="/images/gallery/activity-22-collage-food-menu.webp" width="792" height="773" alt="เมนูอาหารและผลิตภัณฑ์ชุมชน" data-en="Community food menu and products" data-gallery-item>
+                            <img src="/images/gallery/activity-23-group-photo.webp" width="1000" height="563" alt="ภาพหมู่ผู้เข้าร่วมโครงการ" data-en="Group photo of participants" data-gallery-item>
+                            <img src="/images/gallery/activity-24-classroom-workshop-a.webp" width="1000" height="750" alt="การอบรมในห้องเรียน" data-en="Classroom training" data-gallery-item>
+                            <img src="/images/gallery/activity-25-classroom-workshop-b.webp" width="1000" height="750" alt="การอบรมการประเมินผลกระทบ" data-en="Impact assessment training" data-gallery-item>
                         </div>
                     </div>
                     </div>
@@ -196,38 +185,39 @@
                         <!-- The English line is sized as a multiple of the Thai title (see .hero-name in
                              style.css) so it ends at the "น" of "ตอบแทน" at every breakpoint. -->
                         <p class="hero-rise hero-name-en font-semibold text-chula mb-1" style="--d:0">Chula Triple S System</p>
-                        <h2 class="hero-rise hero-name-th font-bold text-gray-900 mb-3" style="--d:1">ระบบประเมินผลตอบแทนทางสังคม</h2>
+                        <h2 class="hero-rise hero-name-th font-bold text-gray-900 mb-3" style="--d:1"><span class="only-th">ระบบประเมินผลตอบแทนทางสังคม</span><span class="only-en">Social Return Assessment System</span></h2>
                         <p class="hero-rise hero-lead mx-auto lg:mx-0" style="--d:2">
-                            ระบบสนับสนุนการประเมินและบริหารจัดการผลกระทบทางสังคมจากโครงการวิจัย นวัตกรรม และบริการวิชาการของจุฬาลงกรณ์มหาวิทยาลัย
+                            <span class="only-th">ระบบสนับสนุนการประเมินและบริหารจัดการผลกระทบทางสังคมจากโครงการวิจัย นวัตกรรม และบริการวิชาการของจุฬาลงกรณ์มหาวิทยาลัย
 
-                            <br><br>เข้าสู่ระบบเพื่อเริ่มต้นกรอกข้อมูล ประเมินผล และออกรายงานฉบับสมบูรณ์
+                            <br><br>เข้าสู่ระบบเพื่อเริ่มต้นกรอกข้อมูล ประเมินผล และออกรายงานฉบับสมบูรณ์</span>
+                            <span class="only-en">A platform for assessing and managing the social impact of research, innovation and academic service projects at Chulalongkorn University.<br><br>Sign in to enter your data, run the assessment and produce the full report.</span>
                         </p>
                         <div class="hero-rise flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-stretch" style="--d:3" data-testid="landing-auth-actions">
                             <button type="button" onclick="appState.login()" data-testid="login-google-btn" class="hero-btn hero-btn-primary group">
-                                <i class="fa-brands fa-google"></i> เข้าสู่ระบบด้วยบัญชีจุฬาฯ
+                                <i class="fa-brands fa-google"></i> <span class="only-th">เข้าสู่ระบบด้วยบัญชีจุฬาฯ</span><span class="only-en">Sign in with a Chula account</span>
                                 <i class="fa-solid fa-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
                             </button>
                             <button type="button" onclick="appState.showView('view-login')" data-testid="login-password-open-btn" class="hero-btn hero-btn-secondary">
-                                <i class="fa-solid fa-envelope"></i> สมาชิก/บุคคลทั่วไป
+                                <i class="fa-solid fa-envelope"></i> <span class="only-th">สมาชิก/บุคคลทั่วไป</span><span class="only-en">Members / public</span>
                             </button>
                         </div>
                         <p class="hero-rise text-sm text-gray-400 mt-4" style="--d:4">
-                            บุคลากรและนิสิตใช้บัญชีจุฬาฯ &middot; สมาชิกภายนอกใช้อีเมลและรหัสผ่านที่ผู้ดูแลระบบออกให้
+                            <span class="only-th">บุคลากรและนิสิตใช้บัญชีจุฬาฯ &middot; สมาชิกภายนอกใช้อีเมลและรหัสผ่านที่ผู้ดูแลระบบออกให้</span><span class="only-en">Staff and students use a Chula account &middot; External members use the email and password issued by an administrator</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- "More below" cue. In normal flow under the content (not overlaid on it, so it can never sit on the gallery). Not rendered at all until the overview exists; fades out once you scroll. -->
-                <button type="button" id="landing-scroll-cue" data-testid="landing-scroll-cue" class="landing-scroll-cue" aria-label="เลื่อนลงเพื่อดูภาพรวมโครงการ">
-                    <span class="cue-label">เลื่อนลงเพื่อดูภาพรวมโครงการ</span>
+                <button type="button" id="landing-scroll-cue" data-testid="landing-scroll-cue" class="landing-scroll-cue" aria-label="เลื่อนลงเพื่อดูภาพรวมโครงการ" data-en-aria-label="Scroll down to the project overview">
+                    <span class="cue-label"><span class="only-th">เลื่อนลงเพื่อดูภาพรวมโครงการ</span><span class="only-en">Scroll to the project overview</span></span>
                     <span class="cue-mouse" aria-hidden="true"></span>
                 </button>
             </div>
 
             <!-- Side dots: which scene you're on, and a click-to-jump. Large screens only. -->
-            <nav id="landing-section-nav" data-testid="landing-section-nav" class="landing-nav hidden lg:flex" aria-label="ส่วนต่าง ๆ ของหน้า">
-                <button type="button" data-scene="landing-hero" class="landing-nav-dot is-active" aria-label="หน้าแรก"><span class="landing-nav-label">หน้าแรก</span></button>
-                <button type="button" data-scene="landing-stats" class="landing-nav-dot" aria-label="ภาพรวมโครงการ"><span class="landing-nav-label">ภาพรวมโครงการ</span></button>
+            <nav id="landing-section-nav" data-testid="landing-section-nav" class="landing-nav hidden lg:flex" aria-label="ส่วนต่าง ๆ ของหน้า" data-en-aria-label="Page sections">
+                <button type="button" data-scene="landing-hero" class="landing-nav-dot is-active" aria-label="หน้าแรก" data-en-aria-label="Top"><span class="landing-nav-label"><span class="only-th">หน้าแรก</span><span class="only-en">Top</span></span></button>
+                <button type="button" data-scene="landing-stats" class="landing-nav-dot" aria-label="ภาพรวมโครงการ" data-en-aria-label="Project overview"><span class="landing-nav-label"><span class="only-th">ภาพรวมโครงการ</span><span class="only-en">Overview</span></span></button>
             </nav>
 
             <!--
@@ -247,27 +237,27 @@
                     <div class="flex items-center justify-between gap-3 flex-wrap">
                         <p id="landing-stats-heading" class="stats-eyebrow">
                             <span class="stats-eyebrow-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-                            Impact overview &middot; ภาพรวมโครงการในระบบ
+                            Impact overview<span class="only-th"> &middot; ภาพรวมโครงการในระบบ</span>
                         </p>
                         <button type="button" id="landing-stats-reset" data-testid="landing-stats-reset"
                                 class="hidden stats-reset">
-                            <i class="fa-solid fa-rotate-left mr-1"></i>ล้างตัวกรอง
+                            <i class="fa-solid fa-rotate-left mr-1"></i><span class="only-th">ล้างตัวกรอง</span><span class="only-en">Clear filters</span>
                         </button>
                     </div>
 
                     <p id="landing-stats-sentence" data-testid="landing-stats-sentence" class="stats-sentence" aria-live="polite"></p>
 
                     <div class="stats-rail-head">
-                        <h4>หมวดหมู่โครงการ</h4>
-                        <span>เลื่อนดู คลิกเพื่อกรอง</span>
+                        <h4><span class="only-th">หมวดหมู่โครงการ</span><span class="only-en">Project categories</span></h4>
+                        <span><span class="only-th">เลื่อนดู คลิกเพื่อกรอง</span><span class="only-en">Scroll, click to filter</span></span>
                     </div>
                     <div class="stats-rail-wrap">
                         <div id="landing-stats-categories" data-testid="landing-stats-categories" class="stats-rail"></div>
                     </div>
 
                     <div class="stats-rail-head mt-2">
-                        <h4>เป้าหมายการพัฒนาที่ยั่งยืน (SDGs)</h4>
-                        <span>คลิกเพื่อกรองตามเป้าหมาย</span>
+                        <h4><span class="only-th">เป้าหมายการพัฒนาที่ยั่งยืน (SDGs)</span><span class="only-en">Sustainable Development Goals (SDGs)</span></h4>
+                        <span><span class="only-th">คลิกเพื่อกรองตามเป้าหมาย</span><span class="only-en">Click a goal to filter</span></span>
                     </div>
                     <div class="stats-rail-wrap">
                         <div id="landing-stats-sdgs" data-testid="landing-stats-sdgs" class="stats-rail"></div>
@@ -275,11 +265,11 @@
 
                     <div class="stats-footer">
                         <p class="stats-sentence-sm">
-                            โครงการเหล่านี้เชื่อมโยงกับเป้าหมายการพัฒนาที่ยั่งยืน (SDGs) แล้ว
-                            <span class="stats-inline-pill stats-inline-pill-solid"><span id="landing-stats-linked">0</span> เป้าหมาย</span>
-                            จากทั้งหมด 17 เป้าหมายระดับสากล
+                            <span class="only-th">โครงการเหล่านี้เชื่อมโยงกับเป้าหมายการพัฒนาที่ยั่งยืน (SDGs) แล้ว</span><span class="only-en">These projects are linked to</span>
+                            <span class="stats-inline-pill stats-inline-pill-solid"><span id="landing-stats-linked">0</span> <span class="only-th">เป้าหมาย</span><span class="only-en">goals</span></span>
+                            <span class="only-th">จากทั้งหมด 17 เป้าหมายระดับสากล</span><span class="only-en">of the 17 global Sustainable Development Goals</span>
                         </p>
-                        <div id="landing-stats-dots" data-testid="landing-stats-dots" class="stats-dots" role="group" aria-label="เป้าหมาย SDGs 17 ข้อ"></div>
+                        <div id="landing-stats-dots" data-testid="landing-stats-dots" class="stats-dots" role="group" aria-label="เป้าหมาย SDGs 17 ข้อ" data-en-aria-label="The 17 SDGs"></div>
                     </div>
                     <p id="landing-stats-note" class="stats-note"></p>
                 </div>
@@ -292,8 +282,8 @@
                 <p class="text-sm opacity-90">สำหรับบุคลากรและนิสิตจุฬาลงกรณ์มหาวิทยาลัย</p>
             </div> -->
             <div class="p-6 sm:p-10">
-                <h2 class="text-3xl font-bold text-gray-900 mb-2">เข้าสู่ระบบสำหรับสมาชิก</h2>
-                <p class="text-lg text-gray-500 mb-8">Member sign-in (email &amp; password)</p>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2"><span class="only-th">เข้าสู่ระบบสำหรับสมาชิก</span><span class="only-en">Member sign-in</span></h2>
+                <p class="text-lg text-gray-500 mb-8"><span class="only-th">Member sign-in (email &amp; password)</span><span class="only-en">Use your email and password</span></p>
 
                 <!--
                   There is deliberately NO sign-up and NO forgot-password link.
@@ -305,7 +295,7 @@
                 <form data-testid="login-password-form" novalidate
                       onsubmit="appState.loginWithPassword(event); return false;">
                     <div class="mb-6 text-left">
-                        <label for="login-email" class="block text-lg font-medium text-gray-700 mb-2">อีเมล (Email)</label>
+                        <label for="login-email" class="block text-lg font-medium text-gray-700 mb-2"><span class="only-th">อีเมล (Email)</span><span class="only-en">Email</span></label>
                         <input type="email" id="login-email" name="email" required
                                autocomplete="username" inputmode="email" placeholder="you@example.com"
                                data-testid="login-email-input"
@@ -313,14 +303,14 @@
                     </div>
 
                     <div class="mb-3 text-left">
-                        <label for="login-password" class="block text-lg font-medium text-gray-700 mb-2">รหัสผ่าน (Password)</label>
+                        <label for="login-password" class="block text-lg font-medium text-gray-700 mb-2"><span class="only-th">รหัสผ่าน (Password)</span><span class="only-en">Password</span></label>
                         <div class="relative">
                             <input type="password" id="login-password" name="password" required
                                    autocomplete="current-password"
                                    data-testid="login-password-input"
                                    class="w-full px-5 py-3.5 pr-14 text-lg border rounded-xl focus:ring-2 focus:ring-chula outline-none">
                             <button type="button" onclick="appState.togglePasswordVisibility()"
-                                    aria-label="แสดงหรือซ่อนรหัสผ่าน" data-testid="login-password-toggle"
+                                    aria-label="แสดงหรือซ่อนรหัสผ่าน" data-en-aria-label="Show or hide password" data-testid="login-password-toggle"
                                     class="absolute right-4 top-1/2 -translate-y-1/2 text-xl text-gray-400 hover:text-gray-600">
                                 <i class="fa-regular fa-eye" id="login-password-toggle-icon"></i>
                             </button>
@@ -332,23 +322,23 @@
 
                     <button type="submit" id="login-submit" data-testid="login-submit-btn"
                             class="w-full mt-7 bg-chula hover:bg-chula-dark text-white font-semibold text-xl py-4 rounded-xl shadow transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
-                        เข้าสู่ระบบ <i class="fa-solid fa-arrow-right ml-1"></i>
+                        <span class="only-th">เข้าสู่ระบบ</span><span class="only-en">Sign in</span> <i class="fa-solid fa-arrow-right ml-1"></i>
                     </button>
                 </form>
 
                 <p class="text-sm text-gray-500 mt-5">
-                    บัญชีสมาชิกออกให้โดยผู้ดูแลระบบ (Member accounts are issued by an administrator)
+                    <span class="only-th">บัญชีสมาชิกออกให้โดยผู้ดูแลระบบ (Member accounts are issued by an administrator)</span><span class="only-en">Member accounts are issued by an administrator</span>
                 </p>
 
                 <div class="mt-8 pt-6 border-t border-gray-100 space-y-3">
                     <button type="button" onclick="appState.login()" data-testid="login-google-alt-btn"
                             class="text-lg font-semibold text-chula-darker hover:underline">
-                        <i class="fa-brands fa-google mr-1"></i> ใช้บัญชีจุฬาฯ แทน
+                        <i class="fa-brands fa-google mr-1"></i> <span class="only-th">ใช้บัญชีจุฬาฯ แทน</span><span class="only-en">Use a Chula account instead</span>
                     </button>
                     <div>
                         <button type="button" onclick="appState.showView('view-landing')" data-testid="login-back-btn"
                                 class="text-lg text-gray-500 hover:text-chula-dark">
-                            <i class="fa-solid fa-arrow-left mr-1"></i> กลับหน้าหลัก
+                            <i class="fa-solid fa-arrow-left mr-1"></i> <span class="only-th">กลับหน้าหลัก</span><span class="only-en">Back to home</span>
                         </button>
                     </div>
                 </div>

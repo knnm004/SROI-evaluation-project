@@ -20,6 +20,7 @@ import {
 import { initLandingStats } from './lib/landingStats.js';
 import { evaluateCompleteness, STEP_LABELS } from './lib/completeness.js';
 import { SDG_EN, CATEGORY_EN, targetEn } from './lib/formEnglish.js';
+import { showLanguageSwitch } from './lib/i18n.js';
 import { emptyPathway } from './lib/pathwayData.js';
 import {
     initPathwayLists,
@@ -714,6 +715,8 @@ export const appState = {
         // so forms stay easy on the eyes.
         document.body.classList.toggle('landing-bg', viewId === 'view-landing');
         document.body.classList.toggle('login-bg', viewId === 'view-login');
+        // The TH/EN switch is for the public screens; the assessment form shows both languages.
+        showLanguageSwitch(viewId !== 'view-app');
 
         if (viewId === 'view-landing') {
             this.preloadLoginBackground();

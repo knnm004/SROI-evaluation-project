@@ -1277,29 +1277,13 @@ body.login-bg::after {
 :root { --site-header-h: 4.25rem; }            /* h-16 + border: phones keep the compact bar */
 @media (min-width: 640px) { :root { --site-header-h: 5.25rem; } }  /* sm:h-20 + border */
 
-/* ===== Top bar: "เกี่ยวกับระบบ" language menu ======================================== */
-/* Shown while the wrapper (.group) is hovered OR contains keyboard focus, so it is not
-   mouse-only. Opening is instant -- `visibility` flips with no delay, which is what makes
-   the options focusable the moment the trigger is, whatever the frame rate -- while
-   closing keeps `visibility` for the length of the fade so it can actually fade out.
-   padding-top (not a margin) on the menu keeps it touching the trigger's hover area, so
-   moving the pointer down to it never drops the hover. */
-.lang-menu {
-  visibility: hidden;
-  opacity: 0;
-  transform: translate(-50%, 0.25rem);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
-}
-.group:hover > .lang-menu,
-.group:focus-within > .lang-menu {
-  visibility: visible;
-  opacity: 1;
-  transform: translate(-50%, 0);
-  transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .lang-menu { transition: none; }
-}
+/* ===== TH / EN switch (src/lib/i18n.js) ============================================= */
+html:not([lang="en"]) .only-en,
+html[lang="en"] .only-th { display: none !important; }
+.lang-toggle { display: inline-flex; flex-shrink: 0; gap: 2px; padding: 3px; border-radius: 9999px; background: #f3e9ed; }
+.lang-toggle button { padding: 0.2rem 0.7rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 700; color: #6b7280; }
+.lang-toggle button[aria-pressed="true"] { background: #DA5F8E; color: #fff; }
+.lang-toggle.hidden { display: none; }
 
 /* ===== Landing hero: the name block ================================================= */
 /* The Thai title's size comes from --hero-name-size (it was text-2xl / md:text-4xl). The
@@ -1626,7 +1610,9 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .rp-chips-label { font-size: calc(11px * var(--rp-fs)); color: #6b7280; }
 .rp-chip { padding: 0 9px; border-radius: 9999px; background: #fdeaf0; font-size: calc(10.5px * var(--rp-fs)); line-height: 1.7; color: #374151; }
 .rp-chip b { color: var(--rp-accent); }
-.rp-meta { display: flex; align-items: center; gap: 4px; font-size: calc(11px * var(--rp-fs)); color: #6b7280; }
+.rp-meta { display: flex; align-items: flex-start; gap: 4px; font-size: calc(11px * var(--rp-fs)); line-height: 1.6; color: #6b7280; }
+/* The pin sits on the middle of the first line, however many lines the address takes. */
+.rp-meta .rp-pin { width: 1em; height: 1em; margin-top: 0.3em; }
 .rp-ratio { flex: 0 0 auto; padding-left: 20px; border-left: 1px solid #f0d3dc; text-align: right; }
 .rp-ratio-label { font-size: calc(11px * var(--rp-fs)); color: #6b7280; }
 .rp-ratio-value { font-size: calc(40px * var(--rp-fs)); line-height: 1.25; font-weight: 700; color: var(--rp-accent); }
@@ -1756,3 +1742,12 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 
 /* Dashboard and admin: body text at the same 16px as the assessment. */
 .signed-page .text-sm { font-size: 1rem; line-height: 1.5rem; }
+
+/* Phones: make room in the header for the TH / EN switch. */
+@media (max-width: 639px) {
+  header:has(.lang-toggle:not(.hidden)) img { height: 2.25rem; }
+  header:has(.lang-toggle:not(.hidden)) h1 { white-space: normal; font-size: 0.875rem; }
+  header:has(.lang-toggle:not(.hidden)) h1 + span { white-space: normal; font-size: 1rem; }
+  .lang-toggle { flex-direction: column; border-radius: 0.75rem; }
+  .lang-toggle button { padding: 0 0.45rem; border-radius: 0.5rem; }
+}

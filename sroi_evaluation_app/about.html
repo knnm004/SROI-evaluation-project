@@ -22,30 +22,21 @@
                     <img src="/images/chula-logo.png" alt="Chulalongkorn University" class="h-11 sm:h-14 w-auto shrink-0 object-contain">
                     <span class="hidden sm:block w-0.5 h-14 bg-chula-light shrink-0" aria-hidden="true"></span>
                     <div class="flex flex-col min-w-0 leading-tight">
-                        <h1 class="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap">ระบบประเมินผลตอบแทนทางสังคม</h1>
+                        <h1 class="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap"><span class="only-th">ระบบประเมินผลตอบแทนทางสังคม</span><span class="only-en">Social Return Assessment System</span></h1>
                         <span class="text-lg sm:text-[1.85rem] font-bold text-chula whitespace-nowrap">Chula Triple S System</span>
                     </div>
                 </a>
-                <nav class="hidden md:flex items-center gap-6 text-sm sm:text-base font-medium text-gray-500">
-                    <a href="/index.html" class="hover:text-chula-dark transition-colors">หน้าหลัก</a>
-                    <!-- "เกี่ยวกับระบบ" with a language menu. Opens on hover AND on keyboard focus
-                         (see .lang-menu in style.css), so it is not mouse-only. The menu sits flush under the link
-                         (padding, not a margin gap) so moving the pointer down to it never closes it. The
-                         wrapper carries the id the landing page uses to hide this link once signed in. -->
-                    <div class="relative group">
-                        <a href="/about.html" class="text-chula-dark font-semibold inline-flex items-center gap-1.5" aria-haspopup="true" aria-current="page">
-                            เกี่ยวกับระบบ
-                            <i class="fa-solid fa-chevron-down text-[0.65em] transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"></i>
-                        </a>
-                        <div class="lang-menu absolute left-1/2 top-full pt-3 z-50">
-                            <ul class="min-w-[9.5rem] bg-white rounded-xl shadow-lg border border-gray-100 py-1.5" data-testid="about-lang-menu">
-                                <li><a href="/about.html?lang=th" data-lang-option="th" class="block px-4 py-2 text-gray-700 hover:bg-chula hover:bg-opacity-10 hover:text-chula-dark">ภาษาไทย</a></li>
-                                <li><a href="/about.html?lang=en" data-lang-option="en" class="block px-4 py-2 text-gray-700 hover:bg-chula hover:bg-opacity-10 hover:text-chula-dark">English</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <a href="/about-us.html" class="hover:text-chula-dark transition-colors">เกี่ยวกับเรา</a>
+                <div class="flex items-center gap-6">
+                    <nav class="hidden md:flex items-center gap-6 text-sm sm:text-base font-medium text-gray-500">
+                    <a href="/index.html" class="hover:text-chula-dark transition-colors"><span class="only-th">หน้าหลัก</span><span class="only-en">Home</span></a>
+                    <a href="/about.html" class="text-chula-dark font-semibold" aria-current="page"><span class="only-th">เกี่ยวกับระบบ</span><span class="only-en">About system</span></a>
+                    <a href="/about-us.html" class="hover:text-chula-dark transition-colors"><span class="only-th">เกี่ยวกับเรา</span><span class="only-en">About us</span></a>
                 </nav>
+                    <div class="lang-toggle" role="group" aria-label="ภาษา / Language" data-testid="lang-toggle">
+                        <button type="button" data-set-lang="th" aria-pressed="true">TH</button>
+                        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -58,7 +49,7 @@
                 <i class="fa-solid fa-circle-info"></i>
             </div>
             <h2 class="flex flex-col leading-tight font-bold">
-                <span class="text-2xl text-gray-900">ระบบประเมินผลตอบแทนทางสังคม</span>
+                <span class="text-2xl text-gray-900"><span class="only-th">ระบบประเมินผลตอบแทนทางสังคม</span><span class="only-en">Social Return Assessment System</span></span>
                 <span class="text-xl text-chula">Chula Triple S System</span>
             </h2>
         </div>
@@ -70,13 +61,13 @@
              class="brightness-[1.07] saturate-[1.1] w-full max-w-sm mx-auto lg:mx-0 lg:max-w-none lg:w-[28rem] lg:shrink-0">
 
         <div class="min-w-0 lg:flex-1 bg-white border border-gray-200 rounded-2xl p-5 sm:p-8 shadow-sm">
-            <div data-intro-lang="th" class="text-sm sm:text-base text-gray-600 leading-relaxed space-y-4">
+            <div class="only-th text-sm sm:text-base text-gray-600 leading-relaxed space-y-4">
                 <p>Chula Triple S System คือระบบสนับสนุนการประเมินและบริหารจัดการผลกระทบทางสังคมจากโครงการวิจัย นวัตกรรม และบริการวิชาการของจุฬาลงกรณ์มหาวิทยาลัย ออกแบบสำหรับผู้บริหาร นักวิชาการ และนักวิจัย เพื่อช่วยวิเคราะห์เส้นทางการสร้างผลกระทบ กำหนดผลลัพธ์และตัวชี้วัด ติดตามการเปลี่ยนแปลงที่เกิดขึ้น และเชื่อมโยงผลงานกับเป้าหมายการพัฒนาที่ยั่งยืน (SDGs)</p>
                 <p>ระบบช่วยเปลี่ยนข้อมูลจากการดำเนินโครงการให้เป็นหลักฐานเชิงประจักษ์สำหรับพัฒนางาน ขยายผล และนำองค์ความรู้จากการวิจัยและนวัตกรรมไปแก้ไขปัญหาสังคมอย่างยั่งยืน ขณะเดียวกันผู้บริหารสามารถใช้ข้อมูลประกอบการกำหนดนโยบาย จัดสรรทรัพยากร และตัดสินใจเชิงยุทธศาสตร์ เพื่อยกระดับผลกระทบทางสังคมของมหาวิทยาลัยให้เกิดคุณค่าอย่างเป็นรูปธรรม</p>
                 <p>ผู้บริหาร นักวิชาการ นักวิจัย และหน่วยงานที่สนใจแลกเปลี่ยนองค์ความรู้ เรียนรู้แนวทางการประเมินผลกระทบทางสังคม หรือนำ Chula Triple S System ไปประยุกต์ใช้และต่อยอด เพื่อยกระดับคุณค่าจากงานวิจัย นวัตกรรม และบริการวิชาการ</p>
             </div>
 
-            <div data-intro-lang="en" class="hidden text-sm sm:text-base text-gray-600 leading-relaxed space-y-4">
+            <div class="only-en text-sm sm:text-base text-gray-600 leading-relaxed space-y-4">
                 <p>Chula Triple S System is an integrated platform for assessing and managing the social impact of research, innovation, and academic service projects at Chulalongkorn University. Designed for university leaders, academics, and researchers, the system supports impact pathway analysis, outcome and indicator development, change tracking, and alignment with the Sustainable Development Goals (SDGs).</p>
                 <p>The system transforms project data into actionable evidence for improving performance, scaling successful initiatives, and applying research and innovation to sustainable social development. It also enables university leaders to make evidence-informed decisions on policy, resource allocation, and institutional strategy strengthening the university's capacity to create meaningful and measurable social impact.</p>
                 <p>University leaders, academics, researchers, and organisations interested in exchanging and expanding knowledge, learning about social impact assessment, or applying and further developing the Chula Triple S System to enhance the value and impact of research, innovation, and academic services are welcome to get in touch with us.</p>
@@ -86,7 +77,7 @@
 
         <div class="mt-8 text-center">
             <a href="/index.html" class="text-sm font-semibold text-chula-darker hover:underline">
-                <i class="fa-solid fa-arrow-left mr-1"></i> กลับหน้าหลัก
+                <i class="fa-solid fa-arrow-left mr-1"></i> <span class="only-th">กลับหน้าหลัก</span><span class="only-en">Back to home</span>
             </a>
         </div>
     </main>
