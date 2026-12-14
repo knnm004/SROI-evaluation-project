@@ -1737,3 +1737,20 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .rp-table-years tr.rp-hi td:nth-child(odd) { background: #fdf7f9; }
 .rp-table-years tr.rp-hi td:nth-child(even) { background: #ffffff; }
 .rp-table-rows td, .rp-table-years td { border-top-color: #f5f1f2; }
+
+/* English beside the Thai in the assessment form (for readers who do not read Thai). */
+.title-en { margin-left: 0.5rem; font-size: 0.68em; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; display: inline-block; line-height: 1.4; }
+.help-en { display: block; font-weight: 400; opacity: 0.8; } /* SDG sub-targets */
+
+/* Assessment form text at the report's size (about 16px body, nothing under 14px).
+   The report itself sizes in px and is not touched by these. */
+#view-app .text-xs, #recheck-modal .text-xs { font-size: 0.875rem; line-height: 1.375rem; }
+#view-app .text-sm, #recheck-modal .text-sm { font-size: 1rem; line-height: 1.5rem; }
+#view-app .form-label, #view-app .form-control { font-size: 1rem; }
+#view-app h4 { font-size: 1.1875rem; }
+#view-app .framework-tab, #view-app .pathway-check, #view-app .pathway-fixed,
+#view-app .sdg-target-option, #view-app .sdg-target-details summary { font-size: 1rem; line-height: 1.5rem; }
+#view-app .pathway-cell-label, #view-app .map-mode-button, #view-app .map-result-actions button,
+#view-app .pathway-check-tools, #view-app .pathway-fixed-note, #view-app .activity-photo-detail,
+#view-app .activity-photo-action, #view-app .activity-photo-crop, #view-app .boundary-toolbar-note,
+#view-app .sdg-target-count, #view-app .stepper-label, #view-app .sroi-rail-name { font-size: 0.875rem; line-height: 1.375rem; }

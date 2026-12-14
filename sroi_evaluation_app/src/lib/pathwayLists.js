@@ -26,17 +26,17 @@ import {
 /** Column definitions per list, in display order. */
 const COLUMNS = {
     inputs: [
-        { field: 'name',   label: 'ชื่อทุน',          control: 'text',   placeholder: 'เช่น ทุนนวัตกรรมสังคม SiHub' },
-        { field: 'type',   label: 'ประเภททุน',        control: 'select', placeholder: 'เลือกประเภททุน' },
-        { field: 'amount', label: 'จำนวน (บาท)',      control: 'number', placeholder: '0' }
+        { field: 'name',   label: 'ชื่อทุน (Fund name)',          control: 'text',   placeholder: 'เช่น ทุนนวัตกรรมสังคม SiHub' },
+        { field: 'type',   label: 'ประเภททุน (Fund type)',        control: 'select', placeholder: 'เลือกประเภททุน (Select)' },
+        { field: 'amount', label: 'จำนวน (Amount, baht)',      control: 'number', placeholder: '0' }
     ],
     stakeholders: [
-        { field: 'name',   label: 'ผู้มีส่วนได้ส่วนเสีย', control: 'text',   placeholder: 'เช่น ชุมชน กลุ่มเป้าหมาย หน่วยงานรัฐ ผู้ประกอบการ' },
-        { field: 'count',  label: 'จำนวน (กลุ่มเป้าหมาย)', control: 'number', placeholder: '0' }
+        { field: 'name',   label: 'ผู้มีส่วนได้ส่วนเสีย (Stakeholder)', control: 'text',   placeholder: 'เช่น ชุมชน กลุ่มเป้าหมาย หน่วยงานรัฐ ผู้ประกอบการ' },
+        { field: 'count',  label: 'จำนวน (Number in group)', control: 'number', placeholder: '0' }
     ],
     outcomes: [
-        { field: 'change',       label: 'การเปลี่ยนแปลงที่คาดหวัง',             control: 'textarea',          placeholder: 'ระบุว่ากลุ่มเป้าหมายเปลี่ยนแปลงอย่างไร เช่น ทักษะ รายได้ พฤติกรรม คุณภาพชีวิต' },
-        { field: 'stakeholders', label: 'ผู้มีส่วนได้ส่วนเสียที่ได้รับผลลัพธ์', control: 'stakeholderChecks', placeholder: 'ยังไม่มีผู้มีส่วนได้ส่วนเสีย' }
+        { field: 'change',       label: 'การเปลี่ยนแปลงที่คาดหวัง (Expected change)',             control: 'textarea',          placeholder: 'ระบุว่ากลุ่มเป้าหมายเปลี่ยนแปลงอย่างไร เช่น ทักษะ รายได้ พฤติกรรม คุณภาพชีวิต' },
+        { field: 'stakeholders', label: 'ผู้มีส่วนได้ส่วนเสียที่ได้รับผลลัพธ์ (Who it affects)', control: 'stakeholderChecks', placeholder: 'ยังไม่มีผู้มีส่วนได้ส่วนเสีย (No stakeholders yet)' }
     ]
 };
 
@@ -44,6 +44,8 @@ const COLUMNS = {
 const ITEM_NAME = { inputs: 'แหล่งทุน', stakeholders: 'ผู้มีส่วนได้ส่วนเสีย', outcomes: 'ผลลัพธ์' };
 
 const KINDS = Object.keys(PATHWAY_KINDS);
+/** Shown beside each fund type; the stored value stays the Thai one. */
+const FUND_TYPE_EN = { 'ทุนภายนอก': 'External', 'ทุนจากโครงการ': 'Project funds', 'อื่น ๆ': 'Other' };
 const listEl = kind => document.getElementById(`pathway-${kind}-list`);
 
 /** Digits (and at most one dot for amounts) only; the stored value stays a plain string. */
@@ -76,9 +78,9 @@ function controlHTML(kind, column, row, index, disabled, state) {
             </label>`).join('');
         const tools = people.length > 1 && !disabled
             ? `<div class="pathway-check-tools">
-                   <button type="button" data-pathway-tick-all>เลือกทั้งหมด</button>
+                   <button type="button" data-pathway-tick-all>เลือกทั้งหมด (All)</button>
                    <span aria-hidden="true">·</span>
-                   <button type="button" data-pathway-tick-none>ล้าง</button>
+                   <button type="button" data-pathway-tick-none>ล้าง (Clear)</button>
                </div>`
             : '';
         // Text written here before the tick boxes existed, until ticks replace it.
@@ -89,7 +91,7 @@ function controlHTML(kind, column, row, index, disabled, state) {
     }
     if (column.control === 'select') {
         const options = FUND_TYPES.map(type =>
-            `<option value="${escapeHTML(type)}"${type === value ? ' selected' : ''}>${escapeHTML(type)}</option>`
+            `<option value="${escapeHTML(type)}"${type === value ? ' selected' : ''}>${escapeHTML(type)} (${FUND_TYPE_EN[type] ?? ''})</option>`
         ).join('');
         return `<select class="form-control" ${common} ${aria}>
                     <option value=""${value ? '' : ' selected'} disabled>${escapeHTML(column.placeholder)}</option>
@@ -135,7 +137,7 @@ function updateTotal(state) {
     const el = document.querySelector('[data-pathway-total]');
     if (!el) return;
     const total = totalFundAmount(state.pathwayRows?.inputs);
-    el.textContent = total > 0 ? `รวม ${total.toLocaleString('th-TH', { maximumFractionDigits: 2 })} บาท` : '';
+    el.textContent = total > 0 ? `รวม (Total) ${total.toLocaleString('th-TH', { maximumFractionDigits: 2 })} บาท` : '';
 }
 
 /** Under the outcomes: which named stakeholders no change has been ticked for yet (a nudge only). */
@@ -145,7 +147,7 @@ function updateOutcomeHint(state) {
     const covered = new Set(state.pathwayRows.outcomes.flatMap(row => row.stakeholderIds));
     const missing = namedStakeholders(state.pathwayRows).filter(person => !covered.has(person.id));
     el.textContent = missing.length
-        ? `ยังไม่ได้เลือกในผลลัพธ์ใดเลย: ${missing.map(person => person.name).join(', ')}`
+        ? `ยังไม่ได้เลือกในผลลัพธ์ใดเลย (Not in any outcome yet): ${missing.map(person => person.name).join(', ')}`
         : '';
 }
 
