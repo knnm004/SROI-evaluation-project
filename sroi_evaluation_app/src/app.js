@@ -3247,7 +3247,7 @@ export const appState = {
                 <input type="checkbox" data-outcome-text="${this.escapeHTML(text)}" ${chosen.has(text) ? 'checked' : ''} onchange="appState.toggleRowOutcome('${row.id}', this.dataset.outcomeText, this.checked)">
                 <span>${this.escapeHTML(label)}</span>
             </label>`;
-        const heading = title => `<p class="text-[11px] font-bold text-gray-400 mt-1">${title}</p>`;
+        const heading = title => `<p class="text-xs font-bold text-gray-400 mt-1">${title}</p>`;
         // Typed text from before this was a list (or an item since removed in step 3) stays ticked until unticked.
         const legacy = row.pathwayOutcomes.filter(text => !known.has(text)).map(text => box(text, `(ข้อความเดิม) ${text}`)).join('');
         const body = [

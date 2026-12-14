@@ -62,7 +62,6 @@
             <div class="text-sm sm:text-base text-gray-600 leading-relaxed space-y-4">
                 <p>แพลตฟอร์ม Chula Triple S System พัฒนาขึ้นเพื่อใช้เป็นช่องทางการให้ความรู้และใช้ประเมินผลกระทบทางสังคมของโครงการวิจัย จุดเริ่มต้นของโครงการมาจากความตั้งใจของทีมนักวิจัย จุฬาลงกรณ์มหาวิทยาลัย ที่มีเป้าหมายเพื่อพัฒนาระบบการประเมินผลกระทบทางสังคมของโครงการวิจัยของจุฬาลงกรณ์มหาวิทยาลัย และเพื่อประเมินคุณค่าที่เกิดขึ้นของการดำเนินงานโครงการต่าง ๆ ให้เห็นผลกระทบอย่างมีประสิทธิผลและเกิดประโยชน์ต่อชุมชนและสังคมอย่างแท้จริง</p>
                 <p>การใช้งานของแพลตฟอร์มสามารถเข้าถึงและใช้งานได้ง่าย ผู้ใช้สามารถกรอกข้อมูลพื้นฐานของโครงการ เส้นทางผลกระทบ (Impact pathway) พร้อมการพัฒนาตัวชี้วัดในการประเมินผลกระทบทางสังคมของโครงการฯ ที่มีความหลากหลายทั้งด้านสังคมศาสตร์ มนุษยศาสตร์ และวิทยาศาสตร์ ตามเป้าหมายการพัฒนาที่ยั่งยืน (Sustainable Development Goals: SDGs)</p>
-                <p>แพลตฟอร์มนี้ ได้รับการสนับสนุนและพัฒนาอย่างต่อเนื่องจากศูนย์กลางนวัตกรรมทางสังคมแห่งจุฬาลงกรณ์มหาวิทยาลัย (Social Innovation Hub: SiHub) ภายใต้ทุนนวัตกรรมสังคม กองทุนรัชดาภิเษกสมโภช</p>
             </div>
 
             <!--
@@ -71,12 +70,20 @@
               type. English names are kept (as the secondary line) since the old page carried
               them -- the order of each pair matches the Thai list one to one.
             -->
-            <div class="mt-8 pt-6 border-t border-gray-100 grid sm:grid-cols-2 gap-8" data-testid="about-us-credits">
+            <!-- SiHub logo (as wide as the first author's English name) with the supporter credit beside
+                 it, kept close to the logo. -->
+            <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4" data-testid="about-us-supporter">
+                <img src="/images/sihub_logo.JPG" alt="CU Social Innovation Hub (SiHub)" width="1280" height="720"
+                     class="block w-[196px] h-auto shrink-0 rounded-lg" data-testid="about-us-sihub-logo">
+                <div class="min-w-0 text-sm sm:text-base leading-relaxed">
+                    <p class="font-bold text-chula">แพลตฟอร์มนี้ได้รับการสนับสนุนโดย</p>
+                    <p class="text-gray-800">ศูนย์กลางนวัตกรรมทางสังคมแห่งจุฬาลงกรณ์มหาวิทยาลัย (Social Innovation Hub: SiHub)</p>
+                    <p class="text-gray-500">ภายใต้ทุนนวัตกรรมสังคม กองทุนรัชดาภิเษกสมโภช</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-gray-100 grid sm:grid-cols-2 gap-8" data-testid="about-us-credits">
                 <section aria-labelledby="credits-authors">
-                    <!-- SiHub logo, the whole picture, as wide as the first author's English name. It makes
-                         this column the taller one; the developers' list stretches to end level with it. -->
-                    <img src="/images/sihub_logo.JPG" alt="CU Social Innovation Hub (SiHub)" width="1280" height="720"
-                         class="block w-[196px] h-auto mb-3 rounded-lg" data-testid="about-us-sihub-logo">
                     <h3 id="credits-authors" class="flex items-center gap-2 text-base font-bold text-gray-900 mb-3">
                         <i class="fa-solid fa-pen-nib text-chula"></i> ผู้จัดทำ
                     </h3>
@@ -94,11 +101,9 @@
                             <p class="text-sm text-gray-400">Asst. Prof. Dr. Sornnate Areesophonpichet</p>
                         </li>
                     </ul>
-
                 </section>
 
-                <!-- Centred against the taller left column: the spare height is split above and below. -->
-                <section aria-labelledby="credits-developers" class="flex flex-col justify-center">
+                <section aria-labelledby="credits-developers">
                     <h3 id="credits-developers" class="flex items-center gap-2 text-base font-bold text-gray-900 mb-3">
                         <i class="fa-solid fa-code text-chula"></i> ผู้ออกแบบและพัฒนาแพลตฟอร์ม
                     </h3>

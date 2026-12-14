@@ -602,21 +602,21 @@
                     <p class="text-gray-500 mb-6 text-sm">เลือกเป้าหมาย SDGs ที่สอดคล้องกับงานวิจัย เลือกได้มากกว่า 1 ข้อ แล้วเลือกหัวข้อย่อย/target ของ SDG ที่เกี่ยวข้องในแผงด้านขวา</p>
                     <input type="hidden" id="sdg_targets_json" value="{}">
                     
-                    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 mb-6">
-                        <div>
+                    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr] gap-x-6 gap-y-4 mb-6 items-start">
+                        <div class="lg:col-start-1 lg:row-start-1">
                             <label class="form-label">ค้นหา SDGs (Search SDGs)</label>
                             <div class="relative">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
                                 <input type="search" id="sdg-search" class="form-control pl-9" placeholder="ค้นหาด้วยหมายเลข ชื่อเป้าหมาย หรือคำสำคัญ">
                             </div>
                         </div>
-                        <div class="bg-chula bg-opacity-5 border border-chula-light rounded-xl p-4">
+                        <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2 order-last lg:order-none lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto bg-chula bg-opacity-5 border border-chula-light rounded-xl p-4">
                             <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-thumbtack text-chula mr-2"></i>Selected SDGs</h4>
                             <div id="selected-sdgs" class="space-y-3"></div>
                         </div>
-                    </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="sdg-container">
+                        <div class="lg:col-start-1 lg:row-start-2 grid grid-cols-1 sm:grid-cols-2 gap-3" id="sdg-container">
+                        </div>
                     </div>
                 </div>
 
@@ -942,27 +942,27 @@
                                 <h4 class="font-bold text-gray-800 border-l-4 border-chula pl-2 mb-3 text-sm">ห่วงโซ่ผลกระทบ (Impact Pathway)</h4>
                                 <div class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2 text-xs mb-4">
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Inputs</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Inputs</strong>
                                         <div id="r_inputs" class="text-gray-700">-</div>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Activities</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Activities</strong>
                                         <span id="r_activities" class="text-gray-700">-</span>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Outputs</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Outputs</strong>
                                         <span id="r_output" class="text-gray-700">-</span>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Outcomes</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Outcomes</strong>
                                         <div id="r_outcome" class="text-gray-700">-</div>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Impacts</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Impacts</strong>
                                         <span id="r_impact_economic" class="text-gray-700">-</span>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">TOC Statement</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">TOC Statement</strong>
                                         <span id="r_toc_statement" class="text-gray-700">-</span>
                                     </div>
                                 </div>
