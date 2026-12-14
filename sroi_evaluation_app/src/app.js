@@ -19,6 +19,8 @@ import {
 } from './lib/assessmentSnapshot.js';
 import { initLandingStats } from './lib/landingStats.js';
 import { evaluateCompleteness, STEP_LABELS } from './lib/completeness.js';
+import { SDG_EN, CATEGORY_EN, targetEn } from './lib/formEnglish.js';
+import { showLanguageSwitch } from './lib/i18n.js';
 import { emptyPathway } from './lib/pathwayData.js';
 import {
     initPathwayLists,
@@ -713,6 +715,8 @@ export const appState = {
         // so forms stay easy on the eyes.
         document.body.classList.toggle('landing-bg', viewId === 'view-landing');
         document.body.classList.toggle('login-bg', viewId === 'view-login');
+        // The TH/EN switch is for the public screens; the assessment form shows both languages.
+        showLanguageSwitch(viewId !== 'view-app');
 
         if (viewId === 'view-landing') {
             this.preloadLoginBackground();
@@ -858,7 +862,7 @@ export const appState = {
             const value = `SDG ${sdg.id}: ${sdg.title}`;
             const targets = SDG_TARGETS[sdg.id] ?? [];
             const targetSearch = targets.map(target => `${target.code} ${target.title}`).join(' ');
-            const search = `${sdg.id} ${sdg.title} ${sdg.focus} ${targetSearch}`.toLowerCase();
+            const search = `${sdg.id} ${sdg.title} ${sdg.focus} ${SDG_EN[sdg.id]} ${targetSearch}`.toLowerCase();
             html += `
                 <label class="cursor-pointer relative sdg-card" data-sdg-card data-search="${this.escapeHTML(search)}">
                     <input type="checkbox" class="sdg-checkbox peer sr-only" value="${this.escapeHTML(value)}" data-sdg-id="${sdg.id}">
@@ -868,6 +872,7 @@ export const appState = {
                         </div>
                         <div>
                             <span class="font-semibold text-gray-800 leading-tight block">${this.escapeHTML(sdg.title)}</span>
+                            <span class="text-xs font-semibold text-gray-600 leading-snug block">(${SDG_EN[sdg.id]})</span>
                             <span class="text-xs text-gray-500 leading-snug mt-1 block">${this.escapeHTML(sdg.focus)}</span>
                         </div>
                     </div>
@@ -882,9 +887,9 @@ export const appState = {
         if (!select) return;
 
         const options = PROJECT_CATEGORIES
-            .map(category => `<option value="${this.escapeHTML(category.title)}">${this.escapeHTML(category.title)}</option>`)
+            .map(category => `<option value="${this.escapeHTML(category.title)}">${this.escapeHTML(category.title)} (${CATEGORY_EN[category.title] ?? ''})</option>`)
             .join('');
-        select.innerHTML = `<option value="">-- เลือกหมวดหมู่ --</option>${options}`;
+        select.innerHTML = `<option value="">-- เลือกหมวดหมู่ (Select a category) --</option>${options}`;
     },
 
     /** Shows the selected category's sub-category list as a read-only hint -- it is
@@ -1196,11 +1201,11 @@ export const appState = {
             btnNext.classList.toggle('hidden', offerFinalSave);
 
             if (this.currentStep === this.totalSteps - 1) {
-                btnNext.innerHTML = 'ประมวลผลรายงาน <i class="fa-solid fa-file-invoice ml-2"></i>';
+                btnNext.innerHTML = 'ประมวลผลรายงาน (Create report) <i class="fa-solid fa-file-invoice ml-2"></i>';
                 btnNext.classList.remove('bg-chula');
                 btnNext.classList.add('bg-gray-900', 'hover:bg-black');
             } else {
-                btnNext.innerHTML = 'ถัดไป <i class="fa-solid fa-arrow-right ml-2"></i>';
+                btnNext.innerHTML = 'ถัดไป (Next) <i class="fa-solid fa-arrow-right ml-2"></i>';
                 btnNext.classList.add('bg-chula');
                 btnNext.classList.remove('bg-gray-900', 'hover:bg-black');
             }
@@ -1715,7 +1720,7 @@ export const appState = {
                 <span class="text-xs text-gray-500">${this.escapeHTML(feature.properties.levelLabel || 'Boundary')} · ${this.escapeHTML(feature.properties.displayName || '')}</span>
                 <div class="map-result-actions">
                     <button type="button" onclick="appState.selectBoundarySearchResult(${index})">
-                        <i class="fa-solid fa-draw-polygon mr-1"></i>วาง shape และเลือก
+                        <i class="fa-solid fa-draw-polygon mr-1"></i>วาง shape และเลือก (Select)
                     </button>
                 </div>
             </div>
@@ -2172,7 +2177,7 @@ export const appState = {
                 <span class="text-xs text-gray-500">${this.escapeHTML(result.display_name)}</span>
                 <div class="map-result-actions">
                     <button type="button" onclick="appState.selectAreaSearchResult(${index}, 'pin')">
-                        <i class="fa-solid fa-location-dot mr-1"></i>เลือกเป็นจุด
+                        <i class="fa-solid fa-location-dot mr-1"></i>เลือกเป็นจุด (Pin)
                     </button>
                     ${this.parseBounds(result.boundingbox) ? `<button type="button" onclick="appState.selectAreaSearchResult(${index}, 'area')"><i class="fa-solid fa-vector-square mr-1"></i>ใช้ขอบเขตพื้นที่นี้</button>` : ''}
                 </div>
@@ -2423,13 +2428,13 @@ export const appState = {
                     <p class="text-xs text-gray-500">${this.escapeHTML(selectedBoundaries.map(item => item.name).join(', '))}</p>
                     ${bounds ? `<p class="text-xs text-gray-500">SW ${bounds.south.toFixed(4)}, ${bounds.west.toFixed(4)} · NE ${bounds.north.toFixed(4)}, ${bounds.east.toFixed(4)}</p>` : ''}
                 </div>
-                ${lat && lng ? `<a href="${this.getOSMLink(lat, lng)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-chula hover:underline">เปิดใน OSM</a>` : ''}
+                ${lat && lng ? `<a href="${this.getOSMLink(lat, lng)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-chula hover:underline">เปิดใน OSM (Open map)</a>` : ''}
             `;
             return;
         }
 
         if (!lat || !lng) {
-            container.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i>ยังไม่ได้เลือกตำแหน่ง';
+            container.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i>ยังไม่ได้เลือกตำแหน่ง (No location selected)';
             return;
         }
 
@@ -2440,7 +2445,7 @@ export const appState = {
                 ${place && place !== label ? `<p class="text-xs text-gray-500">${this.escapeHTML(place)}</p>` : ''}
                 ${type === 'area' && bounds ? `<p class="text-xs text-gray-500">SW ${bounds.south.toFixed(4)}, ${bounds.west.toFixed(4)} · NE ${bounds.north.toFixed(4)}, ${bounds.east.toFixed(4)}</p>` : ''}
             </div>
-            <a href="${this.getOSMLink(lat, lng)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-chula hover:underline">เปิดใน OSM</a>
+            <a href="${this.getOSMLink(lat, lng)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-chula hover:underline">เปิดใน OSM (Open map)</a>
         `;
     },
 
@@ -2513,15 +2518,15 @@ export const appState = {
                         : `<label class="activity-photo-frame" for="sv_photo_${index + 1}">
                             <div class="activity-photo-placeholder">
                                 <i class="fa-solid fa-image"></i>
-                                <span>รูปที่ ${index + 1}</span>
-                                <small>3:2 แนวนอน</small>
+                                <span>รูปที่ (Photo) ${index + 1}</span>
+                                <small>3:2 แนวนอน (landscape)</small>
                             </div>
                         </label>`
                     }
                     <div class="activity-photo-meta">
                         <div class="min-w-0">
                             <p class="activity-photo-title">${hasImage ? this.escapeHTML(image.name || `ภาพกิจกรรม ${index + 1}`) : `ภาพกิจกรรม ${index + 1}`}</p>
-                            <p class="activity-photo-detail">${hasImage ? this.getActivityImageDetail(image) : 'แนะนำ 1200×800px ขึ้นไป'}</p>
+                            <p class="activity-photo-detail">${hasImage ? this.getActivityImageDetail(image) : 'แนะนำ 1200×800px ขึ้นไป (or larger)'}</p>
                         </div>
                         ${hasImage
                             ? `<div class="activity-photo-actions">
@@ -2538,14 +2543,14 @@ export const appState = {
                     <div class="activity-photo-crop ${hasImage ? '' : 'hidden'}">
                         <div class="activity-photo-crop-label">
                             <i class="fa-solid fa-crop-simple"></i>
-                            <span>ตำแหน่งครอป</span>
+                            <span>ตำแหน่งครอป (Crop)</span>
                         </div>
                         <label class="activity-photo-slider">
-                            <span>แนวนอน</span>
+                            <span>แนวนอน (X)</span>
                             <input type="range" id="sv_photo_crop_x_${index + 1}" min="0" max="100" value="${crop.x}" oninput="appState.updateActivityPhotoCrop(${index}, 'x', this.value)" onchange="appState.scheduleSave()">
                         </label>
                         <label class="activity-photo-slider">
-                            <span>แนวตั้ง</span>
+                            <span>แนวตั้ง (Y)</span>
                             <input type="range" id="sv_photo_crop_y_${index + 1}" min="0" max="100" value="${crop.y}" oninput="appState.updateActivityPhotoCrop(${index}, 'y', this.value)" onchange="appState.scheduleSave()">
                         </label>
                     </div>
@@ -2661,7 +2666,7 @@ export const appState = {
         const counter = document.getElementById('activity-photo-count');
         if (!counter) return;
         const count = this.activityImages.filter(image => image.src).length;
-        counter.textContent = `${count}/6 รูป`;
+        counter.textContent = `${count}/6 รูป (photos)`;
         counter.classList.toggle('activity-photo-count-complete', count === 6);
     },
 
@@ -2681,7 +2686,7 @@ export const appState = {
             preview.innerHTML = '<i class="fa-regular fa-image"></i>';
         }
         remove?.classList.toggle('hidden', !this.projectLogo);
-        if (label) label.textContent = this.projectLogo ? 'เปลี่ยนรูปโลโก้' : 'เลือกรูปโลโก้';
+        if (label) label.textContent = this.projectLogo ? 'เปลี่ยนรูปโลโก้ (Change logo)' : 'เลือกรูปโลโก้ (Choose logo)';
     },
 
     async handleProjectLogoUpload(event) {
@@ -2862,14 +2867,14 @@ export const appState = {
         const targets = SDG_TARGETS[sdg.id] ?? [];
         if (targets.length === 0) return '';
 
-        const targetList = targets.map(target => {
+        const targetList = targets.map((target, targetIndex) => {
             const checked = selectedTargets.has(target.code) ? 'checked' : '';
             return `
                 <label class="sdg-target-option">
                     <input type="checkbox" class="sdg-target-checkbox" data-sdg-id="${sdg.id}" value="${this.escapeHTML(target.code)}" ${checked}>
                     <span>
                         <strong>${this.escapeHTML(target.code)}</strong>
-                        ${this.escapeHTML(target.title)}
+                        ${this.escapeHTML(target.title)}<span class="help-en">${targetEn(sdg.id, targetIndex)}</span>
                     </span>
                 </label>
             `;
@@ -2878,7 +2883,7 @@ export const appState = {
         return `
             <details class="sdg-target-details" open>
                 <summary>
-                    <span>หัวข้อย่อย SDG ${sdg.id}</span>
+                    <span>หัวข้อย่อย SDG ${sdg.id} (Targets)</span>
                     <span class="sdg-target-count" data-sdg-target-count data-sdg-id="${sdg.id}">${selectedTargets.size ? `${selectedTargets.size} selected` : 'optional'}</span>
                 </summary>
                 <div class="sdg-target-list">${targetList}</div>
@@ -2914,7 +2919,7 @@ export const appState = {
 
         if (selected.length === 0) {
             this.setSDGTargetsState({});
-            container.innerHTML = '<p class="text-sm text-gray-500 italic">ยังไม่ได้เลือก SDGs</p>';
+            container.innerHTML = '<p class="text-sm text-gray-500 italic">ยังไม่ได้เลือก SDGs (None selected)</p>';
             return;
         }
 
@@ -2923,11 +2928,11 @@ export const appState = {
                 <div class="flex items-start gap-2 mb-2">
                     <span class="w-7 h-7 rounded-full bg-chula text-white flex items-center justify-center text-xs font-bold flex-shrink-0">${sdg.id}</span>
                     <div>
-                        <p class="text-sm font-semibold text-gray-900">SDG ${sdg.id}: ${this.escapeHTML(sdg.title)}</p>
+                        <p class="text-sm font-semibold text-gray-900">SDG ${sdg.id}: ${this.escapeHTML(sdg.title)} (${SDG_EN[sdg.id]})</p>
                         <p class="text-xs text-gray-500">${this.escapeHTML(sdg.focus)}</p>
                     </div>
                 </div>
-                <label class="form-label">เหตุผลที่เกี่ยวข้องกับโครงการนี้</label>
+                <label class="form-label">เหตุผลที่เกี่ยวข้องกับโครงการนี้ (Why it relates to this project)</label>
                 <textarea rows="2" class="form-control resize-none sdg-reason" data-sdg-id="${sdg.id}" placeholder="ระบุเหตุผลสั้น ๆ ว่า SDG นี้เกี่ยวข้องอย่างไร">${this.escapeHTML(sdg.note)}</textarea>
                 ${this.renderSDGTargetOptions(sdg, sdg.targets)}
             </div>
@@ -3025,11 +3030,11 @@ export const appState = {
                         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                             <div>
                                 <p class="font-bold text-gray-900"><i class="fa-solid fa-table-list text-chula mr-2"></i>${this.escapeHTML(title)}</p>
-                                <p class="text-xs text-gray-500">${stakeholderNames.length ? `ผู้มีส่วนได้ส่วนเสีย: ${this.escapeHTML(stakeholderNames.join(', '))} · ` : ''}PV ${this.formatMoney(result.totalPV)} บาท</p>
+                                <p class="text-xs text-gray-500">${stakeholderNames.length ? `ผู้มีส่วนได้ส่วนเสีย (Stakeholders): ${this.escapeHTML(stakeholderNames.join(', '))} · ` : ''}PV ${this.formatMoney(result.totalPV)} บาท</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                ${stakeholderNames.length > 1 ? `<span class="text-xs font-semibold bg-chula bg-opacity-10 text-chula-darker px-3 py-1 rounded-full"><i class="fa-solid fa-users mr-1"></i>${stakeholderNames.length} กลุ่ม</span>` : ''}
-                                ${this.sroiRows.length > 1 ? `<button type="button" onclick="event.preventDefault(); appState.removeSROIRow('${row.id}')" class="text-xs text-red-600 hover:text-red-800 px-2 py-1"><i class="fa-solid fa-trash-can mr-1"></i>ลบ</button>` : ''}
+                                ${stakeholderNames.length > 1 ? `<span class="text-xs font-semibold bg-chula bg-opacity-10 text-chula-darker px-3 py-1 rounded-full"><i class="fa-solid fa-users mr-1"></i>${stakeholderNames.length} กลุ่ม (groups)</span>` : ''}
+                                ${this.sroiRows.length > 1 ? `<button type="button" onclick="event.preventDefault(); appState.removeSROIRow('${row.id}')" class="text-xs text-red-600 hover:text-red-800 px-2 py-1"><i class="fa-solid fa-trash-can mr-1"></i>ลบ (Delete)</button>` : ''}
                             </div>
                         </div>
                     </summary>
@@ -3038,13 +3043,13 @@ export const appState = {
                             <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-users text-chula mr-2"></i>Stage 1: Stakeholders</h4>
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="form-label">กลุ่มผู้ได้รับผลกระทบ (เลือกได้หลายกลุ่ม)</label>
+                                    <label class="form-label">กลุ่มผู้ได้รับผลกระทบ (Affected groups — choose one or more)</label>
                                     ${this.renderRowStakeholderChecks(row)}
                                 </div>
                                 <div>
-                                    <label class="form-label">ประเภทผู้มีส่วนได้ส่วนเสีย</label>
+                                    <label class="form-label">ประเภทผู้มีส่วนได้ส่วนเสีย (Stakeholder type)</label>
                                     <select class="form-control" data-sroi-row="${row.id}" data-sroi-field="stakeholderType">
-                                        <option value="" ${!row.stakeholderType ? 'selected' : ''}>-- ไม่ระบุ --</option>
+                                        <option value="" ${!row.stakeholderType ? 'selected' : ''}>-- ไม่ระบุ (Not specified) --</option>
                                         <option value="individual" ${row.stakeholderType === 'individual' ? 'selected' : ''}>บุคคล (Individual)</option>
                                         <option value="community" ${row.stakeholderType === 'community' ? 'selected' : ''}>ชุมชน (Community)</option>
                                         <option value="organization" ${row.stakeholderType === 'organization' ? 'selected' : ''}>องค์กร (Organization)</option>
@@ -3053,14 +3058,14 @@ export const appState = {
                             </div>
                         </div>
                         <div>
-                            <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-arrow-right-to-bracket text-chula mr-2"></i>Stage 2: ต้นทุนและ Outcome</h4>
+                            <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-arrow-right-to-bracket text-chula mr-2"></i>Stage 2: ต้นทุนและ Outcome (Cost &amp; Outcome)</h4>
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="form-label">ต้นทุนรวมของโครงการ (จาก Impact Pathway ขั้นที่ 3)</label>
+                                    <label class="form-label">ต้นทุนรวมของโครงการ (Total project cost, from step 3)</label>
                                     ${this.renderProjectCostSummary()}
                                 </div>
                                 <div>
-                                    <label class="form-label">Outcome ที่สร้างผลลัพธ์และผลกระทบ</label>
+                                    <label class="form-label">Outcome ที่สร้างผลลัพธ์และผลกระทบ (Outcome being valued)</label>
                                     ${this.renderRowOutcomeChecks(row)}
                                 </div>
                             </div>
@@ -3069,17 +3074,17 @@ export const appState = {
                             <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-coins text-chula mr-2"></i>Stage 3: Outcome Value</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                 <div>
-                                    ${this.rowInput(row, 'valueUnit', 'หน่วยของสิ่งที่วัด (ต่อ ...)', 'text', 'เช่น คน ครัวเรือน ไร่ กก.', { attrs: 'list="sroi-unit-options" autocomplete="off"' })}
+                                    ${this.rowInput(row, 'valueUnit', 'หน่วยของสิ่งที่วัด (Unit of measure, per …)', 'text', 'เช่น คน ครัวเรือน ไร่ กก.', { attrs: 'list="sroi-unit-options" autocomplete="off"' })}
                                     <p class="text-xs text-gray-500 mt-1">แก้ไขได้ตามสิ่งที่วัด (ไม่ใช่ทุกอย่างวัดต่อคน) -- ใช้เป็นหน่วยของช่องจำนวนและมูลค่าถัดไป</p>
                                 </div>
-                                ${this.rowInput(row, 'monetaryValue', '', 'number', '0.00', { labelHtml: this.unitLabelHtml(row, 'มูลค่าที่เป็นตัวเงินต่อหนึ่งหน่วยผลลัพธ์ (บาท ต่อ ', ' ต่อปี)') })}
-                                ${this.rowInput(row, 'changeDepth', 'จำนวน/ระดับการเปลี่ยนแปลงต่อคน (เพื่อความโปร่งใส)', 'text', 'เช่น รายได้เพิ่ม 20%')}
+                                ${this.rowInput(row, 'monetaryValue', '', 'number', '0.00', { labelHtml: this.unitLabelHtml(row, 'มูลค่าที่เป็นตัวเงินต่อหนึ่งหน่วยผลลัพธ์ (Money value per unit per year) (บาท ต่อ ', ' ต่อปี)') })}
+                                ${this.rowInput(row, 'changeDepth', 'จำนวน/ระดับการเปลี่ยนแปลงต่อคน (Depth of change per person)', 'text', 'เช่น รายได้เพิ่ม 20%')}
                                 ${this.rowInput(row, 'outcomeDescription', 'Outcome description', 'text', 'การเปลี่ยนแปลงที่เกิดขึ้นกับ stakeholder')}
-                                ${this.rowInput(row, 'duration', 'ระยะเวลา outcome (ปี)', 'number', '1-5')}
+                                ${this.rowInput(row, 'duration', 'ระยะเวลา outcome (Duration, years)', 'number', '1-5')}
                                 <div>
-                                    <label class="form-label">เริ่มรับผลประโยชน์ในปีที่</label>
+                                    <label class="form-label">เริ่มรับผลประโยชน์ในปีที่ (Benefits start in year)</label>
                                     <select class="form-control" data-sroi-row="${row.id}" data-sroi-field="startYear">
-                                        ${[0, 1, 2, 3, 4, 5].map(year => `<option value="${year}" ${Number(row.startYear) === year ? 'selected' : ''}>ปีที่ ${year}</option>`).join('')}
+                                        ${[0, 1, 2, 3, 4, 5].map(year => `<option value="${year}" ${Number(row.startYear) === year ? 'selected' : ''}>ปีที่ (Year) ${year}</option>`).join('')}
                                     </select>
                                     <p class="text-xs text-gray-500 mt-1">นับจากปีที่เริ่มดำเนินกิจกรรม (ปีที่ 0 = เริ่มรับผลทันที)</p>
                                 </div>
@@ -3096,30 +3101,30 @@ export const appState = {
                                 ${this.renderAdjustmentField(row, 'deadweight', 'Deadweight', 'ผลที่จะเกิดขึ้นอยู่แล้วแม้ไม่มีการดำเนินงาน')}
                                 ${this.renderAdjustmentField(row, 'displacement', 'Displacement', 'สัดส่วนของประโยชน์ที่โครงการสร้างขึ้นโดยทำให้กลุ่มหรือพื้นที่อื่นสูญเสียประโยชน์')}
                                 ${this.renderAdjustmentField(row, 'attribution', 'Attribution', 'การปรับส่วนที่เกิดจากผู้มีส่วนร่วมรายอื่น หรือสัดส่วนที่ให้เครดิตแก่ปัจจัยหรือผู้ร่วมดำเนินงานอื่น')}
-                                ${this.renderAdjustmentField(row, 'dropoff', 'Drop-off ต่อปี', 'อัตราที่ผลลัพธ์ลดลงในแต่ละปีถัดไป (ถ้ามี)')}
+                                ${this.renderAdjustmentField(row, 'dropoff', 'Drop-off ต่อปี (per year)', 'อัตราที่ผลลัพธ์ลดลงในแต่ละปีถัดไป (ถ้ามี)')}
                             </div>
                         </div>
                         <div>
-                            <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-file-signature text-chula mr-2"></i>หลักฐานและวิธีประเมินมูลค่า</h4>
+                            <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-file-signature text-chula mr-2"></i>หลักฐานและวิธีประเมินมูลค่า (Evidence &amp; valuation)</h4>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label class="form-label"><span class="proxy-step-badge">1</span>หมวดหมู่ปัจจัยผลกระทบทางสังคม</label>
+                                    <label class="form-label"><span class="proxy-step-badge">1</span>หมวดหมู่ปัจจัยผลกระทบทางสังคม (Impact category)</label>
                                     <select class="form-control" data-sroi-row="${row.id}" data-sroi-field="proxyCategory" onchange="appState.refreshProxyPicker('${row.id}')">
-                                        <option value="" ${!row.proxyCategory ? 'selected' : ''}>-- ทุกหมวดหมู่ --</option>
+                                        <option value="" ${!row.proxyCategory ? 'selected' : ''}>-- ทุกหมวดหมู่ (All categories) --</option>
                                         ${Object.entries(PROXY_CATEGORY_LABELS).map(([value, label]) => `<option value="${value}" ${row.proxyCategory === value ? 'selected' : ''}>${this.escapeHTML(label)}</option>`).join('')}
                                     </select>
                                     <p class="text-xs text-gray-500 mt-1">Social impact factor เช่น การแพทย์ เกษตรกรรม การศึกษา -- เลือกเพื่อกรองรายการในข้อ 3</p>
                                 </div>
                                 <div>
-                                    <label class="form-label"><span class="proxy-step-badge">2</span>ประเภท Financial Proxy</label>
+                                    <label class="form-label"><span class="proxy-step-badge">2</span>ประเภท Financial Proxy (Proxy type)</label>
                                     <select class="form-control" data-sroi-row="${row.id}" data-sroi-field="proxyType" onchange="appState.refreshProxyPicker('${row.id}')">
-                                        <option value="" ${!row.proxyType ? 'selected' : ''}>-- ทุกประเภท --</option>
+                                        <option value="" ${!row.proxyType ? 'selected' : ''}>-- ทุกประเภท (All types) --</option>
                                         ${Object.entries(PROXY_TYPE_LABELS).map(([value, label]) => `<option value="${value}" ${row.proxyType === value ? 'selected' : ''}>${this.escapeHTML(label)}</option>`).join('')}
                                     </select>
                                     <p class="text-xs text-gray-500 mt-1">ค่าที่บันทึกจริงของแถวนี้ และใช้กรองรายการในข้อ 3 -- ระบุเองได้หากประเมินมูลค่าด้วยวิธีอื่น</p>
                                 </div>
                                 <div class="relative">
-                                    <label class="form-label"><span class="proxy-step-badge">3</span>เลือก Financial Proxy จากคลัง</label>
+                                    <label class="form-label"><span class="proxy-step-badge">3</span>เลือก Financial Proxy จากคลัง (Pick from the library)</label>
                                     <input type="text" class="form-control"
                                            placeholder="คลิกเพื่อดูรายการทั้งหมด หรือพิมพ์ค้นหา เช่น 'ไก่', 'ค่าจ้าง'"
                                            value="${this.escapeHTML(row.proxyLibraryLabel)}"
@@ -3134,8 +3139,8 @@ export const appState = {
                             </div>
                             ${this.manualProxyRows.has(row.id) ? this.renderManualProxyPanel(row) : ''}
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                                ${this.rowTextarea(row, 'valuationApproach', 'หมายเหตุเพิ่มเติม / วิธีคำนวณ (optional)', 'ที่มาของตัวเลขและวิธีคำนวณ เช่น 2 คน x 6 พื้นที่ x 78,000 บาท/ปี รวมถึงข้อควรระวัง')}
-                                ${this.rowTextarea(row, 'indicatorSource', 'Indicator และแหล่งข้อมูล', 'ระบุว่าจะวัด outcome อย่างไรและใช้ข้อมูลจากแหล่งใด')}
+                                ${this.rowTextarea(row, 'valuationApproach', 'หมายเหตุเพิ่มเติม / วิธีคำนวณ (Notes and method, optional)', 'ที่มาของตัวเลขและวิธีคำนวณ เช่น 2 คน x 6 พื้นที่ x 78,000 บาท/ปี รวมถึงข้อควรระวัง')}
+                                ${this.rowTextarea(row, 'indicatorSource', 'Indicator และแหล่งข้อมูล (Indicator and data source)', 'ระบุว่าจะวัด outcome อย่างไรและใช้ข้อมูลจากแหล่งใด')}
                             </div>
                         </div>
                         <div class="validation-message" id="row-validation-${row.id}"></div>
@@ -3173,9 +3178,9 @@ export const appState = {
         const groups = (this.pathwayRows.stakeholders ?? []).filter(item => String(item.name ?? '').trim());
         const unit = this.unitText(row.valueUnit);
         if (!groups.length) {
-            return `<div class="proxy-manual-panel text-sm text-gray-600">ยังไม่มีผู้มีส่วนได้ส่วนเสียใน Impact Pathway
+            return `<div class="proxy-manual-panel text-sm text-gray-600">ยังไม่มีผู้มีส่วนได้ส่วนเสียใน Impact Pathway (No stakeholders yet)
                 ${row.stakeholderGroup ? `<p class="mt-1">กลุ่มเดิมของแถวนี้: <strong>${this.escapeHTML(row.stakeholderGroup)}</strong></p>` : ''}
-                <button type="button" class="block mt-2 text-chula font-semibold" onclick="appState.goToStep(3); appState.showPathwayPanel('stakeholders')">ไปเพิ่มที่ขั้นที่ 3 &rarr;</button></div>`;
+                <button type="button" class="block mt-2 text-chula font-semibold" onclick="appState.goToStep(3); appState.showPathwayPanel('stakeholders')">ไปเพิ่มที่ขั้นที่ 3 (Add in step 3) &rarr;</button></div>`;
         }
         const ticked = new Set(row.stakeholderIds);
         const boxes = groups.map(item => `
@@ -3188,7 +3193,7 @@ export const appState = {
             ? `<p class="text-xs text-amber-700 mt-1">จำนวนเดิมของแถวนี้ ${this.formatNumber(this.parseNumberValue(row.quantity))} ${this.escapeHTML(unit)} ยังใช้อยู่ จนกว่าจะเลือกกลุ่มจากรายการ</p>`
             : '';
         return `<div class="pathway-checks" role="group">${boxes}</div>
-            <p class="text-sm mt-2">จำนวนที่ได้รับ outcome: <strong>${this.formatNumber(quantity)}</strong> <span data-unit-label="${row.id}">${this.escapeHTML(unit)}</span> <span class="text-xs text-gray-500">(รวมจำนวนของกลุ่มที่เลือก จากขั้นที่ 3)</span></p>${legacy}`;
+            <p class="text-sm mt-2">จำนวนที่ได้รับ outcome (Number reached): <strong>${this.formatNumber(quantity)}</strong> <span data-unit-label="${row.id}">${this.escapeHTML(unit)}</span> <span class="text-xs text-gray-500">(รวมจำนวนของกลุ่มที่เลือก จากขั้นที่ 3)</span></p>${legacy}`;
     },
 
     toggleRowStakeholder(rowId, stakeholderId, checked) {
@@ -3210,13 +3215,13 @@ export const appState = {
         if (!funds.length || !funds.some(item => this.parseNumberValue(item.amount) > 0)) {
             return `<div class="proxy-manual-panel text-sm text-gray-600">${total > 0
                 ? `ต้นทุนเดิมที่กรอกไว้ในแถว: <strong>${this.formatMoney(total)}</strong> บาท (ระบบรุ่นก่อน) — เพิ่มแหล่งทุนที่ขั้นที่ 3 เพื่อใช้ค่าจาก Impact Pathway`
-                : 'ยังไม่มีแหล่งทุนใน Impact Pathway'}
-                <button type="button" class="block mt-2 text-chula font-semibold" onclick="appState.goToStep(3); appState.showPathwayPanel('inputs')">ไปกรอกแหล่งทุนที่ขั้นที่ 3 &rarr;</button></div>`;
+                : 'ยังไม่มีแหล่งทุนใน Impact Pathway (No funding yet)'}
+                <button type="button" class="block mt-2 text-chula font-semibold" onclick="appState.goToStep(3); appState.showPathwayPanel('inputs')">ไปกรอกแหล่งทุนที่ขั้นที่ 3 (Add in step 3) &rarr;</button></div>`;
         }
         const lines = funds.map(item => `
             <li class="flex justify-between gap-3"><span>${this.escapeHTML(String(item.name || '-').trim())}${item.type ? ` <span class="text-gray-500">(${this.escapeHTML(item.type)})</span>` : ''}</span><span class="font-mono">${this.formatMoney(this.parseNumberValue(item.amount))}</span></li>`).join('');
         return `<div class="proxy-manual-panel text-sm"><ul class="space-y-1">${lines}</ul>
-            <p class="flex justify-between border-t border-gray-200 mt-2 pt-2 font-bold"><span>รวมเป็นต้นทุน (บาท)</span><span class="font-mono">${this.formatMoney(total)}</span></p>
+            <p class="flex justify-between border-t border-gray-200 mt-2 pt-2 font-bold"><span>รวมเป็นต้นทุน (Total cost, baht)</span><span class="font-mono">${this.formatMoney(total)}</span></p>
             <p class="text-xs text-gray-500 mt-1">ใช้ร่วมกันทุกแถว (ลงทุนครั้งเดียวได้หลายกลุ่ม) · แก้ไขที่ขั้นที่ 3</p></div>`;
     },
 
@@ -3245,7 +3250,7 @@ export const appState = {
                 <input type="checkbox" data-outcome-text="${this.escapeHTML(text)}" ${chosen.has(text) ? 'checked' : ''} onchange="appState.toggleRowOutcome('${row.id}', this.dataset.outcomeText, this.checked)">
                 <span>${this.escapeHTML(label)}</span>
             </label>`;
-        const heading = title => `<p class="text-[11px] font-bold text-gray-400 mt-1">${title}</p>`;
+        const heading = title => `<p class="text-xs font-bold text-gray-400 mt-1">${title}</p>`;
         // Typed text from before this was a list (or an item since removed in step 3) stays ticked until unticked.
         const legacy = row.pathwayOutcomes.filter(text => !known.has(text)).map(text => box(text, `(ข้อความเดิม) ${text}`)).join('');
         const body = [
@@ -3254,8 +3259,8 @@ export const appState = {
             impacts.length ? heading('Impact (ผลกระทบ)') + impacts.map(item => box(item.text, `${item.text} (${item.group})`)).join('') : ''
         ].join('');
         if (!body.trim()) {
-            return `<div class="proxy-manual-panel text-sm text-gray-600">ยังไม่มี Outcome/Impact ในขั้นที่ 3
-                <button type="button" class="block mt-2 text-chula font-semibold" onclick="appState.goToStep(3); appState.showPathwayPanel('outcomes')">ไปกรอกที่ขั้นที่ 3 &rarr;</button></div>`;
+            return `<div class="proxy-manual-panel text-sm text-gray-600">ยังไม่มี Outcome/Impact ในขั้นที่ 3 (None entered in step 3)
+                <button type="button" class="block mt-2 text-chula font-semibold" onclick="appState.goToStep(3); appState.showPathwayPanel('outcomes')">ไปกรอกที่ขั้นที่ 3 (Go to step 3) &rarr;</button></div>`;
         }
         return `<div class="pathway-checks" role="group">${body}</div>
             <p class="text-xs text-gray-500 mt-1">เลือกได้หลายรายการ จากขั้นที่ 3 (Outcomes และ Impacts) — ระบบติ๊กผู้มีส่วนได้ส่วนเสียของ outcome ที่เลือกให้ (แก้ได้)</p>`;
@@ -3295,7 +3300,7 @@ export const appState = {
                     <input type="number" step="any" min="0" ${mode === 'percent' ? 'max="100"' : ''} class="form-control text-right font-mono" value="${this.escapeHTML(row[field])}" placeholder="0" data-sroi-row="${row.id}" data-sroi-field="${field}" data-adjust-input="${row.id}:${field}">
                     <select class="form-control" style="width:auto" data-sroi-row="${row.id}" data-sroi-field="${field}Mode" aria-label="${this.escapeHTML(label)}: หน่วยที่กรอก">
                         <option value="percent" ${mode === 'percent' ? 'selected' : ''}>%</option>
-                        <option value="number" ${mode === 'number' ? 'selected' : ''}>จำนวน</option>
+                        <option value="number" ${mode === 'number' ? 'selected' : ''}>จำนวน (number)</option>
                     </select>
                 </div>
                 <p class="text-xs text-gray-500 mt-1">${this.escapeHTML(hint)}</p>
@@ -3390,7 +3395,7 @@ export const appState = {
             <div class="sroi-rail-list">
                 ${blocks}
                 <button type="button" class="sroi-rail-add" onclick="appState.addSROIRow()" aria-label="เพิ่ม outcome row">
-                    <span class="sroi-rail-add-icon">+</span>เพิ่ม outcome row
+                    <span class="sroi-rail-add-icon">+</span>เพิ่ม outcome row (Add)
                 </button>
             </div>`;
         this.attachSROIRailScrollSpy();
@@ -3531,7 +3536,7 @@ export const appState = {
 
         const otherButton = `
             <button type="button" class="proxy-picker-item proxy-picker-other" onclick="appState.openManualProxy('${rowId}')">
-                <span class="font-semibold">+ อื่น ๆ (กรอกเอง)</span>
+                <span class="font-semibold">+ อื่น ๆ (กรอกเอง · Other, enter your own)</span>
                 <span class="text-xs text-gray-500">ไม่พบตัวชี้วัดที่ต้องการ? เพิ่มค่าแทนมูลค่าเองได้</span>
             </button>`;
 
@@ -3607,45 +3612,45 @@ export const appState = {
         const proxyType = row.proxyType || 'other';
         return `
             <div class="proxy-manual-panel mt-4" data-manual-panel="${row.id}">
-                <h5 class="font-bold text-gray-900"><i class="fa-solid fa-pen-to-square text-chula mr-2"></i>อื่น ๆ: เพิ่มค่าแทนมูลค่าเอง</h5>
+                <h5 class="font-bold text-gray-900"><i class="fa-solid fa-pen-to-square text-chula mr-2"></i>อื่น ๆ: เพิ่มค่าแทนมูลค่าเอง (Add your own proxy)</h5>
                 <p class="text-sm text-gray-700 mt-1">กรณีที่ตัวชี้วัดที่ท่านต้องการไม่ปรากฏในระบบ ท่านสามารถเพิ่มค่าแทนมูลค่าเองได้</p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
                     <div class="md:col-span-3">
-                        <label class="form-label">ชื่อตัวชี้วัด / ค่าแทนมูลค่า *</label>
+                        <label class="form-label">ชื่อตัวชี้วัด / ค่าแทนมูลค่า (Name) *</label>
                         <input type="text" class="form-control" ${field('indicator')} placeholder="เช่น ค่าเดินทางไปโรงพยาบาลที่ลดลง">
                     </div>
                     <div>
-                        <label class="form-label">หมวดหมู่ปัจจัยผลกระทบทางสังคม</label>
+                        <label class="form-label">หมวดหมู่ปัจจัยผลกระทบทางสังคม (Impact category)</label>
                         <select class="form-control" ${field('category')}>
                             ${Object.entries(PROXY_CATEGORY_LABELS).map(([value, label]) => `<option value="${value}" ${category === value ? 'selected' : ''}>${this.escapeHTML(label)}</option>`).join('')}
                         </select>
                     </div>
                     <div>
-                        <label class="form-label">ประเภท Financial Proxy</label>
+                        <label class="form-label">ประเภท Financial Proxy (Proxy type)</label>
                         <select class="form-control" ${field('proxyType')}>
                             ${Object.entries(PROXY_TYPE_LABELS).map(([value, label]) => `<option value="${value}" ${proxyType === value ? 'selected' : ''}>${this.escapeHTML(label)}</option>`).join('')}
                         </select>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="form-label">มูลค่า (บาท) *</label>
+                            <label class="form-label">มูลค่า (Value, baht) *</label>
                             <input type="number" min="0" step="any" class="form-control text-right font-mono" ${field('amount')} placeholder="0.00">
                         </div>
                         <div>
-                            <label class="form-label">ต่อ (หน่วย) *</label>
+                            <label class="form-label">ต่อ (Per unit) *</label>
                             <input type="text" class="form-control" list="sroi-unit-options" autocomplete="off" ${field('unit')} value="${this.escapeHTML(row.valueUnit)}">
                         </div>
                     </div>
                     <div class="md:col-span-3">
-                        <label class="form-label">ที่มา / วิธีคำนวณ</label>
+                        <label class="form-label">ที่มา / วิธีคำนวณ (Source / method)</label>
                         <textarea rows="2" class="form-control resize-none" ${field('sourceNote')} placeholder="เช่น 2 คน x 6 พื้นที่ x 78,000 บาท/ปี (แหล่งข้อมูล ปี)"></textarea>
                     </div>
                 </div>
                 <p class="text-sm text-gray-600 mt-3"><i class="fa-solid fa-circle-info text-chula mr-1"></i>Financial proxy ที่ท่านกรอกเข้ามาจะถูกเก็บไว้และนำไปศึกษาเพื่อพัฒนาระบบต่อไปในอนาคต</p>
                 <p class="text-sm text-red-600 mt-2 hidden" data-manual-error="${row.id}"></p>
                 <div class="flex flex-wrap gap-3 mt-3">
-                    <button type="button" onclick="appState.submitManualProxy('${row.id}')" class="bg-chula hover:bg-chula-dark text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">ใช้ค่านี้และส่งเข้าคลังเพื่อตรวจสอบ</button>
-                    <button type="button" onclick="appState.closeManualProxy('${row.id}')" class="px-4 py-2 rounded-lg text-sm font-semibold border border-gray-200 text-gray-600 hover:bg-gray-50">ยกเลิก</button>
+                    <button type="button" onclick="appState.submitManualProxy('${row.id}')" class="bg-chula hover:bg-chula-dark text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">ใช้ค่านี้และส่งเข้าคลังเพื่อตรวจสอบ (Use and submit)</button>
+                    <button type="button" onclick="appState.closeManualProxy('${row.id}')" class="px-4 py-2 rounded-lg text-sm font-semibold border border-gray-200 text-gray-600 hover:bg-gray-50">ยกเลิก (Cancel)</button>
                 </div>
             </div>`;
     },
@@ -3824,7 +3829,7 @@ export const appState = {
             : `<tr class="border-t"><td class="px-2 py-1.5">Present value factor (discount rate ${(rate * 100).toFixed(2)}%)</td>${years.map(y => `<td class="px-2 py-1.5 text-right font-mono">${(1 / Math.pow(1 + rate, y)).toFixed(4)}</td>`).join('')}<td></td></tr>`;
 
         if (!calc.rows.length) {
-            return '<p class="text-sm text-gray-500 italic">ยังไม่มี outcome row ที่นำมาคำนวณ</p>';
+            return '<p class="text-sm text-gray-500 italic">ยังไม่มี outcome row ที่นำมาคำนวณ (No rows to calculate)</p>';
         }
         return `
             <div class="overflow-x-auto border border-gray-200 rounded-xl bg-white">
@@ -3888,13 +3893,13 @@ export const appState = {
             ['discountRate', 'Discount rate']
         ];
 
-        if (this.getProjectInvestment() <= 0) messages.push('ยังไม่มีต้นทุน: กรอกแหล่งทุนและจำนวนเงินที่ Impact Pathway (ขั้นที่ 3)');
+        if (this.getProjectInvestment() <= 0) messages.push('ยังไม่มีต้นทุน: กรอกแหล่งทุนและจำนวนเงินที่ Impact Pathway (ขั้นที่ 3) (No cost yet: add funding in step 3)');
         const unit = this.unitText(row.valueUnit);
-        if (!this.rowStakeholderNames(row).length) messages.push('เลือกผู้มีส่วนได้ส่วนเสียที่ได้รับ outcome อย่างน้อย 1 กลุ่ม (จำนวนดึงจากขั้นที่ 3)');
-        else if (quantity <= 0) messages.push(`จำนวนที่ได้รับ outcome เป็น 0: กรอกจำนวนของกลุ่มที่เลือกที่ขั้นที่ 3 (${unit})`);
-        if (!row.pathwayOutcome) messages.push('เลือก Outcome ที่สร้างผลลัพธ์และผลกระทบจาก Impact Pathway');
-        if (result.monetaryValue <= 0) messages.push('กรอกมูลค่าที่เป็นตัวเงินต่อหนึ่งหน่วยผลลัพธ์');
-        if (duration < 1 || duration > 5) messages.push('ระยะเวลา outcome ต้องอยู่ระหว่าง 1-5 ปี');
+        if (!this.rowStakeholderNames(row).length) messages.push('เลือกผู้มีส่วนได้ส่วนเสียที่ได้รับ outcome อย่างน้อย 1 กลุ่ม (จำนวนดึงจากขั้นที่ 3) (Choose at least one stakeholder group)');
+        else if (quantity <= 0) messages.push(`จำนวนที่ได้รับ outcome เป็น 0: กรอกจำนวนของกลุ่มที่เลือกที่ขั้นที่ 3 (${unit}) (Number reached is 0: enter head-counts in step 3)`);
+        if (!row.pathwayOutcome) messages.push('เลือก Outcome ที่สร้างผลลัพธ์และผลกระทบจาก Impact Pathway (Choose an outcome)');
+        if (result.monetaryValue <= 0) messages.push('กรอกมูลค่าที่เป็นตัวเงินต่อหนึ่งหน่วยผลลัพธ์ (Enter the money value per unit)');
+        if (duration < 1 || duration > 5) messages.push('ระยะเวลา outcome ต้องอยู่ระหว่าง 1-5 ปี (Duration must be 1-5 years)');
         percentageFields.forEach(([field, label]) => {
             const value = this.parseNumberValue(row[field]);
             const asNumber = row[`${field}Mode`] === 'number';
@@ -3920,7 +3925,7 @@ export const appState = {
             const el = document.getElementById(`row-validation-${row.id}`);
             if (el) {
                 el.className = 'validation-message validation-neutral';
-                el.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i>แถวนี้ยังว่าง ระบบจะยังไม่นำไปรวมในการคำนวณ';
+                el.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i>แถวนี้ยังว่าง ระบบจะยังไม่นำไปรวมในการคำนวณ (Empty row, not counted)';
             }
         });
 
@@ -3932,7 +3937,7 @@ export const appState = {
                 el.className = messages.length ? 'validation-message validation-error' : 'validation-message validation-ok';
                 el.innerHTML = messages.length
                     ? `<i class="fa-solid fa-triangle-exclamation mr-1"></i>${messages.map(message => this.escapeHTML(message)).join(' · ')}`
-                    : '<i class="fa-solid fa-circle-check mr-1"></i>ข้อมูลแถวนี้พร้อมคำนวณ';
+                    : '<i class="fa-solid fa-circle-check mr-1"></i>ข้อมูลแถวนี้พร้อมคำนวณ (Row ready)';
             }
             messages.forEach(message => allMessages.push({ rowNumber, message }));
         });
@@ -3960,7 +3965,7 @@ export const appState = {
             const hasBlockingIssue = activeRows.length === 0 || allMessages.length > 0;
             panel.className = hasBlockingIssue ? 'sroi-validation-panel sroi-validation-panel-error' : 'sroi-validation-panel sroi-validation-panel-ok';
             icon.className = hasBlockingIssue ? 'fa-solid fa-circle-exclamation mt-1' : 'fa-solid fa-circle-check mt-1';
-            title.innerText = hasBlockingIssue ? 'ต้องแก้ก่อนประมวลผลรายงาน' : 'ข้อมูลพร้อมคำนวณ';
+            title.innerText = hasBlockingIssue ? 'ต้องแก้ก่อนประมวลผลรายงาน (Fix before creating the report)' : 'ข้อมูลพร้อมคำนวณ (Ready to calculate)';
         }
         return allMessages;
     },
@@ -3990,12 +3995,12 @@ export const appState = {
                 <td class="px-2 py-1 text-right font-mono">${this.formatMoney(result.totalPV)}</td>
             </tr>
         `;
-        }).join('') || '<tr class="border-t"><td colspan="4" class="px-2 py-3 text-center text-gray-500">ยังไม่มี outcome row ที่นำมาคำนวณ</td></tr>';
+        }).join('') || '<tr class="border-t"><td colspan="4" class="px-2 py-3 text-center text-gray-500">ยังไม่มี outcome row ที่นำมาคำนวณ (No rows to calculate)</td></tr>';
 
         container.innerHTML = `
             <div class="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-4">
                 <div class="bg-gray-50 rounded-lg border border-gray-100 p-4">
-                    <h5 class="font-bold text-gray-900 mb-2">สูตรที่ใช้</h5>
+                    <h5 class="font-bold text-gray-900 mb-2">สูตรที่ใช้ (Formulas)</h5>
                     <div class="space-y-2 text-xs text-gray-600 leading-relaxed">
                         <p>1. มูลค่ารายปี = Quantity x Monetary value</p>
                         <p>2. หัก Deadweight, Displacement และ Attribution</p>
@@ -4606,7 +4611,7 @@ export const appState = {
                 html += `<div>
                     <button type="button" onclick="appState.jumpToStepFromRecheck(${step})"
                             class="font-semibold text-chula-darker hover:underline text-left">
-                        ขั้นตอน ${step}: ${escapeHTML(STEP_LABELS[step] ?? '')}
+                        ขั้นตอน (Step) ${step}: ${escapeHTML(STEP_LABELS[step] ?? '')}
                         <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
                     </button>
                     <ul class="list-disc list-inside text-gray-600">

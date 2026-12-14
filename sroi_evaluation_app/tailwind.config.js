@@ -21,6 +21,10 @@ module.exports = {
         sans: ['ChulaCharasNew', 'sans-serif'],
         mono: ['ChulaCharasNew', 'sans-serif'],
       },
+      // 14px is the smallest text anywhere (readers over 40); Tailwind's own xs is 12px.
+      fontSize: {
+        xs: ['0.875rem', { lineHeight: '1.375rem' }],
+      },
       colors: {
         chula: {
           light: '#f8b4c4',

@@ -14,6 +14,8 @@
  */
 
 const SOURCE_ID = 'landing-gallery-source';
+import { bi, isEnglish, t } from './i18n.js';
+
 const WALL_ID = 'landing-photo-wall';
 
 /** Extreme shapes (3-photo strips) are limited so no tile is a sliver; the lightbox shows all. */
@@ -40,6 +42,7 @@ export function initLandingPhotoWall() {
         return {
             src: img.getAttribute('src'),
             alt: img.getAttribute('alt') || '',
+            altEn: img.dataset.en || '',
             contain: img.dataset.fit === 'contain',
             ratio: Math.min(MAX_RATIO, Math.max(MIN_RATIO, natural))
         };
@@ -103,12 +106,19 @@ export function initLandingPhotoWall() {
             tile.tabIndex = -1;
             tile.setAttribute('aria-hidden', 'true');
         } else {
-            tile.setAttribute('aria-label', photo.alt ? `ดูภาพใหญ่: ${photo.alt}` : 'ดูภาพใหญ่');
+            tile.dataset.enAriaLabel = `View larger: ${photo.altEn}`;
+            tile.setAttribute('aria-label', isEnglish() ? tile.dataset.enAriaLabel : `ดูภาพใหญ่: ${photo.alt}`);
+            tile.dataset.thAriaLabel = `ดูภาพใหญ่: ${photo.alt}`;
         }
 
         const img = document.createElement('img');
         img.src = photo.src;
-        img.alt = isCopy ? '' : photo.alt;
+        img.alt = isCopy ? '' : t(photo.alt, photo.altEn);
+        if (!isCopy) {
+            // Swapped on a TH/EN change by i18n.js.
+            img.dataset.thAlt = photo.alt;
+            img.dataset.enAlt = photo.altEn;
+        }
         img.decoding = 'async';
         // The first photos load at once; the rest as the drift brings them near.
         img.loading = photoIndex < 6 ? 'eager' : 'lazy';
@@ -121,7 +131,7 @@ export function initLandingPhotoWall() {
         if (photo.alt && !isCopy) {
             const caption = document.createElement('span');
             caption.className = 'photo-caption';
-            caption.textContent = photo.alt;
+            caption.append(bi(photo.alt, photo.altEn));
             tile.append(caption);
         }
 
@@ -181,7 +191,7 @@ function ensureLightbox() {
         state.index = (index + total) % total;
         const photo = state.photos[state.index];
         img.src = photo.src;
-        img.alt = photo.alt;
+        img.alt = t(photo.alt, photo.altEn);
         counter.textContent = `${state.index + 1} / ${total}`;
         prevBtn.hidden = nextBtn.hidden = total < 2;
     };

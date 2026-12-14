@@ -79,7 +79,7 @@
   }
 
   .sdg-target-count {
-    @apply rounded-full bg-white border border-gray-200 px-2 py-0.5 text-[11px] font-semibold text-gray-500 whitespace-nowrap;
+    @apply rounded-full bg-white border border-gray-200 px-2 py-0.5 text-xs font-semibold text-gray-500 whitespace-nowrap;
   }
 
   .sdg-target-list {
@@ -535,7 +535,7 @@
   inset: auto 0 0 0;
   padding: 1.6rem 0.7rem 0.55rem;
   text-align: left;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.5;
   color: #fff;
@@ -606,7 +606,7 @@
   bottom: 0.9rem;
   transform: translateX(-50%);
   padding: 0.2rem 0.8rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #fff;
   background: rgba(0, 0, 0, 0.45);
@@ -654,7 +654,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -746,7 +746,7 @@
   margin-top: 2rem;
 }
 .stats-rail-head h4 { font-size: 1.05rem; font-weight: 700; color: #1f2937; }
-.stats-rail-head span { font-size: 0.8rem; color: #9ca3af; }
+.stats-rail-head span { font-size: 0.875rem; color: #9ca3af; }
 
 .stats-rail-wrap { position: relative; margin-inline: -0.5rem; }
 .stats-rail {
@@ -891,7 +891,7 @@
   font-variant-numeric: tabular-nums;
   color: color-mix(in srgb, var(--tone) 82%, #000);
 }
-.cat-unit { font-size: 0.85rem; color: #6b7280; }
+.cat-unit { font-size: 0.875rem; color: #6b7280; }
 .cat-card .rail-bar { background: color-mix(in srgb, var(--tone) 13%, #fff); }
 .cat-card .rail-bar-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 60%, #fff), var(--tone)); }
 .cat-card.is-selected {
@@ -906,19 +906,17 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 9.75rem;
-  height: 13rem;
-  padding: 1rem 1rem 1.6rem;
+  width: 10rem;
+  height: 15.5rem;
+  padding: 0.9rem 1rem 1.6rem;
   border-radius: 1.4rem;
   color: #fff;
-  background:
-    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.38), transparent 55%),
-    linear-gradient(165deg, var(--c), color-mix(in srgb, var(--c) 58%, #000));
+  background: var(--c); /* flat, as on the SDG wheel */
   box-shadow: 0 18px 32px -18px var(--c);
 }
 .stat-sdg-card:hover { box-shadow: 0 28px 44px -16px var(--c); }
 .sdg-num {
-  font-size: 3.6rem;
+  font-size: 2.6rem;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -928,7 +926,7 @@
 }
 .stat-sdg-card:hover .sdg-num { transform: scale(1.14); }
 .sdg-title {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   /* Same Thai tone-mark clipping as .cat-name above -- see the note there. */
   line-height: 1.65;
@@ -940,14 +938,19 @@
   overflow: hidden;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
 }
+/* Shows rows 98-300 of the 320px square icon: the pictogram alone, on the tile's own colour. */
+.sdg-art { display: block; width: 6.75rem; align-self: center; aspect-ratio: 320 / 202; overflow: hidden; }
+.sdg-art img { display: block; width: 100%; height: auto; margin-top: -30.625%; pointer-events: none; }
+/* hide everything above row 132 */
+.sdg-art img.has-long-title { clip-path: inset(41.25% 0 0 0); }
+.sdg-art.is-missing { visibility: hidden; }
 .sdg-foot { display: flex; align-items: baseline; gap: 0.35rem; }
 .sdg-count { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sdg-unit { font-size: 0.72rem; opacity: 0.9; }
+.sdg-unit { font-size: 0.875rem; opacity: 0.9; }
 .stat-sdg-card .rail-bar { background: rgba(255, 255, 255, 0.28); }
 .stat-sdg-card .rail-bar-fill { background: #fff; }
 .stat-sdg-card.is-selected { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--c), 0 26px 44px -14px var(--c); }
 .stat-sdg-card.is-dim { opacity: 0.42; filter: saturate(0.6); }
-.stat-sdg-card.is-empty { opacity: 0.45; }
 
 /* Entrance: cards fly in from the right, staggered, when the section scrolls into view.
    `backwards` (not `both`) on purpose -- it only styles the pre-start delay, then lets go,
@@ -995,8 +998,7 @@
 .stats-dot:focus-visible { outline: 2px solid #DA5F8E; outline-offset: 3px; }
 .stats-dot.is-selected { transform: scale(1.75); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
 .stats-dot.is-dim { opacity: 0.28; }
-.stats-dot.is-empty { opacity: 0.3; }
-.stats-note { margin-top: 1rem; font-size: 0.75rem; color: #9ca3af; }
+.stats-note { margin-top: 1rem; font-size: 0.875rem; color: #9ca3af; }
 
 @media (prefers-reduced-motion: reduce) {
   .photo-track,
@@ -1134,7 +1136,7 @@ html:has(body.landing-bg) { scroll-padding-top: calc(var(--site-header-h) + 0.75
   align-self: center;
   margin-top: 1.75rem;
   padding: 0.25rem 0.75rem;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: #b8506a;
@@ -1205,7 +1207,7 @@ html:has(body.landing-bg) { scroll-padding-top: calc(var(--site-header-h) + 0.75
   right: 1.5rem;
   top: 50%;
   padding: 0.25rem 0.7rem;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
   color: #fff;
@@ -1275,29 +1277,13 @@ body.login-bg::after {
 :root { --site-header-h: 4.25rem; }            /* h-16 + border: phones keep the compact bar */
 @media (min-width: 640px) { :root { --site-header-h: 5.25rem; } }  /* sm:h-20 + border */
 
-/* ===== Top bar: "เกี่ยวกับระบบ" language menu ======================================== */
-/* Shown while the wrapper (.group) is hovered OR contains keyboard focus, so it is not
-   mouse-only. Opening is instant -- `visibility` flips with no delay, which is what makes
-   the options focusable the moment the trigger is, whatever the frame rate -- while
-   closing keeps `visibility` for the length of the fade so it can actually fade out.
-   padding-top (not a margin) on the menu keeps it touching the trigger's hover area, so
-   moving the pointer down to it never drops the hover. */
-.lang-menu {
-  visibility: hidden;
-  opacity: 0;
-  transform: translate(-50%, 0.25rem);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
-}
-.group:hover > .lang-menu,
-.group:focus-within > .lang-menu {
-  visibility: visible;
-  opacity: 1;
-  transform: translate(-50%, 0);
-  transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .lang-menu { transition: none; }
-}
+/* ===== TH / EN switch (src/lib/i18n.js) ============================================= */
+html:not([lang="en"]) .only-en,
+html[lang="en"] .only-th { display: none !important; }
+.lang-toggle { display: inline-flex; flex-shrink: 0; gap: 2px; padding: 3px; border-radius: 9999px; background: #f3e9ed; }
+.lang-toggle button { padding: 0.2rem 0.7rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 700; color: #6b7280; }
+.lang-toggle button[aria-pressed="true"] { background: #DA5F8E; color: #fff; }
+.lang-toggle.hidden { display: none; }
 
 /* ===== Landing hero: the name block ================================================= */
 /* The Thai title's size comes from --hero-name-size (it was text-2xl / md:text-4xl). The
@@ -1352,11 +1338,11 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
   border-radius: 9999px;
   background: color-mix(in srgb, #DA5F8E 12%, #fff);
   color: #B83A6B;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 .pathway-cell { grid-column: 2; display: block; min-width: 0; }
-.pathway-cell-label { display: block; margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 600; color: #374151; }
+.pathway-cell-label { display: block; margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 600; color: #374151; }
 .pathway-remove {
   grid-column: 3;
   grid-row: 1;
@@ -1384,7 +1370,7 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
   overflow-wrap: anywhere;
 }
 .pathway-fixed-empty { font-weight: 400; font-style: italic; color: #9ca3af; background: #f9fafb; border-color: #e5e7eb; }
-.pathway-fixed-note { display: block; margin-top: 0.15rem; font-size: 0.75rem; font-weight: 400; color: #b45309; }
+.pathway-fixed-note { display: block; margin-top: 0.15rem; font-size: 0.875rem; font-weight: 400; color: #b45309; }
 .pathway-checks {
   display: flex;
   flex-direction: column;
@@ -1416,7 +1402,7 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
   padding: 0.3rem 0.35rem 0.1rem;
   margin-top: 0.15rem;
   border-top: 1px solid #f3f4f6;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #9ca3af;
 }
 .pathway-check-tools button { font-weight: 600; color: #B83A6B; }
@@ -1445,7 +1431,7 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .sroi-rail {
     @apply lg:sticky lg:top-24 flex lg:flex-col gap-3 lg:gap-0 overflow-x-auto lg:overflow-visible lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto pb-2 lg:pb-0 order-first lg:order-none mb-4 lg:mb-0;
 }
-.sroi-rail-title { @apply hidden lg:block text-[11px] font-bold uppercase tracking-wide text-gray-400 mb-2 pl-4; }
+.sroi-rail-title { @apply hidden lg:block text-xs font-bold uppercase tracking-wide text-gray-400 mb-2 pl-4; }
 .sroi-rail-list { @apply flex lg:flex-col gap-2 lg:gap-0 lg:border-l-2 lg:border-gray-200 lg:ml-2; }
 .sroi-rail-item {
     @apply relative text-left rounded-lg border border-gray-200 bg-white px-3 py-2 min-w-[5.5rem] lg:min-w-0 lg:ml-4 lg:mb-2 hover:border-chula transition-colors;
@@ -1456,9 +1442,9 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 }
 .sroi-rail-item-active { @apply border-chula bg-chula bg-opacity-5; }
 .sroi-rail-item-active::before { @apply border-chula bg-chula; }
-.sroi-rail-num { @apply text-[11px] font-bold text-chula-darker; }
+.sroi-rail-num { @apply text-xs font-bold text-chula-darker; }
 .sroi-rail-name { @apply block text-xs font-semibold text-gray-800 leading-snug; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.sroi-rail-pv { @apply block text-[11px] text-gray-500 font-mono; }
+.sroi-rail-pv { @apply block text-xs text-gray-500 font-mono; }
 .sroi-rail-add {
     @apply flex items-center gap-2 text-left rounded-lg border-2 border-dashed border-gray-300 px-3 py-2 min-w-[8rem] lg:min-w-0 lg:ml-4 text-xs font-semibold text-gray-500 hover:border-chula hover:text-chula transition-colors relative;
 }
@@ -1609,13 +1595,12 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 
 /* project card */
 .rp-hero { display: flex; align-items: center; gap: 18px; padding: 11px 18px; border: 1px solid #f0d3dc; border-radius: 16px; background: linear-gradient(120deg, #fff 30%, #fdeef3 100%); }
-/* The logos as one lockup: a single card, as tall as the project card, holding equal SQUARE slots (the
-   Chula logo and, if there is one, the project's) with a thin divider between them. Fixed slot sizes keep
-   the layout independent of when each picture loads; each picture is contained, never stretched. */
+/* The logo card, as tall as the project card, with one square slot: the project's own logo if one was
+   given, otherwise the Chula logo. The fixed slot keeps the layout independent of when the picture loads;
+   the picture is contained, never stretched. */
 .rp-logos { flex: 0 0 auto; align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #fff; border: 1px solid #f0d3dc; border-radius: 14px; }
 .rp-logo-slot { flex: 0 0 auto; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
 .rp-logo-slot img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
-.rp-logo-divider { flex: 0 0 auto; align-self: stretch; width: 1px; margin: 6px 0; background: #ecc9d5; }
 .rp-hero-main { flex: 1 1 auto; min-width: 0; }
 .rp-eyebrow { font-size: calc(10px * var(--rp-fs)); font-weight: 700; letter-spacing: 0.14em; color: var(--rp-accent); }
 .rp-title { font-size: calc(19px * var(--rp-fs)); font-weight: 700; line-height: 1.5; color: #111827; overflow-wrap: anywhere; }
@@ -1625,12 +1610,15 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .rp-chips-label { font-size: calc(11px * var(--rp-fs)); color: #6b7280; }
 .rp-chip { padding: 0 9px; border-radius: 9999px; background: #fdeaf0; font-size: calc(10.5px * var(--rp-fs)); line-height: 1.7; color: #374151; }
 .rp-chip b { color: var(--rp-accent); }
-.rp-meta { display: flex; align-items: center; gap: 4px; font-size: calc(11px * var(--rp-fs)); color: #6b7280; }
+.rp-meta { display: flex; align-items: flex-start; gap: 4px; font-size: calc(11px * var(--rp-fs)); line-height: 1.6; color: #6b7280; }
+/* The pin sits on the middle of the first line, however many lines the address takes. */
+.rp-meta .rp-pin { width: 1em; height: 1em; margin-top: 0.3em; }
 .rp-ratio { flex: 0 0 auto; padding-left: 20px; border-left: 1px solid #f0d3dc; text-align: right; }
 .rp-ratio-label { font-size: calc(11px * var(--rp-fs)); color: #6b7280; }
 .rp-ratio-value { font-size: calc(40px * var(--rp-fs)); line-height: 1.25; font-weight: 700; color: var(--rp-accent); }
 .rp-ratio-value span { font-size: calc(16px * var(--rp-fs)); font-weight: 400; color: #6b7280; }
-.rp-ratio-note { max-width: 210px; margin-left: auto; font-size: calc(10.5px * var(--rp-fs)); color: #6b7280; }
+.rp-ratio-note span { display: block; white-space: nowrap; }
+.rp-ratio-note { margin-left: auto; font-size: calc(10.5px * var(--rp-fs)); color: #6b7280; }
 
 /* impact pathway */
 .rp-minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -1714,9 +1702,52 @@ body .leaflet-touch .leaflet-bar a { font-family: inherit; }
 .rp-table-kv tr:last-child td { border-bottom: 0; }
 .rp-table-kv td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
 .rp-table-rows { font-size: calc(10px * var(--rp-fs)); }
-.rp-table-rows th { text-align: center; padding: 4px 4px; }
+.rp-table-rows th { text-align: center; padding: 4px 3px; white-space: nowrap; }
 .rp-table-years th:not(:first-child) { text-align: right; }
 .rp-sub-line { display: block; font-size: calc(10px * var(--rp-fs)); color: #6b7280; }
 .rp-dash { color: #d1d5db; }
 .rp-basis { padding-left: 20px; display: grid; gap: 8px; font-size: calc(11.5px * var(--rp-fs)); }
 .rp-basis p { color: #4b5563; overflow-wrap: anywhere; }
+
+/* Calculation tables: columns alternate a barely-there pink (odd) and white (even): just enough to follow a
+   column, never competing with the numbers. Section rows keep their
+   own grey; the total row is set off by a soft rule above it and bold figures. */
+.rp-table-rows th:nth-child(odd), .rp-table-years th:nth-child(odd) { background: #fdf7f9; }
+.rp-table-rows th:nth-child(even), .rp-table-years th:nth-child(even) { background: #ffffff; }
+.rp-table-rows th, .rp-table-years th { color: #374151; border-bottom: 1.5px solid #f3e1e7; }
+.rp-table-rows tr:not(.rp-sec):not(.rp-hi) td:nth-child(odd),
+.rp-table-years tr:not(.rp-sec):not(.rp-hi) td:nth-child(odd) { background: #fefafb; }
+.rp-table-rows tr:not(.rp-sec):not(.rp-hi) td:nth-child(even),
+.rp-table-years tr:not(.rp-sec):not(.rp-hi) td:nth-child(even) { background: #ffffff; }
+.rp-table-years tr.rp-hi td { color: #374151; border-top: 1.5px solid #f3e1e7; }
+.rp-table-years tr.rp-hi td:nth-child(odd) { background: #fdf7f9; }
+.rp-table-years tr.rp-hi td:nth-child(even) { background: #ffffff; }
+.rp-table-rows td, .rp-table-years td { border-top-color: #f5f1f2; }
+
+/* English beside the Thai in the assessment form (for readers who do not read Thai). */
+.title-en { margin-left: 0.5rem; font-size: max(0.875rem, 0.68em); font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; display: inline-block; line-height: 1.4; }
+.help-en { display: block; font-weight: 400; opacity: 0.8; } /* SDG sub-targets */
+
+/* Assessment form text at the report's size (about 16px body, nothing under 14px).
+   The report itself sizes in px and is not touched by these. */
+#view-app .text-sm, #recheck-modal .text-sm { font-size: 1rem; line-height: 1.5rem; }
+#view-app .form-label, #view-app .form-control { font-size: 1rem; }
+#view-app h4 { font-size: 1.1875rem; }
+#view-app .framework-tab, #view-app .pathway-check, #view-app .pathway-fixed,
+#view-app .sdg-target-option, #view-app .sdg-target-details summary { font-size: 1rem; line-height: 1.5rem; }
+#view-app .pathway-cell-label, #view-app .map-mode-button, #view-app .map-result-actions button,
+#view-app .pathway-check-tools, #view-app .pathway-fixed-note, #view-app .activity-photo-detail,
+#view-app .activity-photo-action, #view-app .activity-photo-crop, #view-app .boundary-toolbar-note,
+#view-app .sdg-target-count, #view-app .stepper-label, #view-app .sroi-rail-name { font-size: 0.875rem; line-height: 1.375rem; }
+
+/* Dashboard and admin: body text at the same 16px as the assessment. */
+.signed-page .text-sm { font-size: 1rem; line-height: 1.5rem; }
+
+/* Phones: make room in the header for the TH / EN switch. */
+@media (max-width: 639px) {
+  header:has(.lang-toggle:not(.hidden)) img { height: 2.25rem; }
+  header:has(.lang-toggle:not(.hidden)) h1 { white-space: normal; font-size: 0.875rem; }
+  header:has(.lang-toggle:not(.hidden)) h1 + span { white-space: normal; font-size: 1rem; }
+  .lang-toggle { flex-direction: column; border-radius: 0.75rem; }
+  .lang-toggle button { padding: 0 0.45rem; border-radius: 0.5rem; }
+}

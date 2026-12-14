@@ -1,3 +1,4 @@
+import { initLanguageToggle } from './lib/i18n.js';
 import './style.css';
 import { appState } from './app.js';
 
@@ -7,3 +8,5 @@ window.appState = appState;
 document.addEventListener('DOMContentLoaded', () => {
     appState.init();
 });
+// Public pages' TH/EN switch (the module runs after the markup is parsed).
+initLanguageToggle();

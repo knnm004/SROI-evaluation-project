@@ -22,10 +22,13 @@
  */
 
 import { supabase } from './supabaseClient.js';
+import { sdgIconPath } from './reportData.js';
+import { bi, t } from './i18n.js';
+import { SDG_EN, CATEGORY_EN } from './formEnglish.js';
 
-/** Official UN SDG colours. */
+/** Official UN SDG colours (the same as the backgrounds of the icon files, so artwork blends in). */
 const SDG_COLORS = {
-    1: '#E5243B', 2: '#DDA63A', 3: '#4C9F38', 4: '#C5192D', 5: '#FF3A21', 6: '#26BDE2',
+    1: '#E5243B', 2: '#DDA83A', 3: '#4C9F38', 4: '#C5192D', 5: '#FF3A21', 6: '#26BDE2',
     7: '#FCC30B', 8: '#A21942', 9: '#FD6925', 10: '#DD1367', 11: '#FD9D24', 12: '#BF8B2E',
     13: '#3F7E44', 14: '#0A97D9', 15: '#56C02B', 16: '#00689D', 17: '#19486A'
 };
@@ -92,6 +95,15 @@ function el(tag, className, text) {
 
 const fmt = n => Math.round(n).toLocaleString('th-TH');
 
+const categoryName = title => t(title, CATEGORY_EN[title] ?? title);
+const sdgName = sdg => t(sdg.title, SDG_EN[sdg.id] ?? sdg.title);
+/** An element whose text exists in both languages. */
+function elBi(tag, className, th, en) {
+    const node = el(tag, className);
+    node.append(bi(th, en));
+    return node;
+}
+
 const tweens = new WeakMap();
 /** Count a number element up/down to `target`, from whatever it currently shows. */
 function tween(node, target) {
@@ -129,7 +141,7 @@ function enhanceRail(rail) {
     [-1, 1].forEach(dir => {
         const button = el('button', `stats-rail-arrow stats-rail-arrow-${dir < 0 ? 'prev' : 'next'}`);
         button.type = 'button';
-        button.setAttribute('aria-label', dir < 0 ? 'เลื่อนไปทางซ้าย' : 'เลื่อนไปทางขวา');
+        button.setAttribute('aria-label', dir < 0 ? t('เลื่อนไปทางซ้าย', 'Scroll left') : t('เลื่อนไปทางขวา', 'Scroll right'));
         const icon = el('i', `fa-solid fa-chevron-${dir < 0 ? 'left' : 'right'}`);
         button.append(icon);
         button.addEventListener('click', () => rail.scrollBy({
@@ -250,8 +262,8 @@ export function mountLandingStats(stats, { sdgs, categories }) {
         const body = el('span', 'cat-body');
         const figure = el('span', 'cat-figure');
         const num = el('b', 'cat-num', '0');
-        figure.append(num, el('span', 'cat-unit', 'โครงการ'));
-        body.append(el('span', 'cat-name', category.title), figure);
+        figure.append(num, elBi('span', 'cat-unit', 'โครงการ', 'projects'));
+        body.append(elBi('span', 'cat-name', category.title, CATEGORY_EN[category.title] ?? category.title), figure);
 
         const bar = el('span', 'rail-bar');
         const fill = el('span', 'rail-bar-fill');
@@ -275,13 +287,25 @@ export function mountLandingStats(stats, { sdgs, categories }) {
 
         const foot = el('span', 'sdg-foot');
         const num = el('b', 'sdg-count', '0');
-        foot.append(num, el('span', 'sdg-unit', 'โครงการ'));
+        foot.append(num, elBi('span', 'sdg-unit', 'โครงการ', 'projects'));
 
         const bar = el('span', 'rail-bar');
         const fill = el('span', 'rail-bar-fill');
         bar.append(fill);
 
-        card.append(el('span', 'sdg-num', String(sdg.id)), el('span', 'sdg-title', sdg.title), foot, bar);
+        // The pictogram from the official icon: its lower part only (the number and English title
+        // above it are cut away by .sdg-art, since the tile carries its own Thai ones).
+        const art = el('span', 'sdg-art');
+        const picture = el('img');
+        picture.src = sdgIconPath(sdg.id);
+        picture.alt = '';
+        picture.draggable = false;
+        // Goals 12 and 16 have a third line of English title that reaches into the cropped area.
+        if (sdg.id === 12 || sdg.id === 16) picture.classList.add('has-long-title');
+        picture.addEventListener('error', () => art.classList.add('is-missing'));
+        art.append(picture);
+
+        card.append(el('span', 'sdg-num', String(sdg.id)), elBi('span', 'sdg-title', sdg.title, SDG_EN[sdg.id] ?? sdg.title), art, foot, bar);
         card.addEventListener('click', () => {
             state.sdg = state.sdg === sdg.id ? null : sdg.id;
             update();
@@ -322,7 +346,7 @@ export function mountLandingStats(stats, { sdgs, categories }) {
             card.classList.toggle('is-dim', state.sdg !== null && !selected);
             card.classList.toggle('is-empty', n === 0);
             card.setAttribute('aria-pressed', String(selected));
-            card.setAttribute('aria-label', `SDG ${sdg.id} ${sdg.title}: ${fmt(n)} โครงการ`);
+            card.setAttribute('aria-label', `SDG ${sdg.id} ${sdgName(sdg)}: ${fmt(n)} ${t('โครงการ', 'projects')}`);
             fill.style.width = `${shown(n) / sdgMax * 100}%`;
             tween(num, shown(n));
         });
@@ -336,7 +360,7 @@ export function mountLandingStats(stats, { sdgs, categories }) {
             card.classList.toggle('is-dim', state.category !== null && !selected);
             card.classList.toggle('is-empty', n === 0);
             card.setAttribute('aria-pressed', String(selected));
-            card.setAttribute('aria-label', `${category.title}: ${fmt(n)} โครงการ`);
+            card.setAttribute('aria-label', `${categoryName(category.title)}: ${fmt(n)} ${t('โครงการ', 'projects')}`);
             fill.style.width = `${shown(n) / catMax * 100}%`;
             tween(num, shown(n));
         });
@@ -347,38 +371,39 @@ export function mountLandingStats(stats, { sdgs, categories }) {
             dot.classList.toggle('is-dim', state.sdg !== null && !selected);
             dot.classList.toggle('is-empty', sdgCounts[index] === 0);
             dot.setAttribute('aria-pressed', String(selected));
-            dot.setAttribute('aria-label', `SDG ${sdg.id} ${sdg.title}`);
-            dot.title = `SDG ${sdg.id} · ${sdg.title} — ${fmt(sdgCounts[index])} โครงการ`;
+            dot.setAttribute('aria-label', `SDG ${sdg.id} ${sdgName(sdg)}`);
+            dot.title = `SDG ${sdg.id} · ${sdgName(sdg)} — ${fmt(sdgCounts[index])} ${t('โครงการ', 'projects')}`;
         });
 
         // The sentence rewrites itself around the active filters.
         const filtered = state.category !== null || state.sdg !== null;
         lead.textContent = filtered
-            ? 'ในระบบมีโครงการที่กรอกข้อมูลครบถ้วนแล้ว'
-            : 'ปัจจุบันในระบบมีโครงการที่กรอกข้อมูลครบถ้วนแล้วทั้งหมด';
-        mid.textContent = filtered ? 'อยู่ทั้งหมด' : '';
+            ? t('ในระบบมีโครงการที่กรอกข้อมูลครบถ้วนแล้ว', 'Completed projects in the system for')
+            : t('ปัจจุบันในระบบมีโครงการที่กรอกข้อมูลครบถ้วนแล้วทั้งหมด', 'The system currently holds');
+        mid.textContent = filtered ? t('อยู่ทั้งหมด', 'total') : '';
         tail.textContent = filtered
-            ? 'โครงการ'
-            : 'โครงการ ที่กำลังร่วมกันขับเคลื่อนและวัดผลลัพธ์สู่สังคมจริง โดยแบ่งตามหมวดหมู่สำคัญ ได้แก่';
+            ? t('โครงการ', 'projects')
+            : t('โครงการ ที่กำลังร่วมกันขับเคลื่อนและวัดผลลัพธ์สู่สังคมจริง โดยแบ่งตามหมวดหมู่สำคัญ ได้แก่',
+                'completed projects, working together to drive and measure real outcomes for society, across these key categories:');
 
         chips.replaceChildren();
         const sdgInfo = sdgs.find(item => item.id === state.sdg);
         if (state.category) {
             const meta = categories.find(item => item.title === state.category);
-            const chip = el('button', 'stats-chip', `หมวดหมู่ ${state.category}`);
+            const chip = el('button', 'stats-chip', `${t('หมวดหมู่', 'Category:')} ${categoryName(state.category)}`);
             chip.type = 'button';
             chip.style.setProperty('--tone', meta?.tone || FALLBACK_TONE);
             chip.append(el('i', 'fa-solid fa-xmark'));
-            chip.setAttribute('aria-label', `ล้างตัวกรองหมวดหมู่ ${state.category}`);
+            chip.setAttribute('aria-label', `${t('ล้างตัวกรองหมวดหมู่', 'Clear category filter')} ${categoryName(state.category)}`);
             chip.addEventListener('click', () => { state.category = null; update(); });
             chips.append(chip);
         }
         if (sdgInfo) {
-            const chip = el('button', 'stats-chip', `เกี่ยวข้องกับ SDG ${sdgInfo.id} · ${sdgInfo.title}`);
+            const chip = el('button', 'stats-chip', `${t('เกี่ยวข้องกับ ', '')}SDG ${sdgInfo.id} · ${sdgName(sdgInfo)}`);
             chip.type = 'button';
             chip.style.setProperty('--tone', SDG_COLORS[sdgInfo.id] ?? FALLBACK_TONE);
             chip.append(el('i', 'fa-solid fa-xmark'));
-            chip.setAttribute('aria-label', `ล้างตัวกรอง SDG ${sdgInfo.id}`);
+            chip.setAttribute('aria-label', `${t('ล้างตัวกรอง', 'Clear filter')} SDG ${sdgInfo.id}`);
             chip.addEventListener('click', () => { state.sdg = null; update(); });
             chips.append(chip);
         }
@@ -388,7 +413,7 @@ export function mountLandingStats(stats, { sdgs, categories }) {
         tween(linkedEl, shown(sdgCounts.filter(n => n > 0).length));
 
         resetBtn?.classList.toggle('hidden', !filtered);
-        if (noteEl) noteEl.textContent = 'หนึ่งโครงการเลือกได้หลาย SDGs';
+        if (noteEl) noteEl.textContent = t('หนึ่งโครงการเลือกได้หลาย SDGs', 'One project can select several SDGs');
     }
 
     // ---- reveal ------------------------------------------------------------------------
@@ -398,6 +423,8 @@ export function mountLandingStats(stats, { sdgs, categories }) {
     enhanceRail(catRail);
     enhanceRail(sdgRail);
     update(); // zeros + empty bars until the section scrolls into view
+    // The sentence, chips and labels are plain strings, so they are redrawn on a TH/EN switch.
+    document.addEventListener('langchange', update);
 
     const reveal = () => {
         state.revealed = true;

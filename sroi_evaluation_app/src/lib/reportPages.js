@@ -119,8 +119,7 @@ function heroCard(model, eyebrow) {
     return `
         <section class="rp-hero">
             <div class="rp-logos">
-                <div class="rp-logo-slot"><img src="/images/chula-logo.png" alt=""></div>
-                ${model.projectLogo ? `<span class="rp-logo-divider"></span><div class="rp-logo-slot"><img src="${esc(model.projectLogo)}" alt=""></div>` : ''}
+                <div class="rp-logo-slot"><img src="${model.projectLogo ? esc(model.projectLogo) : '/images/chula-logo.png'}" alt=""></div>
             </div>
             <div class="rp-hero-main">
                 <div class="rp-eyebrow">${eyebrow}</div>
@@ -132,7 +131,7 @@ function heroCard(model, eyebrow) {
             <div class="rp-ratio">
                 <div class="rp-ratio-label">SROI Ratio</div>
                 <div class="rp-ratio-value">${f.ratio}<span> : 1</span></div>
-                <div class="rp-ratio-note">ทุก 1 บาทที่ลงทุน สร้างคุณค่าสังคม ${f.ratio} บาท</div>
+                <div class="rp-ratio-note"><span>ทุก 1 บาทที่ลงทุน</span><span>สร้างคุณค่าสังคม ${f.ratio} บาท</span></div>
             </div>
         </section>`;
 }
@@ -352,17 +351,11 @@ function infoBlocks(model) {
                 `<div class="rp-pair">${boxHTML(left)}${boxHTML(right)}</div>`).join(''))
     });
 
-    // I3 indicators + theory of change
+    // Theory of change (the I3 indicators are collected in step 3 but not printed in the report)
     const p = model.pathway;
     blocks.push({
-        html: () => sectionHeading(2, 'Indicator และ Theory of Change')
+        html: () => sectionHeading(3, 'Theory of Change')
             + card('Theory of Change', hasText(p.toc) ? `<p class="rp-text">${esc(p.toc.trim())}</p>` : '<p class="rp-empty">ไม่ได้ระบุ</p>')
-    });
-    blocks.push({
-        html: () => card('ตัวชี้วัด (Indicators)', `<div class="rp-triple">
-            ${[['Output', p.indicatorOutput], ['Outcome', p.indicatorOutcome], ['Impact', p.indicatorImpact]].map(([label, value]) => `
-                <div><h4 class="rp-sub">Indicator ของ ${label}</h4>${bullets(textLines(value).map(esc))}</div>`).join('')}
-        </div>`)
     });
 
     return blocks;
@@ -391,7 +384,7 @@ function resultBlocks(model) {
         </tbody></table>`;
 
     blocks.push({
-        html: () => sectionHeading(3, 'ผลลัพธ์และหลักฐาน') + `<div class="rp-row rp-row-results">
+        html: () => sectionHeading(4, 'ผลลัพธ์และหลักฐาน') + `<div class="rp-row rp-row-results">
             ${card('ผลตอบแทนการลงทุน', table)}
             ${card('การแปลผลตัวเลข SROI', `<ul class="rp-list">${interpretation.map(line => `<li>${line}</li>`).join('')}</ul>`)}
         </div>`
@@ -441,7 +434,7 @@ function calculationBlocks(model) {
 
     blocks.push({
         items: rows.map((row, index) => ({ row, index })),
-        html: (items, continued) => sectionHeading(4, 'รายละเอียดการคำนวณ SROI', continued)
+        html: (items, continued) => sectionHeading(5, 'รายละเอียดการคำนวณ SROI', continued)
             + card('สมมติฐานและผลการคำนวณรายแถว (Outcome rows)', `
                 <table class="rp-table rp-table-rows">
                     <thead><tr>

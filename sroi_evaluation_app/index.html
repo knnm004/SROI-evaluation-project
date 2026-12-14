@@ -21,12 +21,13 @@
             <div class="flex justify-between items-center h-16 sm:h-20">
                 <div class="flex items-center gap-3 cursor-pointer" onclick="appState.goHome()">
                     <img src="/images/chula-logo.png" alt="Chulalongkorn University" class="h-11 sm:h-14 w-auto shrink-0 object-contain">
+                    <span class="hidden sm:block w-0.5 h-14 bg-chula-light shrink-0" aria-hidden="true"></span>
                     <!-- No "Chulalongkorn University" subtitle here: the logo itself
                          already spells that out, so repeating it as text was
                          redundant right next to it. -->
                     <div class="flex flex-col min-w-0 leading-tight">
-                        <h1 class="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap">ระบบประเมินผลตอบแทนทางสังคม</h1>
-                        <span class="text-xs sm:text-sm text-gray-500 font-medium whitespace-nowrap">Chula Triple S System</span>
+                        <h1 class="text-base sm:text-xl font-bold text-gray-900 whitespace-nowrap"><span class="only-th">ระบบประเมินผลตอบแทนทางสังคม</span><span class="only-en">Social Return Assessment System</span></h1>
+                        <span class="text-lg sm:text-[1.85rem] font-bold text-chula whitespace-nowrap">Chula Triple S System</span>
                     </div>
                 </div>
                 <!--
@@ -36,28 +37,17 @@
                 -->
                 <div class="flex items-center gap-6">
                     <nav id="landing-nav" class="hidden md:flex items-center gap-6 text-sm sm:text-base font-medium text-gray-500">
-                        <a href="/index.html" class="hover:text-chula-dark transition-colors">หน้าหลัก</a>
+                        <a href="/index.html" class="hover:text-chula-dark transition-colors"><span class="only-th">หน้าหลัก</span><span class="only-en">Home</span></a>
                         <!-- Hidden once signed in (appState hides #about-nav-link and #about-us-nav-link
                              alongside showing #nav-user) -- public marketing/info content, not
                              something needed while already inside the authenticated app. -->
-                        <!-- "เกี่ยวกับระบบ" with a language menu. Opens on hover AND on keyboard focus
-                             (see .lang-menu in style.css), so it is not mouse-only. The menu sits flush under the link
-                             (padding, not a margin gap) so moving the pointer down to it never closes it. The
-                             wrapper carries the id the landing page uses to hide this link once signed in. -->
-                        <div id="about-nav-link" class="relative group">
-                            <a href="/about.html" class="hover:text-chula-dark transition-colors inline-flex items-center gap-1.5" aria-haspopup="true">
-                                เกี่ยวกับระบบ
-                                <i class="fa-solid fa-chevron-down text-[0.65em] transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"></i>
-                            </a>
-                            <div class="lang-menu absolute left-1/2 top-full pt-3 z-50">
-                                <ul class="min-w-[9.5rem] bg-white rounded-xl shadow-lg border border-gray-100 py-1.5" data-testid="about-lang-menu">
-                                    <li><a href="/about.html?lang=th" data-lang-option="th" class="block px-4 py-2 text-gray-700 hover:bg-chula hover:bg-opacity-10 hover:text-chula-dark">ภาษาไทย</a></li>
-                                    <li><a href="/about.html?lang=en" data-lang-option="en" class="block px-4 py-2 text-gray-700 hover:bg-chula hover:bg-opacity-10 hover:text-chula-dark">English</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <a href="/about-us.html" id="about-us-nav-link" class="hover:text-chula-dark transition-colors">เกี่ยวกับเรา</a>
+                        <a href="/about.html" id="about-nav-link" class="hover:text-chula-dark transition-colors"><span class="only-th">เกี่ยวกับระบบ</span><span class="only-en">About system</span></a>
+                        <a href="/about-us.html" id="about-us-nav-link" class="hover:text-chula-dark transition-colors"><span class="only-th">เกี่ยวกับเรา</span><span class="only-en">About us</span></a>
                     </nav>
+                    <div class="lang-toggle" role="group" aria-label="ภาษา / Language" data-testid="lang-toggle">
+                        <button type="button" data-set-lang="th" aria-pressed="true">TH</button>
+                        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+                    </div>
                     <div id="nav-user" class="hidden flex items-center gap-2">
                         <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-600">
                             <i class="fa-solid fa-user"></i>
@@ -156,37 +146,37 @@
                           photos to ~1000px on the long edge first. Logic: src/lib/landingPhotoWall.js.
                         -->
                         <div class="absolute inset-0 landing-gallery-viewport">
-                            <div id="landing-photo-wall" class="photo-wall" role="group" aria-label="ภาพกิจกรรมของโครงการ"></div>
+                            <div id="landing-photo-wall" class="photo-wall" role="group" aria-label="ภาพกิจกรรมของโครงการ" data-en-aria-label="Project activity photos"></div>
                         </div>
                         <div id="landing-gallery-source" hidden>
-                            <img src="/images/gallery/activity-01-field-visit-group.webp" width="750" height="1000" alt="ทีมวิจัยลงพื้นที่พบชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-02-eco-pot-prototype.webp" width="750" height="1000" alt="ต้นแบบกระถางจากวัสดุเหลือใช้" data-gallery-item>
-                            <img src="/images/gallery/activity-03-machine-demo.webp" width="750" height="1000" alt="สาธิตเครื่องผสมวัสดุ" data-gallery-item>
-                            <img src="/images/gallery/activity-04-collage-community-products.webp" width="1000" height="980" alt="ผลิตภัณฑ์และกิจกรรมของชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-05-collage-farm-produce.webp" width="1000" height="977" alt="พื้นที่เกษตรและผลผลิตของชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-06-weaving-workshop.webp" width="1000" height="750" alt="กิจกรรมจักสานของกลุ่มชุมชน" data-gallery-item>
-                            <img src="/images/SROI_banner_1.jpg" width="1477" height="1108" alt="ลงพื้นที่ประเมินผลโครงการ SROI" data-gallery-item>
-                            <img src="/images/gallery/activity-07-rice-straw-display.webp" width="750" height="1000" alt="ฟางข้าวจากพื้นที่ชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-08-community-meeting.webp" width="1000" height="750" alt="ประชุมร่วมกับผู้แทนชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-09-collage-wood-design.webp" width="1000" height="653" alt="ผลิตภัณฑ์ไม้ออกแบบโดยชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-10-collage-exhibition.webp" width="1000" height="991" alt="นิทรรศการแสดงผลงานโครงการ" data-gallery-item>
-                            <img src="/images/gallery/activity-11-woodwork-workshop.webp" width="388" height="374" alt="ลงพื้นที่เยี่ยมกลุ่มงานไม้" data-gallery-item>
-                            <img src="/images/gallery/activity-12-collage-craft-workshop-a.webp" width="771" height="396" alt="เวิร์กช็อปงานหัตถกรรม" data-gallery-item>
-                            <img src="/images/gallery/activity-13-craft-workshop-a.webp" width="769" height="761" alt="เวิร์กช็อปงานหัตถกรรมร่วมกับชุมชน" data-gallery-item>
-                            <img src="/images/SROI_banner_2.jpg" width="1477" height="1108" alt="ลงพื้นที่ประเมินผลโครงการ SROI" data-gallery-item>
-                            <img src="/images/gallery/activity-14-craft-workshop-b.webp" width="789" height="783" alt="ผู้เข้าร่วมทำงานหัตถกรรม" data-gallery-item>
-                            <img src="/images/gallery/activity-15-collage-field-project.webp" width="1000" height="326" alt="กิจกรรมโครงการในพื้นที่" data-gallery-item>
-                            <img src="/images/gallery/activity-16-collage-community-visit.webp" width="803" height="377" alt="เยี่ยมชมและพูดคุยกับชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-17-collage-handicraft-bags.webp" width="1000" height="642" alt="ผลิตภัณฑ์หัตถกรรมของชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-18-collage-handicraft.webp" width="1000" height="331" alt="งานหัตถกรรมและการแสดงสินค้า" data-gallery-item>
-                            <img src="/images/gallery/activity-19-training-session.webp" width="801" height="374" alt="อบรมเชิงปฏิบัติการ" data-gallery-item>
-                            <img src="/images/gallery/activity-20-online-community.webp" width="1000" height="941" alt="ชุมชนออนไลน์ของโครงการ" data-gallery-item>
-                            <img src="/images/triple-s-diagram.png" width="1254" height="1254" alt="กรอบแนวคิด Chula Triple S System" data-gallery-item data-fit="contain">
-                            <img src="/images/gallery/activity-21-map-application.webp" width="462" height="1000" alt="แผนที่เศรษฐกิจชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-22-collage-food-menu.webp" width="792" height="773" alt="เมนูอาหารและผลิตภัณฑ์ชุมชน" data-gallery-item>
-                            <img src="/images/gallery/activity-23-group-photo.webp" width="1000" height="563" alt="ภาพหมู่ผู้เข้าร่วมโครงการ" data-gallery-item>
-                            <img src="/images/gallery/activity-24-classroom-workshop-a.webp" width="1000" height="750" alt="การอบรมในห้องเรียน" data-gallery-item>
-                            <img src="/images/gallery/activity-25-classroom-workshop-b.webp" width="1000" height="750" alt="การอบรมการประเมินผลกระทบ" data-gallery-item>
+                            <img src="/images/gallery/activity-01-field-visit-group.webp" width="750" height="1000" alt="ทีมวิจัยลงพื้นที่พบชุมชน" data-en="Research team visiting a community" data-gallery-item>
+                            <img src="/images/gallery/activity-02-eco-pot-prototype.webp" width="750" height="1000" alt="ต้นแบบกระถางจากวัสดุเหลือใช้" data-en="Plant pot prototype from waste material" data-gallery-item>
+                            <img src="/images/gallery/activity-03-machine-demo.webp" width="750" height="1000" alt="สาธิตเครื่องผสมวัสดุ" data-en="Material mixer demonstration" data-gallery-item>
+                            <img src="/images/gallery/activity-04-collage-community-products.webp" width="1000" height="980" alt="ผลิตภัณฑ์และกิจกรรมของชุมชน" data-en="Community products and activities" data-gallery-item>
+                            <img src="/images/gallery/activity-05-collage-farm-produce.webp" width="1000" height="977" alt="พื้นที่เกษตรและผลผลิตของชุมชน" data-en="Community farmland and produce" data-gallery-item>
+                            <img src="/images/gallery/activity-06-weaving-workshop.webp" width="1000" height="750" alt="กิจกรรมจักสานของกลุ่มชุมชน" data-en="Community weaving activity" data-gallery-item>
+                            <img src="/images/SROI_banner_1.jpg" width="1477" height="1108" alt="ลงพื้นที่ประเมินผลโครงการ SROI" data-en="SROI project evaluation field visit" data-gallery-item>
+                            <img src="/images/gallery/activity-07-rice-straw-display.webp" width="750" height="1000" alt="ฟางข้าวจากพื้นที่ชุมชน" data-en="Rice straw from the community" data-gallery-item>
+                            <img src="/images/gallery/activity-08-community-meeting.webp" width="1000" height="750" alt="ประชุมร่วมกับผู้แทนชุมชน" data-en="Meeting with community representatives" data-gallery-item>
+                            <img src="/images/gallery/activity-09-collage-wood-design.webp" width="1000" height="653" alt="ผลิตภัณฑ์ไม้ออกแบบโดยชุมชน" data-en="Wood products designed by the community" data-gallery-item>
+                            <img src="/images/gallery/activity-10-collage-exhibition.webp" width="1000" height="991" alt="นิทรรศการแสดงผลงานโครงการ" data-en="Project exhibition" data-gallery-item>
+                            <img src="/images/gallery/activity-11-woodwork-workshop.webp" width="388" height="374" alt="ลงพื้นที่เยี่ยมกลุ่มงานไม้" data-en="Visiting a woodwork group" data-gallery-item>
+                            <img src="/images/gallery/activity-12-collage-craft-workshop-a.webp" width="771" height="396" alt="เวิร์กช็อปงานหัตถกรรม" data-en="Handicraft workshop" data-gallery-item>
+                            <img src="/images/gallery/activity-13-craft-workshop-a.webp" width="769" height="761" alt="เวิร์กช็อปงานหัตถกรรมร่วมกับชุมชน" data-en="Handicraft workshop with the community" data-gallery-item>
+                            <img src="/images/SROI_banner_2.jpg" width="1477" height="1108" alt="ลงพื้นที่ประเมินผลโครงการ SROI" data-en="SROI project evaluation field visit" data-gallery-item>
+                            <img src="/images/gallery/activity-14-craft-workshop-b.webp" width="789" height="783" alt="ผู้เข้าร่วมทำงานหัตถกรรม" data-en="Participants making handicrafts" data-gallery-item>
+                            <img src="/images/gallery/activity-15-collage-field-project.webp" width="1000" height="326" alt="กิจกรรมโครงการในพื้นที่" data-en="Project activity on site" data-gallery-item>
+                            <img src="/images/gallery/activity-16-collage-community-visit.webp" width="803" height="377" alt="เยี่ยมชมและพูดคุยกับชุมชน" data-en="Visiting and talking with the community" data-gallery-item>
+                            <img src="/images/gallery/activity-17-collage-handicraft-bags.webp" width="1000" height="642" alt="ผลิตภัณฑ์หัตถกรรมของชุมชน" data-en="Community handicraft products" data-gallery-item>
+                            <img src="/images/gallery/activity-18-collage-handicraft.webp" width="1000" height="331" alt="งานหัตถกรรมและการแสดงสินค้า" data-en="Handicrafts and product display" data-gallery-item>
+                            <img src="/images/gallery/activity-19-training-session.webp" width="801" height="374" alt="อบรมเชิงปฏิบัติการ" data-en="Practical training" data-gallery-item>
+                            <img src="/images/gallery/activity-20-online-community.webp" width="1000" height="941" alt="ชุมชนออนไลน์ของโครงการ" data-en="The project’s online community" data-gallery-item>
+                            <img src="/images/triple-s-diagram.png" width="1254" height="1254" alt="กรอบแนวคิด Chula Triple S System" data-en="Chula Triple S System framework" data-gallery-item data-fit="contain">
+                            <img src="/images/gallery/activity-21-map-application.webp" width="462" height="1000" alt="แผนที่เศรษฐกิจชุมชน" data-en="Community economy map" data-gallery-item>
+                            <img src="/images/gallery/activity-22-collage-food-menu.webp" width="792" height="773" alt="เมนูอาหารและผลิตภัณฑ์ชุมชน" data-en="Community food menu and products" data-gallery-item>
+                            <img src="/images/gallery/activity-23-group-photo.webp" width="1000" height="563" alt="ภาพหมู่ผู้เข้าร่วมโครงการ" data-en="Group photo of participants" data-gallery-item>
+                            <img src="/images/gallery/activity-24-classroom-workshop-a.webp" width="1000" height="750" alt="การอบรมในห้องเรียน" data-en="Classroom training" data-gallery-item>
+                            <img src="/images/gallery/activity-25-classroom-workshop-b.webp" width="1000" height="750" alt="การอบรมการประเมินผลกระทบ" data-en="Impact assessment training" data-gallery-item>
                         </div>
                     </div>
                     </div>
@@ -195,38 +185,39 @@
                         <!-- The English line is sized as a multiple of the Thai title (see .hero-name in
                              style.css) so it ends at the "น" of "ตอบแทน" at every breakpoint. -->
                         <p class="hero-rise hero-name-en font-semibold text-chula mb-1" style="--d:0">Chula Triple S System</p>
-                        <h2 class="hero-rise hero-name-th font-bold text-gray-900 mb-3" style="--d:1">ระบบประเมินผลตอบแทนทางสังคม</h2>
+                        <h2 class="hero-rise hero-name-th font-bold text-gray-900 mb-3" style="--d:1"><span class="only-th">ระบบประเมินผลตอบแทนทางสังคม</span><span class="only-en">Social Return Assessment System</span></h2>
                         <p class="hero-rise hero-lead mx-auto lg:mx-0" style="--d:2">
-                            ระบบสนับสนุนการประเมินและบริหารจัดการผลกระทบทางสังคมจากโครงการวิจัย นวัตกรรม และบริการวิชาการของจุฬาลงกรณ์มหาวิทยาลัย
+                            <span class="only-th">ระบบสนับสนุนการประเมินและบริหารจัดการผลกระทบทางสังคมจากโครงการวิจัย นวัตกรรม และบริการวิชาการของจุฬาลงกรณ์มหาวิทยาลัย
 
-                            <br><br>เข้าสู่ระบบเพื่อเริ่มต้นกรอกข้อมูล ประเมินผล และออกรายงานฉบับสมบูรณ์
+                            <br><br>เข้าสู่ระบบเพื่อเริ่มต้นกรอกข้อมูล ประเมินผล และออกรายงานฉบับสมบูรณ์</span>
+                            <span class="only-en">A platform for assessing and managing the social impact of research, innovation and academic service projects at Chulalongkorn University.<br><br>Sign in to enter your data, run the assessment and produce the full report.</span>
                         </p>
                         <div class="hero-rise flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-stretch" style="--d:3" data-testid="landing-auth-actions">
                             <button type="button" onclick="appState.login()" data-testid="login-google-btn" class="hero-btn hero-btn-primary group">
-                                <i class="fa-brands fa-google"></i> เข้าสู่ระบบด้วยบัญชีจุฬาฯ
+                                <i class="fa-brands fa-google"></i> <span class="only-th">เข้าสู่ระบบด้วยบัญชีจุฬาฯ</span><span class="only-en">Sign in with a Chula account</span>
                                 <i class="fa-solid fa-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
                             </button>
                             <button type="button" onclick="appState.showView('view-login')" data-testid="login-password-open-btn" class="hero-btn hero-btn-secondary">
-                                <i class="fa-solid fa-envelope"></i> สมาชิก/บุคคลทั่วไป
+                                <i class="fa-solid fa-envelope"></i> <span class="only-th">สมาชิก/บุคคลทั่วไป</span><span class="only-en">Members / public</span>
                             </button>
                         </div>
                         <p class="hero-rise text-sm text-gray-400 mt-4" style="--d:4">
-                            บุคลากรและนิสิตใช้บัญชีจุฬาฯ &middot; สมาชิกภายนอกใช้อีเมลและรหัสผ่านที่ผู้ดูแลระบบออกให้
+                            <span class="only-th">บุคลากรและนิสิตใช้บัญชีจุฬาฯ &middot; สมาชิกภายนอกใช้อีเมลและรหัสผ่านที่ผู้ดูแลระบบออกให้</span><span class="only-en">Staff and students use a Chula account &middot; External members use the email and password issued by an administrator</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- "More below" cue. In normal flow under the content (not overlaid on it, so it can never sit on the gallery). Not rendered at all until the overview exists; fades out once you scroll. -->
-                <button type="button" id="landing-scroll-cue" data-testid="landing-scroll-cue" class="landing-scroll-cue" aria-label="เลื่อนลงเพื่อดูภาพรวมโครงการ">
-                    <span class="cue-label">เลื่อนลงเพื่อดูภาพรวมโครงการ</span>
+                <button type="button" id="landing-scroll-cue" data-testid="landing-scroll-cue" class="landing-scroll-cue" aria-label="เลื่อนลงเพื่อดูภาพรวมโครงการ" data-en-aria-label="Scroll down to the project overview">
+                    <span class="cue-label"><span class="only-th">เลื่อนลงเพื่อดูภาพรวมโครงการ</span><span class="only-en">Scroll to the project overview</span></span>
                     <span class="cue-mouse" aria-hidden="true"></span>
                 </button>
             </div>
 
             <!-- Side dots: which scene you're on, and a click-to-jump. Large screens only. -->
-            <nav id="landing-section-nav" data-testid="landing-section-nav" class="landing-nav hidden lg:flex" aria-label="ส่วนต่าง ๆ ของหน้า">
-                <button type="button" data-scene="landing-hero" class="landing-nav-dot is-active" aria-label="หน้าแรก"><span class="landing-nav-label">หน้าแรก</span></button>
-                <button type="button" data-scene="landing-stats" class="landing-nav-dot" aria-label="ภาพรวมโครงการ"><span class="landing-nav-label">ภาพรวมโครงการ</span></button>
+            <nav id="landing-section-nav" data-testid="landing-section-nav" class="landing-nav hidden lg:flex" aria-label="ส่วนต่าง ๆ ของหน้า" data-en-aria-label="Page sections">
+                <button type="button" data-scene="landing-hero" class="landing-nav-dot is-active" aria-label="หน้าแรก" data-en-aria-label="Top"><span class="landing-nav-label"><span class="only-th">หน้าแรก</span><span class="only-en">Top</span></span></button>
+                <button type="button" data-scene="landing-stats" class="landing-nav-dot" aria-label="ภาพรวมโครงการ" data-en-aria-label="Project overview"><span class="landing-nav-label"><span class="only-th">ภาพรวมโครงการ</span><span class="only-en">Overview</span></span></button>
             </nav>
 
             <!--
@@ -246,27 +237,27 @@
                     <div class="flex items-center justify-between gap-3 flex-wrap">
                         <p id="landing-stats-heading" class="stats-eyebrow">
                             <span class="stats-eyebrow-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-                            Impact overview &middot; ภาพรวมโครงการในระบบ
+                            Impact overview<span class="only-th"> &middot; ภาพรวมโครงการในระบบ</span>
                         </p>
                         <button type="button" id="landing-stats-reset" data-testid="landing-stats-reset"
                                 class="hidden stats-reset">
-                            <i class="fa-solid fa-rotate-left mr-1"></i>ล้างตัวกรอง
+                            <i class="fa-solid fa-rotate-left mr-1"></i><span class="only-th">ล้างตัวกรอง</span><span class="only-en">Clear filters</span>
                         </button>
                     </div>
 
                     <p id="landing-stats-sentence" data-testid="landing-stats-sentence" class="stats-sentence" aria-live="polite"></p>
 
                     <div class="stats-rail-head">
-                        <h4>หมวดหมู่โครงการ</h4>
-                        <span>เลื่อนดู คลิกเพื่อกรอง</span>
+                        <h4><span class="only-th">หมวดหมู่โครงการ</span><span class="only-en">Project categories</span></h4>
+                        <span><span class="only-th">เลื่อนดู คลิกเพื่อกรอง</span><span class="only-en">Scroll, click to filter</span></span>
                     </div>
                     <div class="stats-rail-wrap">
                         <div id="landing-stats-categories" data-testid="landing-stats-categories" class="stats-rail"></div>
                     </div>
 
                     <div class="stats-rail-head mt-2">
-                        <h4>เป้าหมายการพัฒนาที่ยั่งยืน (SDGs)</h4>
-                        <span>คลิกเพื่อกรองตามเป้าหมาย</span>
+                        <h4><span class="only-th">เป้าหมายการพัฒนาที่ยั่งยืน (SDGs)</span><span class="only-en">Sustainable Development Goals (SDGs)</span></h4>
+                        <span><span class="only-th">คลิกเพื่อกรองตามเป้าหมาย</span><span class="only-en">Click a goal to filter</span></span>
                     </div>
                     <div class="stats-rail-wrap">
                         <div id="landing-stats-sdgs" data-testid="landing-stats-sdgs" class="stats-rail"></div>
@@ -274,11 +265,11 @@
 
                     <div class="stats-footer">
                         <p class="stats-sentence-sm">
-                            โครงการเหล่านี้เชื่อมโยงกับเป้าหมายการพัฒนาที่ยั่งยืน (SDGs) แล้ว
-                            <span class="stats-inline-pill stats-inline-pill-solid"><span id="landing-stats-linked">0</span> เป้าหมาย</span>
-                            จากทั้งหมด 17 เป้าหมายระดับสากล
+                            <span class="only-th">โครงการเหล่านี้เชื่อมโยงกับเป้าหมายการพัฒนาที่ยั่งยืน (SDGs) แล้ว</span><span class="only-en">These projects are linked to</span>
+                            <span class="stats-inline-pill stats-inline-pill-solid"><span id="landing-stats-linked">0</span> <span class="only-th">เป้าหมาย</span><span class="only-en">goals</span></span>
+                            <span class="only-th">จากทั้งหมด 17 เป้าหมายระดับสากล</span><span class="only-en">of the 17 global Sustainable Development Goals</span>
                         </p>
-                        <div id="landing-stats-dots" data-testid="landing-stats-dots" class="stats-dots" role="group" aria-label="เป้าหมาย SDGs 17 ข้อ"></div>
+                        <div id="landing-stats-dots" data-testid="landing-stats-dots" class="stats-dots" role="group" aria-label="เป้าหมาย SDGs 17 ข้อ" data-en-aria-label="The 17 SDGs"></div>
                     </div>
                     <p id="landing-stats-note" class="stats-note"></p>
                 </div>
@@ -291,8 +282,8 @@
                 <p class="text-sm opacity-90">สำหรับบุคลากรและนิสิตจุฬาลงกรณ์มหาวิทยาลัย</p>
             </div> -->
             <div class="p-6 sm:p-10">
-                <h2 class="text-3xl font-bold text-gray-900 mb-2">เข้าสู่ระบบสำหรับสมาชิก</h2>
-                <p class="text-lg text-gray-500 mb-8">Member sign-in (email &amp; password)</p>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2"><span class="only-th">เข้าสู่ระบบสำหรับสมาชิก</span><span class="only-en">Member sign-in</span></h2>
+                <p class="text-lg text-gray-500 mb-8"><span class="only-th">Member sign-in (email &amp; password)</span><span class="only-en">Use your email and password</span></p>
 
                 <!--
                   There is deliberately NO sign-up and NO forgot-password link.
@@ -304,7 +295,7 @@
                 <form data-testid="login-password-form" novalidate
                       onsubmit="appState.loginWithPassword(event); return false;">
                     <div class="mb-6 text-left">
-                        <label for="login-email" class="block text-lg font-medium text-gray-700 mb-2">อีเมล (Email)</label>
+                        <label for="login-email" class="block text-lg font-medium text-gray-700 mb-2"><span class="only-th">อีเมล (Email)</span><span class="only-en">Email</span></label>
                         <input type="email" id="login-email" name="email" required
                                autocomplete="username" inputmode="email" placeholder="you@example.com"
                                data-testid="login-email-input"
@@ -312,14 +303,14 @@
                     </div>
 
                     <div class="mb-3 text-left">
-                        <label for="login-password" class="block text-lg font-medium text-gray-700 mb-2">รหัสผ่าน (Password)</label>
+                        <label for="login-password" class="block text-lg font-medium text-gray-700 mb-2"><span class="only-th">รหัสผ่าน (Password)</span><span class="only-en">Password</span></label>
                         <div class="relative">
                             <input type="password" id="login-password" name="password" required
                                    autocomplete="current-password"
                                    data-testid="login-password-input"
                                    class="w-full px-5 py-3.5 pr-14 text-lg border rounded-xl focus:ring-2 focus:ring-chula outline-none">
                             <button type="button" onclick="appState.togglePasswordVisibility()"
-                                    aria-label="แสดงหรือซ่อนรหัสผ่าน" data-testid="login-password-toggle"
+                                    aria-label="แสดงหรือซ่อนรหัสผ่าน" data-en-aria-label="Show or hide password" data-testid="login-password-toggle"
                                     class="absolute right-4 top-1/2 -translate-y-1/2 text-xl text-gray-400 hover:text-gray-600">
                                 <i class="fa-regular fa-eye" id="login-password-toggle-icon"></i>
                             </button>
@@ -331,23 +322,23 @@
 
                     <button type="submit" id="login-submit" data-testid="login-submit-btn"
                             class="w-full mt-7 bg-chula hover:bg-chula-dark text-white font-semibold text-xl py-4 rounded-xl shadow transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
-                        เข้าสู่ระบบ <i class="fa-solid fa-arrow-right ml-1"></i>
+                        <span class="only-th">เข้าสู่ระบบ</span><span class="only-en">Sign in</span> <i class="fa-solid fa-arrow-right ml-1"></i>
                     </button>
                 </form>
 
                 <p class="text-sm text-gray-500 mt-5">
-                    บัญชีสมาชิกออกให้โดยผู้ดูแลระบบ (Member accounts are issued by an administrator)
+                    <span class="only-th">บัญชีสมาชิกออกให้โดยผู้ดูแลระบบ (Member accounts are issued by an administrator)</span><span class="only-en">Member accounts are issued by an administrator</span>
                 </p>
 
                 <div class="mt-8 pt-6 border-t border-gray-100 space-y-3">
                     <button type="button" onclick="appState.login()" data-testid="login-google-alt-btn"
                             class="text-lg font-semibold text-chula-darker hover:underline">
-                        <i class="fa-brands fa-google mr-1"></i> ใช้บัญชีจุฬาฯ แทน
+                        <i class="fa-brands fa-google mr-1"></i> <span class="only-th">ใช้บัญชีจุฬาฯ แทน</span><span class="only-en">Use a Chula account instead</span>
                     </button>
                     <div>
                         <button type="button" onclick="appState.showView('view-landing')" data-testid="login-back-btn"
                                 class="text-lg text-gray-500 hover:text-chula-dark">
-                            <i class="fa-solid fa-arrow-left mr-1"></i> กลับหน้าหลัก
+                            <i class="fa-solid fa-arrow-left mr-1"></i> <span class="only-th">กลับหน้าหลัก</span><span class="only-en">Back to home</span>
                         </button>
                     </div>
                 </div>
@@ -356,7 +347,7 @@
         <div id="view-app" class="hidden w-full max-w-6xl fade-in flex-grow flex flex-col">
             
             <div class="bg-white rounded-xl shadow-sm p-4 mb-6" id="stepper-container">
-                <h2 class="text-lg font-bold text-gray-800 mb-4" id="stepper-title">หัวข้อการประเมิน (Assessment Title Placeholder)</h2>
+                <h2 class="text-lg font-bold text-gray-800 mb-4" id="stepper-title">หัวข้อการประเมิน <span class="title-en">Assessment</span></h2>
                 <div class="flex items-center justify-between relative">
                     <div class="absolute left-0 top-1/2 transform -translate-y-1/2 w-full h-1 bg-gray-200 z-0"></div>
                 </div>
@@ -381,7 +372,7 @@
             <div class="bg-white rounded-2xl shadow-md p-6 sm:p-8 flex-grow min-w-0">
                 
                 <div id="step-1" class="step-content hidden fade-in">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">1. ข้อมูลพื้นฐานการวิจัย</h3>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">1. ข้อมูลพื้นฐานการวิจัย <span class="title-en">Research Information</span></h3>
                     <p class="text-gray-500 mb-6 text-sm">ระบุข้อมูลทั่วไปเกี่ยวกับโครงการวิจัยของคุณ</p>
                     
                     <div class="space-y-5">
@@ -390,13 +381,13 @@
                             <input type="text" id="m_projectName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-chula outline-none" placeholder="ระบุชื่อโครงการวิจัย">
                         </div>
                         <!--
-                          The project's own logo: ONE picture, optional. It is shown next to the Chula
+                          The project's own logo: ONE picture, optional. It is shown INSTEAD of the Chula
                           logo at the top of the report (summary and full, on screen and in the PDF).
                           The file input has no meaning for the field sweep (file inputs are skipped);
                           the picture is kept in appState.projectLogo and saved as snapshot.projectLogo.
                         -->
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-1">โลโก้โครงการ (Project Logo) <span class="font-normal text-gray-400">— ไม่บังคับ</span></label>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">โลโก้โครงการ (Project Logo) <span class="font-normal text-gray-400">— ไม่บังคับ (optional)</span></label>
                             <div class="flex items-center gap-4 flex-wrap">
                                 <div id="project-logo-preview" data-testid="project-logo-preview"
                                      class="w-28 h-28 shrink-0 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center overflow-hidden text-gray-300 text-3xl">
@@ -407,20 +398,20 @@
                                            data-testid="project-logo-input" onchange="appState.handleProjectLogoUpload(event)">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <label for="m_project_logo" id="project-logo-pick" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-chula text-white text-sm font-semibold hover:bg-chula-dark transition-colors cursor-pointer">
-                                            <i class="fa-solid fa-upload"></i><span id="project-logo-pick-label">เลือกรูปโลโก้</span>
+                                            <i class="fa-solid fa-upload"></i><span id="project-logo-pick-label">เลือกรูปโลโก้ (Choose logo)</span>
                                         </label>
                                         <button type="button" id="project-logo-remove" data-testid="project-logo-remove" onclick="appState.removeProjectLogo()"
                                                 class="hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 text-gray-600 text-sm hover:bg-gray-50 transition-colors">
-                                            <i class="fa-solid fa-trash-can"></i>ลบรูป
+                                            <i class="fa-solid fa-trash-can"></i>ลบรูป (Remove)
                                         </button>
                                     </div>
-                                    <p class="text-xs text-gray-500 mt-2">ใส่ได้ 1 รูป (PNG, JPG หรือ WebP ไม่เกิน 5 MB) พื้นโปร่งใสใช้ได้ จะแสดงถัดจากโลโก้จุฬาฯ ในหน้ารายงาน</p>
+                                    <p class="text-xs text-gray-500 mt-2">ใส่ได้ 1 รูป (PNG, JPG หรือ WebP ไม่เกิน 5 MB) พื้นโปร่งใสใช้ได้ จะแสดงแทนโลโก้จุฬาฯ ในหน้ารายงาน (ถ้าไม่ใส่ จะแสดงโลโก้จุฬาฯ)</p>
                                     <p id="project-logo-error" class="hidden text-xs text-red-600 mt-1" role="alert"></p>
                                 </div>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-1">ปีที่ได้รับการสนับสนุนโครงการ</label>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">ปีที่ได้รับการสนับสนุนโครงการ (Year Funded, Buddhist Era)</label>
                             <!-- type="text", not "number" -- a plain number input's up/down spinner implies
                                  incrementing a quantity, which is misleading for a year, and Buddhist-era
                                  validity (not just "is it numeric") is checked in JS, not by the native min/max. -->
@@ -431,14 +422,14 @@
                             <p id="m_support_year_error" class="hidden text-xs text-red-600 mt-1"></p>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-1">หมวดหมู่โครงการ</label>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">หมวดหมู่โครงการ (Project Category)</label>
                             <select id="m_project_category" onchange="appState.updateProjectCategoryDescription()" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-chula outline-none bg-white">
                                 <!-- Populated by appState.renderProjectCategoryOptions() from PROJECT_CATEGORIES in app.js -->
                             </select>
                             <p id="m_project_category_desc" class="text-xs text-gray-500 mt-1"></p>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-1">เจ้าของโครงการ (Responsible)</label>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">เจ้าของโครงการ (Project Owner)</label>
                             <input type="text" id="m_responsible" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-chula outline-none" placeholder="ชื่อ-นามสกุล / คณะ">
                         </div>
 
@@ -482,7 +473,7 @@
                                 <button type="button" onclick="appState.addProjectMember()"
                                         id="member-add-btn" data-testid="member-add-btn"
                                         class="bg-chula hover:bg-chula-dark text-white px-4 py-2 rounded-lg shadow-sm text-sm font-semibold transition-colors whitespace-nowrap">
-                                    <i class="fa-solid fa-plus mr-1"></i>เพิ่ม
+                                    <i class="fa-solid fa-plus mr-1"></i>เพิ่ม (Add)
                                 </button>
                             </div>
 
@@ -508,7 +499,7 @@
                                         <input type="text" id="m_area" class="w-full pl-9 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-chula outline-none" placeholder="ค้นหาชื่อพื้นที่ เช่น สามย่าน, จุฬาลงกรณ์มหาวิทยาลัย" onkeydown="if(event.key === 'Enter'){event.preventDefault(); appState.searchAreaLocation();}">
                                     </div>
                                     <button type="button" onclick="appState.searchAreaLocation()" class="bg-chula hover:bg-chula-dark text-white px-4 py-2 rounded-lg shadow-sm text-sm font-semibold transition-colors">
-                                        <i class="fa-solid fa-magnifying-glass mr-1"></i>ค้นหาแผนที่
+                                        <i class="fa-solid fa-magnifying-glass mr-1"></i>ค้นหาแผนที่ (Search)
                                     </button>
                                 </div>
                                 <input type="hidden" id="m_lat">
@@ -525,46 +516,46 @@
                         <div class="map-panel">
                             <div class="map-panel-header">
                                 <div>
-                                    <h4 class="font-bold text-gray-900"><i class="fa-solid fa-map-location-dot text-chula mr-2"></i>ตำแหน่งโครงการบน OpenStreetMap</h4>
+                                    <h4 class="font-bold text-gray-900"><i class="fa-solid fa-map-location-dot text-chula mr-2"></i>ตำแหน่งโครงการบน OpenStreetMap <span class="title-en">Project Location</span></h4>
                                     <p id="area-map-status" class="text-xs text-gray-500 mt-1">ค้นหาพื้นที่ หรือเลือกโหมดเพื่อปักหมุด/ลากคลุมพื้นที่/เลือก boundary layer</p>
                                 </div>
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <button type="button" id="map-mode-pin" onclick="appState.setMapSelectionMode('pin')" class="map-mode-button map-mode-button-active">
-                                        <i class="fa-solid fa-location-dot mr-1"></i>ปักหมุด
+                                        <i class="fa-solid fa-location-dot mr-1"></i>ปักหมุด (Pin)
                                     </button>
                                     <button type="button" id="map-mode-area" onclick="appState.setMapSelectionMode('area')" class="map-mode-button map-mode-button-idle">
-                                        <i class="fa-solid fa-vector-square mr-1"></i>กำหนดพื้นที่
+                                        <i class="fa-solid fa-vector-square mr-1"></i>กำหนดพื้นที่ (Draw area)
                                     </button>
                                     <button type="button" id="map-mode-boundary" onclick="appState.setMapSelectionMode('boundary')" class="map-mode-button map-mode-button-idle">
-                                        <i class="fa-solid fa-draw-polygon mr-1"></i>เลือกตำบล/อำเภอ
+                                        <i class="fa-solid fa-draw-polygon mr-1"></i>เลือกตำบล/อำเภอ (District)
                                     </button>
                                 </div>
                             </div>
                             <div>
-                                <label class="form-label">ชื่อพื้นที่/ตำแหน่งที่จะแสดงในรายงาน</label>
+                                <label class="form-label">ชื่อพื้นที่/ตำแหน่งที่จะแสดงในรายงาน (Location name shown in the report)</label>
                                 <input type="text" id="m_location_label" class="form-control" placeholder="เช่น ชุมชนสามย่าน, พื้นที่นำร่องรอบจุฬาฯ">
                             </div>
                             <div id="boundary-controls" class="hidden space-y-3">
                                 <div class="boundary-toolbar">
                                     <div class="min-w-[180px] flex-1">
-                                        <label class="form-label">Boundary level</label>
+                                        <label class="form-label">Boundary level (ระดับขอบเขต)</label>
                                         <select id="boundary-admin-level" class="form-control">
-                                            <option value="8">ตำบล / แขวง</option>
-                                            <option value="6">อำเภอ / เขต</option>
-                                            <option value="all">ตำบลและอำเภอ</option>
+                                            <option value="8">ตำบล / แขวง (Sub-district)</option>
+                                            <option value="6">อำเภอ / เขต (District)</option>
+                                            <option value="all">ตำบลและอำเภอ (Both)</option>
                                         </select>
                                     </div>
                                     <button type="button" onclick="appState.loadVisibleBoundaries({ force: true })" class="boundary-load-button">
-                                        <i class="fa-solid fa-rotate"></i>รีเฟรช boundary layer
+                                        <i class="fa-solid fa-rotate"></i>รีเฟรช (Refresh)
                                     </button>
                                     <p class="boundary-toolbar-note">พิมพ์ชื่อตำบล/อำเภอเพื่อวาง shape โดยตรง หรือรีเฟรช layer ในบริเวณที่มองเห็น</p>
                                 </div>
                                 <div class="boundary-search-panel">
-                                    <label class="form-label">ค้นหาชื่อตำบล/อำเภอเพื่อวาง shape</label>
+                                    <label class="form-label">ค้นหาชื่อตำบล/อำเภอเพื่อวาง shape (Find a district by name)</label>
                                     <div class="map-search-row">
                                         <input type="search" id="boundary-search" class="form-control" placeholder="เช่น ตำบลสุเทพ, แขวงปทุมวัน, อำเภอเมืองเชียงใหม่" onkeydown="if(event.key === 'Enter'){event.preventDefault(); appState.searchBoundaryByName();}">
                                         <button type="button" onclick="appState.searchBoundaryByName()" class="boundary-search-button">
-                                            <i class="fa-solid fa-magnifying-glass"></i>ค้นหา boundary
+                                            <i class="fa-solid fa-magnifying-glass"></i>ค้นหา (Search)
                                         </button>
                                     </div>
                                     <div id="boundary-search-results" class="map-results hidden mt-3"></div>
@@ -574,9 +565,9 @@
                             <div id="area-search-results" class="map-results hidden"></div>
                             <div id="area-map" class="area-map relative z-0"></div>
                             <div class="selected-location">
-                                <div id="selected-area-location">ยังไม่ได้เลือกตำแหน่ง</div>
+                                <div id="selected-area-location">ยังไม่ได้เลือกตำแหน่ง (No location selected)</div>
                                 <button type="button" onclick="appState.clearAreaLocation()" class="text-xs font-semibold text-gray-500 hover:text-red-600">
-                                    ล้างตำแหน่ง
+                                    ล้างตำแหน่ง (Clear)
                                 </button>
                             </div>
                         </div>
@@ -587,7 +578,7 @@
                                     <p class="text-xs text-gray-500">กรอก 1 วัตถุประสงค์ต่อ 1 ช่อง แล้วกดเพิ่มเมื่อต้องการกรอกข้อถัดไป</p>
                                 </div>
                                 <button type="button" onclick="appState.addObjective()" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-chula text-white text-sm font-semibold hover:bg-chula-dark transition-colors whitespace-nowrap">
-                                    <i class="fa-solid fa-plus"></i>เพิ่มข้อ
+                                    <i class="fa-solid fa-plus"></i>เพิ่มข้อ (Add)
                                 </button>
                             </div>
                             <input type="hidden" id="m_objective">
@@ -597,30 +588,30 @@
                 </div>
 
                 <div id="step-2" class="step-content hidden fade-in">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">2. I1 ระบุเป้าหมาย SDGs</h3>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">2. I1 ระบุเป้าหมาย SDGs <span class="title-en">SDG Targets</span></h3>
                     <p class="text-gray-500 mb-6 text-sm">เลือกเป้าหมาย SDGs ที่สอดคล้องกับงานวิจัย เลือกได้มากกว่า 1 ข้อ แล้วเลือกหัวข้อย่อย/target ของ SDG ที่เกี่ยวข้องในแผงด้านขวา</p>
                     <input type="hidden" id="sdg_targets_json" value="{}">
                     
-                    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 mb-6">
-                        <div>
-                            <label class="form-label">ค้นหา SDGs</label>
+                    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr] gap-x-6 gap-y-4 mb-6 items-start">
+                        <div class="lg:col-start-1 lg:row-start-1">
+                            <label class="form-label">ค้นหา SDGs (Search SDGs)</label>
                             <div class="relative">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
                                 <input type="search" id="sdg-search" class="form-control pl-9" placeholder="ค้นหาด้วยหมายเลข ชื่อเป้าหมาย หรือคำสำคัญ">
                             </div>
                         </div>
-                        <div class="bg-chula bg-opacity-5 border border-chula-light rounded-xl p-4">
+                        <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2 order-last lg:order-none lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto bg-chula bg-opacity-5 border border-chula-light rounded-xl p-4">
                             <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-thumbtack text-chula mr-2"></i>Selected SDGs</h4>
                             <div id="selected-sdgs" class="space-y-3"></div>
                         </div>
-                    </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="sdg-container">
+                        <div class="lg:col-start-1 lg:row-start-2 grid grid-cols-1 sm:grid-cols-2 gap-3" id="sdg-container">
+                        </div>
                     </div>
                 </div>
 
                 <div id="step-3" class="step-content hidden fade-in">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">3. I2 Impact Pathway และ I3 Indicator</h3>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">3. I2 Impact Pathway และ I3 Indicator <span class="title-en">Pathway &amp; Indicators</span></h3>
                     <p class="text-gray-500 mb-6 text-sm">กรอกข้อมูลตาม 6 หัวข้อหลักของ Impact Pathway และสรุป Theory of Change ในรูปแบบ "ถ้า...แล้ว..."</p>
                     
                     <div class="overflow-x-auto mb-6">
@@ -637,101 +628,101 @@
 
                     <div class="space-y-6">
                         <div class="form-panel" data-pathway-panel="inputs">
-                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>ปัจจัยนำเข้า (Inputs)</h4>
+                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>ปัจจัยนำเข้า <span class="title-en">Inputs</span></h4>
                             <div class="space-y-4">
                                 <div>
                                     <div class="flex items-end justify-between gap-3 flex-wrap mb-2">
                                         <div>
-                                            <label class="form-label !mb-0.5">แหล่งทุนและมูลค่าทรัพยากร</label>
+                                            <label class="form-label !mb-0.5">แหล่งทุนและมูลค่าทรัพยากร (Funding sources and resource value)</label>
                                             <p class="text-xs text-gray-500">กรอก 1 แหล่งทุนต่อ 1 แถว แล้วกดเพิ่มเมื่อมีแหล่งทุนถัดไป</p>
                                         </div>
-                                        <button type="button" data-pathway-add="inputs" data-testid="pathway-inputs-add" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-chula text-white text-sm font-semibold hover:bg-chula-dark transition-colors whitespace-nowrap"><i class="fa-solid fa-plus"></i>เพิ่มแหล่งทุน</button>
+                                        <button type="button" data-pathway-add="inputs" data-testid="pathway-inputs-add" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-chula text-white text-sm font-semibold hover:bg-chula-dark transition-colors whitespace-nowrap"><i class="fa-solid fa-plus"></i>เพิ่มแหล่งทุน (Add funding)</button>
                                     </div>
                                     <div id="pathway-inputs-list" class="space-y-3" data-testid="pathway-inputs-list"></div>
                                     <p class="text-xs font-semibold text-chula-darker text-right mt-2 min-h-[1rem]" data-pathway-total aria-live="polite"></p>
                                 </div>
                                 <div>
-                                    <label class="form-label">องค์ความรู้และทรัพยากรบุคคล</label>
+                                    <label class="form-label">องค์ความรู้และทรัพยากรบุคคล (Knowledge and people)</label>
                                     <textarea id="i_knowledge" rows="3" class="form-control resize-none" placeholder="เช่น ความเชี่ยวชาญของทีมวิจัย เครือข่ายชุมชน ฐานข้อมูล เครื่องมือวิจัย"></textarea>
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-panel hidden" data-pathway-panel="stakeholders">
-                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-users-line mr-2"></i>ผู้มีส่วนได้ส่วนเสีย (Stakeholders)</h4>
+                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-users-line mr-2"></i>ผู้มีส่วนได้ส่วนเสีย <span class="title-en">Stakeholders</span></h4>
                             <div class="flex items-end justify-between gap-3 flex-wrap mb-2">
                                 <p class="text-xs text-gray-500">ระบุกลุ่มที่ได้รับผลกระทบ/เกี่ยวข้อง เช่น ชุมชน กลุ่มเป้าหมาย หน่วยงานรัฐ ผู้ประกอบการ พร้อมจำนวน กรอก 1 กลุ่มต่อ 1 แถว</p>
-                                <button type="button" data-pathway-add="stakeholders" data-testid="pathway-stakeholders-add" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-chula text-white text-sm font-semibold hover:bg-chula-dark transition-colors whitespace-nowrap"><i class="fa-solid fa-plus"></i>เพิ่มผู้มีส่วนได้ส่วนเสีย</button>
+                                <button type="button" data-pathway-add="stakeholders" data-testid="pathway-stakeholders-add" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-chula text-white text-sm font-semibold hover:bg-chula-dark transition-colors whitespace-nowrap"><i class="fa-solid fa-plus"></i>เพิ่มผู้มีส่วนได้ส่วนเสีย (Add stakeholder)</button>
                             </div>
                             <div id="pathway-stakeholders-list" class="space-y-3" data-testid="pathway-stakeholders-list"></div>
                         </div>
 
                         <div class="form-panel hidden" data-pathway-panel="activities">
-                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-person-digging mr-2"></i>กิจกรรม (Activities)</h4>
+                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-person-digging mr-2"></i>กิจกรรม <span class="title-en">Activities</span></h4>
                             <textarea id="i_activities" rows="7" class="form-control resize-none" placeholder="ระบุชื่อกิจกรรม ช่วงเวลาดำเนินการ งบประมาณที่ใช้ กลุ่มผู้เข้าร่วม และวิธีดำเนินงานหลัก"></textarea>
                         </div>
 
                         <div class="form-panel hidden" data-pathway-panel="outputs">
-                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-box-open mr-2"></i>ผลผลิต (Outputs)</h4>
+                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-box-open mr-2"></i>ผลผลิต <span class="title-en">Outputs</span></h4>
                             <div class="space-y-4">
                                 <div>
-                                    <label class="form-label">ผลผลิตที่เกิดขึ้นโดยตรง</label>
+                                    <label class="form-label">ผลผลิตที่เกิดขึ้นโดยตรง (Direct outputs)</label>
                                     <textarea id="i_output" rows="4" class="form-control resize-none" placeholder="เช่น จำนวนหลักสูตร จำนวนผู้เข้าอบรม คู่มือ ฐานข้อมูล ต้นแบบ หรือบริการที่ส่งมอบ"></textarea>
                                 </div>
                                 <div>
-                                    <label class="form-label">SDGs ที่เชื่อมกับผลผลิต</label>
+                                    <label class="form-label">SDGs ที่เชื่อมกับผลผลิต (SDGs linked to the outputs)</label>
                                     <textarea id="i_output_sdg" rows="2" class="form-control resize-none" placeholder="เช่น SDG 4 เพราะผลผลิตช่วยเพิ่มโอกาสเรียนรู้ของกลุ่มเป้าหมาย"></textarea>
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-panel hidden" data-pathway-panel="outcomes">
-                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-seedling mr-2"></i>ผลลัพธ์ (Outcomes)</h4>
+                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-seedling mr-2"></i>ผลลัพธ์ <span class="title-en">Outcomes</span></h4>
                             <div class="flex items-end justify-between gap-3 flex-wrap mb-2">
                                 <p class="text-xs text-gray-500 mb-0 max-w-2xl">ผลลัพธ์เดียวกันอาจเกิดกับผู้มีส่วนได้ส่วนเสียหลายกลุ่ม ให้ติ๊กทุกกลุ่มที่ได้รับผลลัพธ์นั้น แล้วเขียนการเปลี่ยนแปลงเพียงครั้งเดียว รายชื่อดึงมาจากแท็บ
                                     <button type="button" onclick="appState.showPathwayPanel('stakeholders')" class="font-semibold text-chula hover:underline">Stakeholders</button>
                                     โดยอัตโนมัติ</p>
-                                <button type="button" data-pathway-add="outcomes" data-testid="pathway-outcomes-add" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-chula text-white text-sm font-semibold hover:bg-chula-dark transition-colors whitespace-nowrap"><i class="fa-solid fa-plus"></i>เพิ่มผลลัพธ์</button>
+                                <button type="button" data-pathway-add="outcomes" data-testid="pathway-outcomes-add" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-chula text-white text-sm font-semibold hover:bg-chula-dark transition-colors whitespace-nowrap"><i class="fa-solid fa-plus"></i>เพิ่มผลลัพธ์ (Add outcome)</button>
                             </div>
                             <div id="pathway-outcomes-list" class="space-y-3" data-testid="pathway-outcomes-list"></div>
                             <p id="pathway-outcomes-hint" class="text-xs text-amber-700 mt-2 min-h-[1rem]" aria-live="polite"></p>
                         </div>
 
                         <div class="form-panel hidden" data-pathway-panel="impacts">
-                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-chart-line mr-2"></i>ผลกระทบ (Impacts)</h4>
+                            <h4 class="font-bold text-chula mb-3"><i class="fa-solid fa-chart-line mr-2"></i>ผลกระทบ <span class="title-en">Impacts</span></h4>
                             <div class="space-y-3">
                                 <div>
-                                    <label class="form-label">มิติเศรษฐกิจ</label>
+                                    <label class="form-label">มิติเศรษฐกิจ (Economic)</label>
                                     <textarea id="i_impact_economic" rows="2" class="form-control resize-none" placeholder="เช่น รายได้เพิ่ม ต้นทุนลด การจ้างงาน หรือมูลค่าทางเศรษฐกิจในพื้นที่"></textarea>
                                 </div>
                                 <div>
-                                    <label class="form-label">มิติสังคม</label>
+                                    <label class="form-label">มิติสังคม (Social)</label>
                                     <textarea id="i_impact_social" rows="2" class="form-control resize-none" placeholder="เช่น ความเป็นอยู่ดีขึ้น เครือข่ายชุมชนเข้มแข็ง ความเหลื่อมล้ำลดลง"></textarea>
                                 </div>
                                 <div>
-                                    <label class="form-label">มิติสิ่งแวดล้อม</label>
+                                    <label class="form-label">มิติสิ่งแวดล้อม (Environmental)</label>
                                     <textarea id="i_impact_environment" rows="2" class="form-control resize-none" placeholder="เช่น ลดของเสีย ลดคาร์บอน ฟื้นฟูทรัพยากร หรือใช้ทรัพยากรอย่างยั่งยืน"></textarea>
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-panel hidden" data-pathway-panel="indicators">
-                            <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-route text-chula mr-2"></i>I3 Indicator และ Theory of Change</h4>
+                            <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-route text-chula mr-2"></i>I3 Indicator และ Theory of Change <span class="title-en">Indicators</span></h4>
                             <div class="mb-4">
-                                <label class="form-label">ข้อความ Theory of Change รูปแบบ "ถ้า...แล้ว..."</label>
+                                <label class="form-label">ข้อความ Theory of Change รูปแบบ "ถ้า...แล้ว..." (If … then … statement)</label>
                                 <textarea id="i_toc_statement" rows="3" class="form-control resize-none" placeholder="ถ้า...ดำเนินกิจกรรม/ส่งมอบผลผลิต...แล้ว...กลุ่มเป้าหมายจะเกิดการเปลี่ยนแปลง..."></textarea>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label class="form-label">Indicator ของ Output</label>
+                                    <label class="form-label">Indicator ของ Output (Output indicators)</label>
                                     <textarea id="i_indicator_output" rows="3" class="form-control resize-none" placeholder="เช่น จำนวนผู้เข้าร่วม จำนวนชั่วโมงอบรม จำนวนชุดข้อมูล"></textarea>
                                 </div>
                                 <div>
-                                    <label class="form-label">Indicator ของ Outcome</label>
+                                    <label class="form-label">Indicator ของ Outcome (Outcome indicators)</label>
                                     <textarea id="i_indicator_outcome" rows="3" class="form-control resize-none" placeholder="เช่น รายได้เฉลี่ยเพิ่มขึ้น คะแนนทักษะดีขึ้น อัตราเข้าถึงบริการเพิ่ม"></textarea>
                                 </div>
                                 <div>
-                                    <label class="form-label">Indicator ของ Impact</label>
+                                    <label class="form-label">Indicator ของ Impact (Impact indicators)</label>
                                     <textarea id="i_indicator_impact" rows="3" class="form-control resize-none" placeholder="เช่น คุณภาพชีวิตดีขึ้น ความเหลื่อมล้ำลดลง ปริมาณขยะลดลง"></textarea>
                                 </div>
                             </div>
@@ -740,14 +731,14 @@
                 </div>
 
                 <div id="step-4" class="step-content hidden fade-in">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">4. การลงพื้นที่ (Site Visit)</h3>
-                    <p class="text-gray-500 mb-6 text-sm">ข้อมูลเชิงประจักษ์จากการลงพื้นที่และสัมภาษณ์กลุ่มเป้าหมาย <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full ml-1">ไม่บังคับกรอก</span></p>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">4. การลงพื้นที่ <span class="title-en">Site Visit</span></h3>
+                    <p class="text-gray-500 mb-6 text-sm">ข้อมูลเชิงประจักษ์จากการลงพื้นที่และสัมภาษณ์กลุ่มเป้าหมาย <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full ml-1">ไม่บังคับกรอก (optional)</span></p>
 
                     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.65fr)] gap-8">
                         <div>
                             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700">ภาพกิจกรรม</label>
+                                    <label class="block text-sm font-semibold text-gray-700">ภาพกิจกรรม (Activity photos)</label>
                                     <p class="text-xs text-gray-500">อัปโหลดได้ 6 รูป อัตราส่วน 3:2 แนวนอน แนะนำ 1200×800px ขึ้นไป</p>
                                 </div>
                                 <span id="activity-photo-count" class="activity-photo-count">0/6 รูป</span>
@@ -761,10 +752,10 @@
                                     <span id="sv_key_takeaway_counter" class="text-xs font-semibold text-gray-400">0/80 words</span>
                                 </div>
                                 <textarea id="sv_key_takeaway" rows="4" data-word-limit="80" class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-chula outline-none resize-none text-gray-700" placeholder="สรุปสาระสำคัญสั้น ๆ จากบทสัมภาษณ์ ไม่เกิน 80 words"></textarea>
-                                <p id="sv_key_takeaway_warning" class="hidden text-xs text-red-600 mt-1">Key Takeaway ควรไม่เกิน 80 words</p>
+                                <p id="sv_key_takeaway_warning" class="hidden text-xs text-red-600 mt-1">Key Takeaway ควรไม่เกิน 80 words (keep within 80 words)</p>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-gray-700 mb-2">Quote จาก Focus Group Interview</label>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Quote จาก Focus Group Interview (Quote from a focus group)</label>
                                 <textarea id="sv_quote" rows="6" class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-chula outline-none resize-none text-gray-700 italic" placeholder="เช่น 'โครงการนี้ช่วยให้คนในชุมชนมีรายได้เพิ่มขึ้นจริง และลดหนี้สินได้กว่า 30%' - ตัวแทนชุมชน"></textarea>
                             </div>
                         </div>
@@ -772,7 +763,7 @@
                 </div>
 
                 <div id="step-5" class="step-content hidden fade-in">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">5. S2 การคำนวณ SROI</h3>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2 border-b-2 border-chula pb-2 inline-block">5. S2 การคำนวณ SROI <span class="title-en">SROI Calculation</span></h3>
                     <p class="text-gray-500 mb-6 text-sm">เพิ่ม outcome rows ตาม SROI Value Map ระบบจะรวม Present Value, Net Present Value และ SROI Ratio ให้อัตโนมัติ</p>
 
                     <div class="space-y-5">
@@ -818,22 +809,22 @@
                             <div class="flex items-start gap-3">
                                 <i id="sroi-validation-icon" class="fa-solid fa-circle-check mt-1"></i>
                                 <div class="min-w-0">
-                                    <h4 id="sroi-validation-title" class="font-bold">ข้อมูลพร้อมคำนวณ</h4>
+                                    <h4 id="sroi-validation-title" class="font-bold">ข้อมูลพร้อมคำนวณ (Ready to calculate)</h4>
                                     <div id="sroi-validation-list" class="mt-1 text-sm space-y-1"></div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="sroi-section">
-                            <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-table text-chula mr-2"></i>ตารางผลการคำนวณรายปี</h4>
+                            <h4 class="font-bold text-gray-900 mb-3"><i class="fa-solid fa-table text-chula mr-2"></i>ตารางผลการคำนวณรายปี <span class="title-en">Yearly Results</span></h4>
                             <div id="sroi-yearly-table"></div>
                         </div>
 
                         <details id="formula-admin-panel" class="sroi-section hidden">
                             <summary class="cursor-pointer list-none">
                                 <div class="flex items-center justify-between gap-3">
-                                    <h4 class="font-bold text-gray-900"><i class="fa-solid fa-square-root-variable text-chula mr-2"></i>ดูสูตรและตาราง PV รายปี</h4>
-                                    <span class="text-xs font-semibold text-gray-500 bg-gray-100 rounded-full px-3 py-1">เฉพาะแอดมิน</span>
+                                    <h4 class="font-bold text-gray-900"><i class="fa-solid fa-square-root-variable text-chula mr-2"></i>ดูสูตรและตาราง PV รายปี <span class="title-en">Formulas &amp; Yearly PV</span></h4>
+                                    <span class="text-xs font-semibold text-gray-500 bg-gray-100 rounded-full px-3 py-1">เฉพาะแอดมิน (Admin only)</span>
                                 </div>
                             </summary>
                             <div id="formula-breakdown" class="mt-4"></div>
@@ -849,14 +840,14 @@
                       into editing (appState.enableEditMode()), matching feature/nan.
                     -->
                     <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
-                        <h3 class="text-2xl font-bold text-gray-900 border-b-2 border-chula pb-2 inline-block">6. รายงานผลประเมิน SROI</h3>
+                        <h3 class="text-2xl font-bold text-gray-900 border-b-2 border-chula pb-2 inline-block">6. รายงานผลประเมิน SROI <span class="title-en">SROI Report</span></h3>
                         <div class="flex flex-wrap gap-2">
                             <a href="dashboard.html" class="bg-gray-500 hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-lg shadow transition-colors">
-                                กลับหน้าหลัก <i class="fa-solid fa-house ml-2"></i>
+                                กลับหน้าหลัก (Home) <i class="fa-solid fa-house ml-2"></i>
                             </a>
                             <button id="btn-edit-assessment" onclick="appState.enableEditMode()" data-testid="btn-edit-assessment"
                                     class="hidden bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2 px-6 rounded-lg shadow transition-colors">
-                                แก้ไขข้อมูล <i class="fa-solid fa-pen-to-square ml-2"></i>
+                                แก้ไขข้อมูล (Edit) <i class="fa-solid fa-pen-to-square ml-2"></i>
                             </button>
                         </div>
                     </div>
@@ -869,8 +860,8 @@
                     -->
                     <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
                         <div class="rp-switch" role="group" aria-label="รูปแบบรายงาน (Report view)" data-testid="report-view-switch">
-                            <button type="button" data-report-view="summary" aria-pressed="true" onclick="appState.setReportView('summary')" data-testid="report-view-summary">ฉบับสรุป (Summary)</button>
-                            <button type="button" data-report-view="full" aria-pressed="false" onclick="appState.setReportView('full')" data-testid="report-view-full">ฉบับเต็ม (Full)</button>
+                            <button type="button" data-report-view="summary" aria-pressed="true" onclick="appState.setReportView('summary')" data-testid="report-view-summary">ฉบับสรุป (Summary Report)</button>
+                            <button type="button" data-report-view="full" aria-pressed="false" onclick="appState.setReportView('full')" data-testid="report-view-full">ฉบับเต็ม (Full Report)</button>
                         </div>
                         <button type="button" id="btn-download-report" onclick="appState.downloadReport()" data-testid="btn-download-report"
                                 class="bg-gray-900 hover:bg-black disabled:opacity-60 disabled:cursor-wait text-white px-5 py-2 rounded-lg shadow-md transition-colors">
@@ -932,7 +923,7 @@
                         </div>
 
                         <div class="bg-white border border-gray-200 rounded-2xl p-5">
-                            <h4 class="font-bold text-gray-800 border-l-4 border-chula pl-2 mb-3 text-sm">ตารางผลการคำนวณรายปี</h4>
+                            <h4 class="font-bold text-gray-800 border-l-4 border-chula pl-2 mb-3 text-sm">ตารางผลการคำนวณรายปี <span class="title-en">Yearly Results</span></h4>
                             <div id="r_yearly_table"></div>
                         </div>
 
@@ -941,27 +932,27 @@
                                 <h4 class="font-bold text-gray-800 border-l-4 border-chula pl-2 mb-3 text-sm">ห่วงโซ่ผลกระทบ (Impact Pathway)</h4>
                                 <div class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2 text-xs mb-4">
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Inputs</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Inputs</strong>
                                         <div id="r_inputs" class="text-gray-700">-</div>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Activities</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Activities</strong>
                                         <span id="r_activities" class="text-gray-700">-</span>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Outputs</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Outputs</strong>
                                         <span id="r_output" class="text-gray-700">-</span>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Outcomes</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Outcomes</strong>
                                         <div id="r_outcome" class="text-gray-700">-</div>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">Impacts</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">Impacts</strong>
                                         <span id="r_impact_economic" class="text-gray-700">-</span>
                                     </div>
                                     <div class="pb-1.5 border-b border-gray-100">
-                                        <strong class="block text-[11px] text-gray-400 font-medium">TOC Statement</strong>
+                                        <strong class="block text-xs text-gray-400 font-medium">TOC Statement</strong>
                                         <span id="r_toc_statement" class="text-gray-700">-</span>
                                     </div>
                                 </div>
@@ -990,7 +981,7 @@
 
                 <div class="mt-8 flex justify-between items-center border-t border-gray-100 pt-6" id="form-navigation">
                     <button id="btn-prev" onclick="appState.prevStep()" class="hidden px-6 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors font-medium">
-                        <i class="fa-solid fa-arrow-left mr-2"></i>ย้อนกลับ
+                        <i class="fa-solid fa-arrow-left mr-2"></i>ย้อนกลับ (Back)
                     </button>
                     <!-- Desktop-only, and deliberately 'hidden sm:flex': updateStepUI()
                          shows and hides it by toggling sm:flex, never by removing
@@ -1002,12 +993,12 @@
                     </div>
 
                     <button id="btn-next" onclick="appState.nextStep()" class="px-6 py-2 bg-chula hover:bg-chula-dark text-white rounded-lg shadow transition-colors font-medium">
-                        ถัดไป <i class="fa-solid fa-arrow-right ml-2"></i>
+                        ถัดไป (Next) <i class="fa-solid fa-arrow-right ml-2"></i>
                     </button>
 
                     <!-- Replaces btn-next on step 5, for editors only. -->
                     <button id="btn-final-save" onclick="appState.showRecheckModal()" data-testid="btn-final-save" class="hidden px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow transition-colors font-bold">
-                        สรุปผลเป็นรายงาน <i class="fa-solid fa-clipboard-check ml-2"></i>
+                        สรุปผลเป็นรายงาน (Create report) <i class="fa-solid fa-clipboard-check ml-2"></i>
                     </button>
                 </div>
             </div>
@@ -1024,7 +1015,7 @@
                             <i class="fa-solid fa-clipboard-check"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-gray-900 leading-tight">ตรวจสอบข้อมูล (Recheck Assessment)</h3>
+                            <h3 class="text-xl font-bold text-gray-900 leading-tight">ตรวจสอบข้อมูล <span class="title-en">Recheck Assessment</span></h3>
                             <p class="text-xs text-gray-500 mt-1">กรุณาตรวจสอบความถูกต้องของข้อมูลทั้งหมด ก่อนยืนยันบันทึกเข้าระบบ</p>
                         </div>
                     </div>
@@ -1050,7 +1041,7 @@
                                 <span class="absolute top-1 left-1 w-6 h-6 rounded-full bg-white shadow transition-transform peer-checked:translate-x-6"></span>
                             </span>
                             <span>
-                                <span class="block font-bold text-gray-900">กรอกข้อมูลครบถ้วนแล้ว</span>
+                                <span class="block font-bold text-gray-900">กรอกข้อมูลครบถ้วนแล้ว (The form is complete)</span>
                                 <span id="completion-state-text" class="block text-sm text-gray-500"></span>
                             </span>
                         </label>
@@ -1059,10 +1050,10 @@
                 </div>
                 <div class="p-5 border-t border-gray-200 bg-gray-50 flex justify-end gap-4 rounded-b-2xl">
                     <button type="button" onclick="appState.hideRecheckModal()" class="px-6 py-2.5 border border-gray-300 text-gray-700 bg-white rounded-xl hover:bg-gray-50 font-semibold shadow-sm transition-colors">
-                        กลับไปแก้ไข
+                        กลับไปแก้ไข (Back to editing)
                     </button>
                     <button type="button" id="modal-btn-confirm" onclick="appState.confirmAndSave()" data-testid="modal-btn-confirm" class="px-8 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center">
-                        ยืนยัน <i class="fa-solid fa-cloud-arrow-up ml-2"></i>
+                        ยืนยัน (Confirm) <i class="fa-solid fa-cloud-arrow-up ml-2"></i>
                     </button>
                 </div>
             </div>
